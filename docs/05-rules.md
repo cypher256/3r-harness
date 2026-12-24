@@ -114,7 +114,7 @@ The default is DRY: keep one original and refer to it from everywhere else. Dupl
 
 ### Clean up regularly
 
-Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and flags it when either passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, has AI from other companies review the result, and reports what changed. It doesn't ask whether to start. It needs a person's approval only to loosen or remove a rule.
+Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and flags it when either passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, has AI from other companies review the result, and reports what changed. It doesn't ask whether to start. It needs a person's approval only to loosen or remove a rule, or to change who has the authority to decide what.
 
 ## Enforcing rules with guardrails
 
@@ -128,7 +128,7 @@ Enforce the rules that get broken most with guardrails: hooks that run before or
 
 By default, CLIs ask a person for permission before running commands or editing files. That ties someone to the screen and makes it impossible to run many tasks in parallel. It also tends to turn into clicking "approve" without reading. So run the agent in a mode that doesn't ask, and let guardrails and deny rules stop dangerous actions.
 
-- The lead agent builds the guardrails and deny rules first, tests that they still block in that mode, and switches over only with a person's approval. In Claude Code, [hooks that deny an action](https://code.claude.com/docs/en/hooks-guide) and [deny rules](https://code.claude.com/docs/en/permission-modes) still apply in the mode that skips permission prompts (`bypassPermissions`).
+- The lead agent builds the guardrails and deny rules first, tests that they still block in that mode, and switches to it only with a person's approval. In Claude Code, [hooks that deny an action](https://code.claude.com/docs/en/hooks-guide) and [deny rules](https://code.claude.com/docs/en/permission-modes) still apply in the mode that skips permission prompts (`bypassPermissions`).
 - Whether to run it on your everyday machine is your call, within your organization's policy. Our position is that it's fine if the machine can't reach production and you use hooks to strictly block irreversible actions, such as deleting whole folders and force-pushing. The Claude Code documentation recommends an isolated environment, and so did GPT when it reviewed this document.
 - Until those safeguards are in place, use a mode where another AI decides whether to allow each action, if your CLI has one.
 
@@ -173,7 +173,7 @@ Use guardrails that warn by adding text sparingly. Everything they add takes up 
 
 ### Test the guardrails too
 
-The lead agent uses examples to check that each guardrail blocks what it should and lets correct actions through. After changing a guardrail, it runs every example before putting it to use. When something is blocked by mistake, it adds that case to the tests before fixing the guardrail. As with product code, it breaks the guardrail's checks on purpose and sees whether an example fails (see mutation testing in [Chapter 2](02-gtr.md)). If none does, it adds one that covers that check.
+The lead agent uses examples to check that each guardrail blocks what it should and lets correct actions through. After changing a guardrail, it runs every example before putting it to use. When something is blocked by mistake, it adds that case to the tests before fixing the guardrail. As with product code, it breaks the guardrail's checks on purpose and sees whether an example fails (see mutation testing in [chapter 2](02-gtr.md#test-the-tests)). If none does, it adds one that covers that check.
 
 ## Measuring whether rules work
 

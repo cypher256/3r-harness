@@ -139,7 +139,7 @@ OpenAI has published a case where it [built a product of its own with no hand-wr
 
 Vendor docs naturally center on the vendor's own AI. How to combine AIs from different companies is up to you. Tools to connect them exist, such as [OpenAI's plugin for getting a Codex review from Claude Code](https://github.com/openai/codex-plugin-cc). 3R defines the process: when to ask, what to hand over, and when to stop.
 
-[When the spec isn't yours to decide →](docs/01-overview.md)
+[When the spec isn't yours to decide →](docs/01-overview.md#when-the-spec-isnt-yours-to-decide)
 
 ## No ready-made harness, on purpose
 
@@ -151,7 +151,7 @@ Once you have a harness, keep improving it the way you build your product: with 
 
 | Chapter | What it covers |
 |---|---|
-| [1. Overview](docs/01-overview.md) | What a harness is, which design principles to name, why you fix it every day, which decisions stay with people, how to run many tasks without waiting, how lead agents coordinate, and how to check delegated work |
+| [1. Overview](docs/01-overview.md) | What a harness is, which design principles to name, why you fix it every day, which decisions stay with people, how to run many tasks without waiting, how lead agents coordinate, how to check delegated work, and what changes when the spec isn't yours to decide |
 | [2. GTR: the task record](docs/02-gtr.md) | Grounding sources, required sections, the review log, and the GTR View |
 | [3. XPR: working with AI from other companies](docs/03-xpr.md) | When to consult, cross-check, and review; what to hand over; when to stop; and what must never be sent to another provider |
 | [4. ZTR: hands off](docs/04-ztr.md) | Why people don't touch the artifacts, the tools, or the reviewer agents, and why requests go only to the lead agent. How to make what people see quick to judge. How the AI runs a database from creation to disposal |
