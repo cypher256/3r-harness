@@ -89,9 +89,9 @@ Saying the same thing every time isn't wasteful. Pasting the same text by hand e
 - When a task-specific choice in the request differs from a default in the harness, the request wins. Rules that protect secrets and personal data are never waived, even on request. To loosen a gate, the lead agent first says what would get through, and a person approves it. Have the lead agent state in one line which choices it is going with before it acts, so the person can catch a misunderstanding.
 - These rules now live in both the skill and the instruction file, so follow [Handling duplicates](#handling-duplicates).
 
-### Layers of instruction files
+### Choosing a layer
 
-[A harness has layers](01-overview.md#a-harness-has-layers) covers the three layers (all projects, some projects, one project) and why each role has its own set. To choose a layer, ask: "Is this also true on other projects?" The generation described in [One source of rules](#one-source-of-rules) is for the all-projects layer. If other layers also need to reach more than one AI, build them the same way.
+[A harness has layers](01-overview.md#a-harness-has-layers) covers the three layers (all projects, some projects, one project) and why each role has its own set. To choose a layer for a rule, a skill, or a guardrail, ask: "Would this be the same on other projects?" The method described in [One source of rules](#one-source-of-rules) is for the all-projects layer. If rules in another layer also need to apply to more than one AI, use the same method there.
 
 ### Every time you add a rule
 
@@ -114,7 +114,7 @@ The default is DRY: keep one original and refer to it from everywhere else. Dupl
 
 ### Clean up regularly
 
-Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and flags it when either passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, has AI from other companies review the result, and reports what changed. It doesn't ask whether to start. It needs a person's approval only to loosen or remove a rule, or to change who has the authority to decide what.
+Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and alerts the lead agent when either one passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, has AI from other companies review the result, and reports what changed. It doesn't ask for permission to start. It needs a person's approval only if a change would loosen a gate or alter who has the authority to decide what.
 
 ## Enforcing rules with guardrails
 

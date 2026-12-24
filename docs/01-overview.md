@@ -31,21 +31,27 @@ Rules in an instruction file aren't always followed. Enforce what must always ha
 | The AI couldn't settle something and asked a person | Find out what would have let it settle the question, and add the missing source or research step to the harness. Record the person's answer too, so it can be looked up next time |
 | The AI got something wrong | Don't stop at fixing the work itself. Find out whether it missed a source or misread one, then fix the harness so the same mistake doesn't happen again. Don't try to prevent it by asking people more often |
 
-In both cases, the lead agent investigates and makes the fix on its own, the first time it happens, without waiting to be told. It needs a person's approval only to loosen a gate, or to add or change who has the authority to decide what (see [Keep human decisions to a minimum](#keep-human-decisions-to-a-minimum)).
+In both cases, the lead agent investigates and fixes the harness the first time this happens, without waiting to be told. It needs a person's approval only to loosen a gate or to change who has the authority to decide what, including adding someone new (see [Keep human decisions to a minimum](#keep-human-decisions-to-a-minimum)).
 
-**Update the harness the same way you build the product.** People neither write nor read the rules or the hook code ([ZTR](04-ztr.md)). The AI wrote them and keeps the record of why, so it knows the harness better than any person does. When a person does notice a problem, something as loose as "fix the harness" is enough. The AI works out what to change and how. The lead agent looks into the current rules and why they were added, writes up a [GTR](02-gtr.md), makes the change, and has AI from other companies review it ([XPR](03-xpr.md)). For the detailed steps, see [Every time you add a rule](05-rules.md#every-time-you-add-a-rule).
+**Update the harness the same way you build the product.** People neither write nor read the rules or the hook code ([ZTR](04-ztr.md)). The AI wrote them and keeps a record of why, so it knows the harness better than any person does.
+
+When a person notices a problem, they describe it and just say "fix the harness." They must not say where or how to fix it, as in "put it in CLAUDE.md," "make it a skill," or "block it with a hook." Otherwise, the AI builds exactly that, even when another fix would work better.
+
+The lead agent looks into the current rules and why they were added, decides what to change and how, and writes it up in a [GTR](02-gtr.md). It then makes the change and has AI from other companies review it ([XPR](03-xpr.md)). For the detailed steps, see [Every time you add a rule](05-rules.md#every-time-you-add-a-rule).
 
 ## A harness has layers
 
-<img src="images/layers.svg" alt="Each role (development, requirements, operations) has its own set of three layers: shared by all projects, shared by some projects, and per project. These docs cover the development harness">
+<img src="images/layers.svg" alt="Each role (development, requirements, operations) has its own set of three layers: shared by all projects, shared by some projects, and per project. Every layer can hold rules, skills, and guardrails. These docs cover the development harness">
+
+Skills and guardrails (hooks) are split across the three layers, just like rules.
 
 | Layer | What goes in it | Example |
 |---|---|---|
-| All projects | Rules, guardrails, and skills that don't depend on which AI you use | Research before answering; show finished work to another company's AI |
-| Some projects | How a family of related projects works | A workflow shared by projects built on the same product |
-| One project | Terminology, where documents live, who decides what on this project, and how you work with whoever decides the spec | Where this project keeps its design docs |
+| All projects | What stays the same on every project | Research before answering (rule), how to request a review (skill), block dangerous deletes (guardrail) |
+| Some projects | How a family of related projects works | How to run a shared product and check its UI (skill) |
+| One project | Terminology, where documents live, who decides what on this project, and how you work with whoever decides the spec | Where the design docs are (rule), block commits in the wrong format (guardrail) |
 
-[Where rules live](05-rules.md#where-rules-live) explains how to choose a layer. "Development" here covers planning, design, implementation, testing, and review.
+[Choosing a layer](05-rules.md#choosing-a-layer) explains how to decide which one something belongs in. "Development" here covers planning, design, implementation, testing, and review.
 
 ### Write down who decides what
 
@@ -90,7 +96,7 @@ People become the bottleneck in any task they are part of, so the ideal is no hu
 | Overall architecture (data flow, scalability, security) | It is hard to change later. The AI prepares the comparison and a person decides |
 | The agents disagree, or the AI can't get a check to pass | The AI can't settle it alone |
 | Loosening the AI's permissions, a quality or approval gate, or the conditions for a production release | The AI must not be able to remove its own constraints |
-| Adding or changing who decides what in the harness | It determines whose statements carry weight |
+| Changing who decides what in the harness, including adding someone new | It determines whose statements carry weight |
 | Changing production | It affects users directly |
 
 ## Never leave anyone waiting

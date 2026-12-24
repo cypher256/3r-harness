@@ -17,7 +17,7 @@ You set up just one thing: your first AI, the lead agent. It sets up the rest. A
 
 The lead agent must be able to call the reviewer CLIs non-interactively: pass the request as an argument or a file, and get the answer back.
 
-During setup, you step in only where the AI can't: when your organization's policy blocks an install, for example, or when a sign-in needs you to verify your identity. If something is blocked, the AI shouldn't work around it; have it tell you exactly what you need to do. Some agents can even complete a subscription sign-up once you've approved the terms and cost. How far the AI can go depends on the agent and your organization.
+During setup, you only make decisions and handle what the AI can't. Decide up front what may be sent to other companies' AI (see [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely)). The AI can't, for example, install something your organization's policy blocks or complete a sign-in that needs you to verify your identity. If something is blocked, the AI shouldn't work around it; have it tell you exactly what you need to do. Some agents can even complete a subscription sign-up once you've approved the terms and cost. How far the AI can go depends on the agent and your organization.
 
 ## The order
 
