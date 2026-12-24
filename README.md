@@ -138,7 +138,7 @@ Once you have a harness, keep improving it the way you build your product: with 
 | [2. GTR: the task record](docs/02-gtr.md) | Grounding sources, required sections, the review log, and the GTR View |
 | [3. XPR: working with AI from other companies](docs/03-xpr.md) | When to consult, cross-check, and review; what to hand over; when to stop; and what must never be sent to another provider |
 | [4. ZTR: hands off](docs/04-ztr.md) | Why people don't touch the artifacts, the tools, or the reviewer agents, and why requests go only to the lead agent. How to make what people see quick to judge. How the AI runs a database from creation to disposal |
-| [5. Writing, enforcing, and measuring rules](docs/05-rules.md) | Why an instruction file alone isn't enough, one source of rules for every AI, where each rule lives, enforcing rules with guardrails, and measuring whether they work |
+| [5. Writing, enforcing, and measuring rules](docs/05-rules.md) | Why an instruction file alone isn't enough, a map of the skills and hooks to build, one source of rules for every AI, where each rule lives, enforcing rules with guardrails, and measuring whether they work |
 | [6. Getting started](docs/06-getting-started.md) | What to set up first, what to add later, and what each CLI offers |
 
 ## Before you read

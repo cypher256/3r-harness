@@ -32,7 +32,7 @@ During setup, you step in only where the AI can't: when your organization's poli
 
 ## Having your AI build it
 
-Give your lead agent the parts you want and have it build what fits your environment.
+For an overview of what there is to build, see the diagram in [What to build](05-rules.md#what-to-build). Give your lead agent the parts you want and have it build what fits your environment.
 
 1. Have the lead agent read the chapter you want, then ask: "Write a plan in a GTR for building this methodology with the CLIs we have here."
 2. Have it show the plan to the reviewer agents (XPR).
@@ -51,7 +51,7 @@ These docs leave out CLI-specific syntax, such as hook event names, how to block
 
 - All three CLIs have hooks that run before and after tool use and at the end of a turn, skills that are read on demand, and subagents for delegating part of the work to an agent with its own context. Event names and ways to block differ between CLIs and change between versions, so have your agent read the current documentation before building.
 - Share the content of the rules, but have the lead agent build guardrails and skills separately with each CLI's own features. Don't expect them to behave the same everywhere.
-- Hooks are not a last line of defense. ([The Codex CLI hooks documentation](https://developers.openai.com/codex/hooks) also says that hooks are not a complete enforcement boundary.) That's why the written rules stay (see [Enforcing rules with guardrails](05-rules.md#enforcing-rules-with-guardrails)).
+- Hooks are not a last line of defense. ([The Codex CLI hooks documentation](https://developers.openai.com/codex/hooks) also says that hooks are not a complete enforcement boundary.) That's why the written rules stay (see [Keep the written rule even with a guardrail](05-rules.md#keep-the-written-rule-even-with-a-guardrail)).
 
 ---
 

@@ -14,7 +14,7 @@ A harness is the framework that an AI agent runs inside. Here it means three thi
 
 An agent works in a loop: research, build, check, fix. The harness wraps that loop from the outside so the agent doesn't keep making the same mistakes.
 
-Rules in an instruction file aren't always followed. Enforce what must always happen with guardrails, and put how to do a job in skills (see [Putting everything in the instruction file doesn't work](05-rules.md#putting-everything-in-the-instruction-file-doesnt-work)).
+Rules in an instruction file aren't always followed. Enforce what must always happen with guardrails, and put how to do a job in skills (see [Putting everything in the instruction file doesn't work](05-rules.md#putting-everything-in-the-instruction-file-doesnt-work)). The diagram in [What to build](05-rules.md#what-to-build) shows which ones act at each step.
 
 ## Fix the harness every day
 
