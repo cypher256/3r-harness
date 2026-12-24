@@ -69,10 +69,10 @@ Decide where something goes by how it gets read. Put it in the wrong place and i
 
 ### What goes where
 
-<img src="images/place.svg" alt="Where each kind of content goes and how it gets read. Rules that change how the AI behaves, and who decides what, go in the instruction file and are loaded at the start of every session. Rules that must always be followed go in the instruction file plus a guardrail (a hook or a deny rule), which runs on every action. Procedures and exact commands go in skills, read only for that kind of job. Changing facts, project history, and details of past incidents go in notes (the AI's memory feature or a set folder); only the index is loaded, and the content is read when needed. Choices that change per task (who reviews, whether to merge, who to tell) stay out of the harness; a person puts them in the request">
+<img src="images/place.svg" alt="Where each kind of content goes and how it gets read. Rules that change how the AI behaves, and who decides what, go in the instruction file and are loaded at the start of every session. Rules that must always be followed go in the instruction file plus a guardrail (a hook or a deny rule), which runs on every action. Procedures and exact commands go in skills, read only for that kind of job. Changing facts, project history, and details of past incidents go in memory (the AI's memory feature or a set folder); only the index is loaded, and the content is read when needed. Choices that change per task (who reviews, whether to merge, who to tell) stay out of the harness; a person puts them in the request">
 
-- A rule that changes behavior must go in the instruction file. Assume nobody reads the body of a note.
-- Next to a rule, keep any example to one line: when it happened, and what went wrong. Move longer stories to the notes.
+- A rule that changes behavior must go in the instruction file. Assume the AI won't read the body of a memory file.
+- Next to a rule, keep any example to one line: when it happened, and what went wrong. Move longer stories to memory.
 
 ### Deliver rules at the moment of use
 
