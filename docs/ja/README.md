@@ -1,4 +1,4 @@
-[English](../../README.md)
+<p align="right"><a href="../../README.md">English</a></p>
 
 # Claude が作り、GPT と Gemini がレビューし、人はコードに触らない
 

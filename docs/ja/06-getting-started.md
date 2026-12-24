@@ -1,4 +1,6 @@
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 5. 規則を作り、守らせ、測る](05-rules.md) &nbsp;&nbsp;|&nbsp;&nbsp; [English](../06-getting-started.md)
+<p align="right"><a href="../06-getting-started.md">English</a></p>
+
+[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 5. 規則を作り、守らせ、測る](05-rules.md)
 
 # 6. 始め方
 

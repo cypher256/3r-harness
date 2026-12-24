@@ -1,4 +1,6 @@
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 4. ZTR](04-ztr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [6. 始め方 →](06-getting-started.md) &nbsp;&nbsp;|&nbsp;&nbsp; [English](../05-rules.md)
+<p align="right"><a href="../05-rules.md">English</a></p>
+
+[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 4. ZTR](04-ztr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [6. 始め方 →](06-getting-started.md)
 
 # 5. 規則を作り、守らせ、測る
 

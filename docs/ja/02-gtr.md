@@ -1,4 +1,6 @@
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 1. 全体の考え方](01-overview.md) &nbsp;&nbsp;|&nbsp;&nbsp; [3. XPR →](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [English](../02-gtr.md)
+<p align="right"><a href="../02-gtr.md">English</a></p>
+
+[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 1. 全体の考え方](01-overview.md) &nbsp;&nbsp;|&nbsp;&nbsp; [3. XPR →](03-xpr.md)
 
 # 2. GTR（Grounded Task Record）：作業の記録
 

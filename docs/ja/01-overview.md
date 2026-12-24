@@ -1,4 +1,6 @@
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [2. GTR →](02-gtr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [English](../01-overview.md)
+<p align="right"><a href="../01-overview.md">English</a></p>
+
+[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [2. GTR →](02-gtr.md)
 
 # 1. 全体の考え方
 

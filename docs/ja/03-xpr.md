@@ -1,4 +1,6 @@
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. GTR](02-gtr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [English](../03-xpr.md)
+<p align="right"><a href="../03-xpr.md">English</a></p>
+
+[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. GTR](02-gtr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md)
 
 # 3. XPR（Cross-Provider Review）：別の会社の AI に頼む場面と回し方
 
