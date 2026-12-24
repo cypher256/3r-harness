@@ -137,7 +137,7 @@ For a new product whose spec you control, they often are. 3R itself is built on 
 
 OpenAI has published a case where it [built a product of its own with no hand-written code](https://openai.com/index/harness-engineering/). Human code review was optional, almost all review moved to agents, and people set priorities and validated the results. But the project started from an empty repository, and the article warns against assuming the approach carries over without a similar investment. 3R describes what that investment looks like for teams that don't control the spec alone and have a long history behind them.
 
-Vendors also offer tools for getting a review from another company's AI, such as [OpenAI's plugin for calling Codex from Claude Code](https://github.com/openai/codex-plugin-cc). 3R adds the process around that: when to ask, what to hand over, and when to stop.
+Vendor docs naturally center on the vendor's own AI. How to combine AIs from different companies is up to you. Tools to connect them exist, such as [OpenAI's plugin for getting a Codex review from Claude Code](https://github.com/openai/codex-plugin-cc). 3R defines the process: when to ask, what to hand over, and when to stop.
 
 [When the spec isn't yours to decide →](docs/01-overview.md)
 
