@@ -1,0 +1,219 @@
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 4. ZTR](04-ztr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [6. Getting started →](06-getting-started.md)
+
+# 5. Writing, enforcing, and measuring rules
+
+Give every AI its rules from one source, choose where each rule lives by how it gets read, enforce the ones that keep getting broken with guardrails, and measure the effect so you can cut back.
+
+The lead agent does all the work in this chapter. A person only points out in chat what the AI hasn't noticed, and approves the few changes that need it (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)). Rules, hook code, and hook tests are treated like product code: people neither write them nor read them ([ZTR](04-ztr.md)).
+
+## Putting everything in the instruction file doesn't work
+
+It's easy to think that all you need is a good CLAUDE.md, AGENTS.md, or GEMINI.md (called instruction files here). You do need one, but it is only one part of a harness.
+
+**Enforce what must always happen with guardrails (hooks), and put how to do a job in skills. Keep the instruction file short, with only what every session needs.**
+
+An instruction file is text that the AI reads. On its own it enforces nothing; the AI decides whether to follow it. The longer it gets, the less reliably it's followed, and the less context is left for the work. A common complaint is that the AI "completely ignores" the file or "forgets everything." But even when the AI has read the file, it may not follow it. An AI may even tell you, "I read the rules, but I didn't follow them." Adding stronger wording only makes the file longer. In a long session, the CLI may also replace older messages with a summary, and rules the AI read along the way can get lost. Hooks run outside the conversation, so this doesn't affect them.
+
+The official documentation for each CLI describes a size target, a size limit, or the cost of sending the whole file every time, and offers other places to put things.
+
+| CLI | The instruction file | Where the rest goes |
+|---|---|---|
+| Claude Code | [CLAUDE.md is context, not enforced configuration. Aim for under 200 lines per file; longer files are followed less reliably](https://code.claude.com/docs/en/memory) | [Rules you don't want left to the AI's judgment go in hooks or deny rules](https://code.claude.com/docs/en/best-practices) |
+| Codex CLI | [Codex stops adding AGENTS.md files once they reach a combined 32 KiB (the default)](https://developers.openai.com/codex/guides/agents-md) | [Repeated work goes in skills. A short, accurate AGENTS.md beats a long, vague one](https://developers.openai.com/codex/learn/best-practices) |
+| Gemini CLI | [The full contents of GEMINI.md are sent with every prompt](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) | [Skills load their contents only when needed](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md). [Hooks can enforce policies](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/index.md) |
+
+Skills are also text that the AI reads, so they can't enforce anything either. The difference is that a skill loads only for the job it covers, so it can go into detail without using up context the rest of the time. Hooks run on the actions you set them for, no matter what the AI decides, but depending on how they're written, things can slip past them. So don't rely on any one of the three; use them together.
+
+## One source of rules
+
+When you use AI from several companies, each wants its own instruction file (CLAUDE.md, AGENTS.md, GEMINI.md). Maintain them separately and they soon drift apart, so keep a single source of truth (SSOT). When a reviewer agent works from different rules than the lead agent, its findings miss the point.
+
+<img src="images/source.svg" alt="A script builds each AI's instruction file (for example, CLAUDE.md, AGENTS.md, GEMINI.md) from the shared rules plus that AI's own additions. Generated files are never edited directly. The lead agent (for example, Claude) and the reviewer agents (for example, GPT and Gemini) each read their own file. A test checks that the generated files match the source">
+
+### The files
+
+| File | Contents | Who edits it |
+|---|---|---|
+| Shared rules | Rules that apply to any AI: research before answering, never write down personal data, send finished work for review, how to write documents | The lead agent. A person approves the changes that need it |
+| Per-AI additions | What applies to only one AI: how to use that CLI's tools, workarounds for that AI's habits | Same as above |
+
+- If an AI's instruction file supports imports, with syntax like `@filename`, use that to load the shared rules. Use a script to assemble a single file only for those that don't.
+- Put "This file is generated. Edit the source instead." at the top of each generated file, so an AI doesn't try to edit it directly.
+- Changing the source and regenerating the files count as one task.
+
+### Shared or per-AI?
+
+When in doubt, ask: "Would I want another company's AI to follow this rule too?"
+
+| Who should follow it | Where it goes | Example |
+|---|---|---|
+| Every AI | Shared rules | "Check every source before writing a conclusion" |
+| Only this AI | Per-AI additions | "In this CLI, run long jobs with its background option" |
+| It's a mechanism for getting a rule followed | That AI's hooks and skills. The instruction file still keeps at least one line on what the rule protects, plus the name of the mechanism | "The X guardrail blocks this. Follow the rule even when the guardrail stays silent." (For why, see [Keep the written rule even with a guardrail](#keep-the-written-rule-even-with-a-guardrail)) |
+
+Don't mention features of a particular CLI (hooks, skills, specific commands) in the shared rules, because they mean nothing to the other AIs. Check this with a test as well.
+
+### Reviewers read the same rules
+
+Reviewer agents also read their own instruction file every time they start. If that file is generated from the shared rules, they judge by the same standards as the lead agent, and they can point out when the lead agent has broken a rule.
+
+## Where rules live
+
+Decide where something goes by how it gets read. Put it in the wrong place and it either never gets read, or gets read every time and fills up the context window.
+
+### What goes where
+
+| Content | Where | How it gets read |
+|---|---|---|
+| Rules that change how the AI behaves, and who decides what | Instruction file (CLAUDE.md, AGENTS.md, GEMINI.md) | In full, every session |
+| Procedures and exact commands | Skills | Only for that kind of job |
+| Changing facts, project history, details of past incidents | Notes (the AI's memory feature, or Markdown files in a set folder) | Only the index is loaded; the content is read when needed |
+| Rules that allow no exceptions | Instruction file plus a guardrail (see [Enforcing rules with guardrails](#enforcing-rules-with-guardrails)) | On every action |
+| Choices that change per task (who reviews, whether to go as far as merging, who to tell at the end) | Not in the harness. A person writes them in the request | That task only |
+
+- A rule that changes behavior must go in the instruction file. Assume nobody reads the body of a note.
+- Next to a rule, keep any example to one line: when it happened, and what went wrong. Move longer stories to the notes.
+
+### Deliver rules at the moment of use
+
+An AI doesn't always follow a rule just because it is in the instruction file. Laborious ones, like "check every source," are the first to go: once an answer seems to be in sight, the AI tends to stop looking. So state the same rule again, briefly and by name, along with the request.
+
+Saying the same thing every time isn't wasteful. Pasting the same text by hand every time is. So split it in two.
+
+| Part | Examples | How it gets delivered |
+|---|---|---|
+| What never changes | The sources that must be checked, the principles to follow, self-review, and review by the reviewer agents | Put it in a skill for each kind of task (write a record, review, build) that a person starts with a short command. The full text then reaches the lead agent on the spot |
+| What changes per task | The per-task choices in the table above | The person adds it to the command |
+
+- If you put the changing part in the harness, people stop seeing it, old choices linger, and both the person and the AI work from wrong assumptions.
+- When a task-specific choice in the request differs from a default in the harness, the request wins. Rules that protect secrets and personal data are never waived, even on request. To loosen a gate, the lead agent first says what would get through, and a person approves it. Have the lead agent state in one line which choices it is going with before it acts, so the person can catch a misunderstanding.
+- These rules now live in both the skill and the instruction file, so follow [Handling duplicates](#handling-duplicates).
+
+### Layers of instruction files
+
+[A harness has layers](01-overview.md#a-harness-has-layers) covers the three layers (all projects, some projects, one project) and why each role has its own set. To choose a layer, ask: "Is this also true on other projects?" The generation described in [One source of rules](#one-source-of-rules) is for the all-projects layer. If other layers also need to reach more than one AI, build them the same way.
+
+### Every time you add a rule
+
+Whenever a rule is added, changed, or removed, have the lead agent do the following. Make this a skill too.
+
+1. Before writing, search every layer for a rule that already says the same thing, including in different words. If there is one, change it instead of adding another.
+2. Decide where it goes (the table above).
+3. Don't tack it on. Reread the section and rework it so nothing overlaps or conflicts.
+4. If there are duplicates (below), update all of them.
+5. Check that the guardrail's message and the terms it looks for still match the rule. If you change a guardrail, run its tests.
+6. Show it to another company's AI ([XPR](03-xpr.md)).
+7. Commit it to git.
+
+### Handling duplicates
+
+The default is DRY: keep one original and refer to it from everywhere else. Duplicate on purpose where the AI is likely to fail because it won't follow the reference: exact commands inside a skill, prohibitions, safety rules.
+
+- When you duplicate something, write next to the original: "Also in X. Change both."
+- When in doubt, choose whichever makes the AI fail less often.
+
+### Clean up regularly
+
+Adding rules one at a time eventually leads to overlaps and contradictions. Set a threshold, such as the length of the instruction file or the time since the last cleanup, and go through everything when you pass it. Before you start, take a backup that can't be overwritten.
+
+## Enforcing rules with guardrails
+
+Enforce the rules that get broken most with guardrails: hooks that run before or after the AI acts.
+
+### Block or warn
+
+<img src="images/guard.svg" alt="A guardrail (hook) runs before or after an AI action such as a file write or a command. If the guardrail can determine automatically whether the rule was followed, it blocks the action and says what's wrong and how to fix it. The AI reads the reason, fixes the problem, and tries again. If it can't tell, it warns, and the AI reads the content and decides">
+
+| Type | Examples |
+|---|---|
+| Block | Stop an attempt to read a secret file. Stop a commit whose subject doesn't follow the agreed format. Stop a write to a GTR that lacks a required section |
+| Warn | Before an instruction file is edited, remind the AI to look for an existing rule first |
+
+### Don't make a person approve every action
+
+By default, CLIs ask a person for permission before running commands or editing files. That ties someone to the screen and makes it impossible to run many tasks in parallel. It also tends to turn into clicking "approve" without reading. So run the agent in a mode that doesn't ask, and let guardrails and deny rules stop dangerous actions.
+
+- Build the guardrails and deny rules first, and test that they still block in that mode. Only then switch over. In Claude Code, for example, [hooks that deny an action](https://code.claude.com/docs/en/hooks-guide) and [deny rules](https://code.claude.com/docs/en/permission-modes) still apply in the mode that skips permission prompts (`bypassPermissions`). Don't assume other CLIs work the same way.
+- Things can get past guardrails (see [Keep the written rule even with a guardrail](#keep-the-written-rule-even-with-a-guardrail)). The Claude Code documentation says to use this mode only in isolated environments, such as containers or VMs without internet access. If you run it on your everyday machine, add layers that limit the damage when something gets through:
+  - Make irreversible actions the first things you block: deleting whole folders, force-pushing, and discarding uncommitted changes.
+  - Keep automatic backups somewhere other than that machine.
+  - Keep credentials that can change production out of the AI's reach.
+- Some CLIs have a mode where another AI, rather than a person, decides whether to allow an action. Use that until those layers are in place.
+
+### What to specify for each rule
+
+Before building a guardrail, the lead agent writes down the following in the GTR for each rule. This is the methodology part. It then writes the code from the CLI's official documentation.
+
+| Item | Example |
+|---|---|
+| When it runs | Before a tool runs, after it runs, at the end of a turn, when a person's message arrives, at session start |
+| What it looks at | The command string, the name and content of the file being written, the text of the AI's last response |
+| What it blocks or warns about | "If the last response does nothing but wait while something is running in the background (a review, a test run), block it and tell the agent to keep working" |
+| Exceptions | What must not be blocked, such as read-only commands |
+| The message | What the AI sees when it is blocked: what's wrong and how to fix it |
+| Tests | Both cases that should be blocked and cases that should pass |
+
+### Keep the written rule even with a guardrail
+
+Things get past guardrails, depending on how they are built.
+
+| How it gets past | Example |
+|---|---|
+| The guardrail crashes, or its settings file is broken | Some CLIs let the action through when a hook fails. A broken settings file can disable every guardrail at once |
+| It matches words or patterns | It misses the same thing said differently |
+| It sees only certain tools or paths | It watches file writes but not files rewritten through shell commands |
+| No automatic check can really tell whether the rule was followed | Whether research was actually done can only be judged by whether a required line is present |
+
+So for every guardrail, keep at least one line in the instruction file saying what it protects. If any row above applies, keep the full rule, with its conditions, exceptions, and reasons, and add: "The X guardrail blocks this. Follow the rule even when the guardrail stays silent."
+
+### Told twice? Build a safeguard
+
+When a person has pointed out problems with the same root cause twice, don't just add another written rule. The AI in the next session won't remember being corrected in the last one. "I'll be more careful next time" fixes nothing.
+
+1. Prevent it as close to the source as you can. In order of preference: design (make the mistake impossible), types, static analysis, tests, guardrails. A written rule alone is the last resort.
+2. If you build a check or a guardrail, prefer what costs no context, meaning check scripts (and their tests) that run without the AI reading them. First see whether adding a case to an existing guardrail or check is enough.
+3. Add a test case that proves it really catches the problem.
+4. For what can't be detected automatically, such as paraphrases and misread meaning, write down why, and what will catch it instead: a step written into a skill, or something for reviewers to look for.
+
+Use guardrails that warn by adding text sparingly. Everything they add takes up context.
+
+### Test the guardrails too
+
+Use examples to check that each guardrail blocks what it should and lets correct actions through. After changing one, run every example before using it. When you find something that was blocked by mistake, add it to the tests before fixing it. As with product code, break the guardrail's checks on purpose and see whether an example fails (see mutation testing in [Chapter 2](02-gtr.md)). If none does, add one that covers that check.
+
+### Log every hit
+
+Whenever a guardrail blocks or warns, log the rule's name and the time. The next section counts these.
+
+## Measuring whether rules work
+
+Rules tend to pile up. The more there are, the more text is read every session, the more context it takes, and the less reliably the later ones are followed. When you want to cut or shorten a rule, measure first to see whether you can.
+
+### Count the hits
+
+Count the logged blocks and warnings for each rule.
+
+| Result | What it means |
+|---|---|
+| A rule that is hit often | The AI breaks it often. Keep both the written rule and the guardrail |
+| A rule that hasn't been hit in a long time | Either the AI no longer breaks it, or the guardrail isn't working. Find out which before shortening it |
+| A warn-only rule that is still broken after the warning | A warning isn't enough. See whether it can be made to block |
+
+Go over the counts on a regular schedule, such as once a month.
+
+### Compare before and after
+
+To find out whether a rule can be shortened, run an A/B test.
+
+1. From past tasks, pick situations where the rule should matter: ones where it blocked something or someone pointed out a violation.
+2. Give the AI the same request under the old rules (A) and the new rules (B). Keep the repository and the request identical and change only the rules.
+3. Compare whether the rule was followed and whether the output was correct. Have another AI judge without knowing which is A and which is B (LLM-as-a-judge).
+4. If a rule stops being followed under B, don't shorten it.
+
+- A single run is subject to the model's non-determinism. Run each situation several times.
+- Use the same model and reasoning effort for A and B, and record both. When the lead agent moves to a new model, don't carry over old results; measure again. The same effort level can behave differently from model to model, so choose the level again for the new model before measuring.
+- If the test has the lead agent swap out your real instruction files, run it when no other AI is working, and confirm afterward that the originals are back.
+
+---
+
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 4. ZTR](04-ztr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [6. Getting started →](06-getting-started.md)

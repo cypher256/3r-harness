@@ -1,0 +1,118 @@
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. GTR](02-gtr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md)
+
+# 3. XPR (Cross-Provider Review): working with AI from other companies
+
+XPR is more than code review. The idea is that no decision rests on a single company's AI alone. "Review" here covers every kind of second look by another company's AI, including consultations and cross-checks, and the AI that does it is called a reviewer agent throughout. The lead agent turns to reviewer agents before starting, before answering, when work is finished, and before anything is published or sent (see [When to ask](#when-to-ask)). The diagram shows one round of the review part.
+
+<img src="images/xpr.svg" alt="The lead agent (for example, Claude) builds something and reviews it itself, then shows the same version to reviewer agents from other companies (for example, GPT and Gemini) in parallel. It verifies each finding, decides whether to accept it, and makes fixes. It also judges whether critical findings remain, repeats until none do, and then pushes. No human takes part in this loop; only the lead agent and the reviewer agents do">
+
+## Why another company's AI
+
+Self-review by the lead agent works. Unlike at the start of the task, it now has the facts it gathered and a finished piece of work in front of it. But a review in the same conversation tends to carry over the assumptions the work began with, and some misses are shared by every instance of the same company's AI. AI from another company often misses different things, so it can find what's left. That is why the lead agent fixes what its own review turns up first, then shows the result to another company's AI.
+
+In our records, 100% of tasks that had been through self-review still had a finding from another company's AI that was accepted and fixed. Among tasks reviewed more than once, the share with a critical finding fell from 44% in the first round to 11% in the last (see [Results so far](../README.md#results-so-far) for the full table).
+
+<img src="images/blind.svg" alt="Three instances of one company's AI have overlapping blind spots, so the misses they share remain. With two companies, only what both miss remains, and with three, even less. Different companies' AI can still miss the same thing, so the overlap never reaches zero">
+
+- Use at least two companies. Even a single reviewer from another company helps. In the same records, in the first round after the self-review, each reviewer on its own produced an accepted finding in at least 95% of tasks. A second one is worth having, too: in 81% of the rounds with a critical finding, only one of the two raised one.
+- Plenty of tools already let one company's AI review another's work. XPR differs in making review part of the whole way of working: every AI gets the same rules (see [One source of rules](05-rules.md#one-source-of-rules)), fixes are finished before the push, and the GTR logs which findings were accepted and why the others were rejected ([chapter 2](02-gtr.md)).
+
+## When to ask
+
+Whenever one of these moments comes up, ask. Every time.
+
+<img src="images/when.svg" alt="When building: after the request, consult before starting, review when the work is finished, and review again before anything is pushed, posted, or sent. When answering: cross-check before writing the answer to a question. The cross-check is sent in the background before the lead agent starts thinking. The text of an outgoing reply also gets the review before it is sent. Consultations, cross-checks, and reviews all go to AI from other companies (the reviewer agents). AI does everything except the request and the question">
+
+These are the typical moments.
+
+| When | What to ask for | What it covers |
+|---|---|---|
+| Before starting (before a decision that is hard to reverse) | Consultation | Just before writing down a design decision, when the possible causes won't narrow down, when torn between two options, or when an assumption falls apart and the design has to be redone. Send the facts and the options rather than finished work, and ask only for an opinion on direction |
+| Before answering | Cross-check | Any question where a wrong answer goes straight to a person or outside the team: replies to people, the substance of a message to someone else, urgent questions. If you're in a hurry, use quick-answer mode below. Once a reply is written, it also gets reviewed before it is sent. Send the same question in the background before the lead agent starts thinking (sending it afterward adds the wait on top), then compare the two answers before replying |
+| When finished (for a GTR, before implementation starts and each time it changes in conversation; for the implementation, once after all tests, before committing and reporting completion) | Review | Everything that was made: code, tests, configuration, design docs, the GTR and GTR View, and the harness itself |
+| Before posting or sending (ticket text, comments, PR descriptions, chat messages) | Review | The text itself, even if it's short and even if it's urgent. Never post first and review later |
+
+- "It's small" and "it's urgent" are not reasons to skip. If you skip the cross-check when rushed, a wrong assumption from a single AI goes straight to a person. Keep the check and remove the wait instead, using quick-answer mode.
+- Quick-answer mode is how to cross-check in a hurry. (1) Send the same question in the background before the lead agent starts thinking. If your setup can run a reviewer in the background, the two think in parallel and you wait only as long as the slower one takes. (2) Lower the reviewer's reasoning effort so it answers sooner. Which questions deserve this mode depends on you and how you work; treat the table as a starting point. Consultations and reviews for actual work use normal effort.
+- Consultations and cross-checks take one pass. The reviewer's answer is still a hypothesis: the lead agent checks it against primary sources before accepting it. If one of them shaped the work, note who was asked and what was accepted next to the decision in the GTR. This is separate from the log of review rounds.
+- The unit of review is a coherent piece of work, the same unit a [GTR](02-gtr.md) covers: building one feature or service, changing one feature, fixing one bug. Don't review file by file. Split it only where later work builds on a decision and a mistake would be expensive to undo.
+- The rest of this chapter, from "Running a round" to "The log," is about reviews.
+
+## Running a round
+
+The steps are in the first diagram of this chapter. Three things it doesn't show:
+
+- The example has two reviewers, GPT and Gemini, but one, or three or more, works the same way. Run them in the background while the lead agent gets on with other work.
+- Prove findings about behavior by running code wherever possible. Write a test with the input the finding describes, see whether it really fails, and decide with the spec in hand. For findings that can't be run, such as structure or wording, check the code and the sources.
+- Before accepting a finding, check whether the fix would make this file differ from others that play the same role. If it would, don't change just this one; make it a separate task that changes them all.
+
+## What to send
+
+| Send | Contents |
+|---|---|
+| The request | "Don't edit files; return findings only." "For each finding, give a severity (critical, major, minor), the evidence, and a fix." What to look for, such as incorrect behavior, security holes, and over- or under-engineering (see [Quality sections](02-gtr.md#quality-sections)). Findings rejected in earlier rounds, so they don't come back |
+| The changes | The full diff, no matter how many files it touches. In an ordinary round, full text is needed only for a few representative files |
+| The full text | After restructuring or rewording, and for the final version before stopping. A diff alone hides contradictions between what changed and what didn't |
+
+For what must not be sent, see [Sending data to another provider safely](#sending-data-to-another-provider-safely).
+
+## Stopping criteria
+
+A critical finding is one about incorrect behavior, a security hole, or data loss or corruption.
+
+| Situation | What to do |
+|---|---|
+| There is a critical finding | Fix it and run another round, however many rounds that takes. The work isn't done while a critical finding is open |
+| No critical findings, but you fixed a major one that affects behavior or the spec | Run another round |
+| No critical findings, and you fixed only wording or small details (minor findings, and major ones about wording alone; the same goes for rejected ones, with the reason logged) | You can stop |
+| You rejected a major finding that affects behavior or the spec | You can stop if you log evidence from a primary source. If you can't, accept the finding |
+| You made fixes after the final full-text round | Use the rows above. If you fixed a critical finding, or a major one that affects behavior or the spec, run another round |
+
+- Always review, but scale the number of rounds and the amount of testing to the risk. Data migrations and hard-to-reproduce bugs get more of both. For a small fix, decide up front where to stop (say, one run of the affected tests and one full run at the end), and don't rerun passing tests when neither code nor configuration has changed.
+- If critical findings persist round after round, or the reviewers disagree and the lead agent can't settle it, it writes the history and the evidence into the GTR and hands the decision to a person (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)).
+- To save usage: if none of a reviewer's findings were accepted in a round, you can run the next ones with the other reviewer only and bring the first one back for the full-text round.
+- If a reviewer hits its usage limit, don't call it again until the limit resets, and use the other one in the meantime. If no reviewer is available, write "not reviewed" in the GTR and don't call the work done.
+
+## The log
+
+Whatever was reviewed (code, design docs, outgoing text, the harness, the GTR itself), log each round in the same format at the end of that task's GTR ([chapter 2](02-gtr.md#the-review-log) shows the format). When the GTR itself was reviewed, its findings go in the same place. The review covers the body as it stood then, so adding to the log doesn't call for another round.
+
+- Who reviewed: the lead agent's self-review, each reviewer agent, and human decisions. Identify each AI by name, such as Claude or GPT
+- Time taken, model, reasoning effort, and tokens used
+- The number of critical findings, headings of accepted findings, and each rejected finding with its reason
+
+## Sending data to another provider safely
+
+XPR means handing work, background material, questions, and images to another company's AI, and all of it goes to that company's servers. Before you adopt XPR, a person checks your contracts and company policy and decides what may be sent. Even within those limits, take out anything that must not leave before you send it.
+
+### Name exactly what you send
+
+| Do | Don't |
+|---|---|
+| Name the files, diffs, and material the consultation, cross-check, or review needs | Ask it to "look at everything" without deciding what it gets |
+| To look for missed spots, let a reviewer search for files that use the changed code, but only in repositories you have confirmed contain no secrets or personal data, including files git doesn't track, such as environment settings and logs | Let a reviewer search a folder that contains secrets or personal data |
+| Run reviewers read-only, in a mode that can't change files | Give reviewers permission to write or run commands |
+| For a long request, put the agreed material in one file and have the reviewer read that | Run a reviewer in a folder that contains files with secrets |
+
+### Take these out first
+
+| Remove | Examples |
+|---|---|
+| Personal data | User names, identifying numbers such as member or account IDs, addresses, phone numbers, usage history, including anything in logs, data, or screenshots from production or production-like environments |
+| Secrets | Passwords, API keys, tokens, connection strings |
+| Names of people outside your organization | Contacts at customers or partners. They haven't agreed to have their names sent to an AI provider, so refer to them by role, such as "the customer's contact" |
+
+- If the format of a value matters, mask it (for example, `********1234`).
+- Don't send images or logs that show personal data. Transcribe the part you need and mask it.
+- Internal sequential IDs that only the system uses, such as database primary keys that users never see, are fine to send. Just don't link them to personal data: put the two in the same table or sentence and the pair becomes personal data.
+
+### Keep secret files from the lead agent too
+
+Use the permission settings of the lead agent's CLI to block reads of secret files, such as credentials, keys, and the login files of the AI CLIs.
+
+- Permission settings often look only at the text of a command, so they can't stop a read that happens inside a script. Put "never read secret files" in the written rules as well, for the same reason given in [Keep the written rule even with a guardrail](05-rules.md#keep-the-written-rule-even-with-a-guardrail).
+- Block irreversible operations, such as force pushes and commands that discard uncommitted changes, with the same settings.
+
+---
+
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. GTR](02-gtr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md)

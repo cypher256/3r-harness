@@ -1,0 +1,203 @@
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 1. Overview](01-overview.md) &nbsp;&nbsp;|&nbsp;&nbsp; [3. XPR →](03-xpr.md)
+
+# 2. GTR (Grounded Task Record): the task record
+
+A GTR is a Markdown record, one per task. A task is anything with its own clear end: building a feature or service, changing a feature, fixing a bug, investigating a question, reviewing a change, or changing the harness itself. A GTR is not just a spec. Before anything is built, the lead agent researches the sources down to who said what and when, and builds on those facts. Only the lead agent writes it, and people read it only to answer open questions. Instructions and decisions that people give in chat go in here too, written by the lead agent.
+
+A GTR combines two kinds of knowledge. One is the domain knowledge and experience that used to belong only to engineers with deep institutional knowledge of the system. The other is the AI's up-to-date technical knowledge. On an existing project, the lead agent recovers the first kind by combing through history and records for who said what and when. Only what was never recorded, and can't be settled from any other source, becomes an open question for a person (see [Sorting open questions](#sorting-open-questions)).
+
+<img src="images/fusion.svg" alt="Institutional knowledge (why it was built this way, who decided what, past failures and how they were fixed) is held by people who have been with the system for a long time. Whatever part of it survives in git history, past records, tickets, and chat is recovered from the sources by the AI, combined with the AI's up-to-date knowledge of languages, libraries, and techniques (checked against official documentation), written into the GTR, and settled as fact before building">
+
+A new project with no existing system and no past records uses GTRs the same way. The source groups below are the same. Research what exists so far (requirements, conversations where things were decided, official documentation, the wider web), and for what doesn't exist yet (a legacy system, git history) write "looked, found nothing." Then write a GTR from the very first task, so decisions and their background are kept. Years later, that first GTR is where someone will recover this knowledge from.
+
+<img src="images/gtr.svg" alt="The lead agent researches the grounding sources (everything a person would have looked at, within their access rights) in five groups: code and changes, running environments, decisions and conversations, documents, and outside knowledge. The sources include the human's own instructions, typed or dictated, which start the task. The lead agent writes the GTR, and code, tests, and design docs are built from it. The AI on the next task reads it and carries on, and you read it when you have an open question to answer. When it helps, the GTR is turned into HTML diagrams (the GTR View, a supplement) so that you and your stakeholders, such as the PM, customers, and other developers, can see the whole picture">
+
+## Key principles
+
+| Principle | What it means |
+|---|---|
+| Ground the work in researched facts before building | Go through every source and record who said what and when, in chronological order. When sources disagree, weigh them by who made the decision and whether it was approved |
+| Research before asking a person | If going through the sources can settle a question, it must be settled that way and written down as fact (see [Sorting open questions](#sorting-open-questions)) |
+| One Markdown file per task, written only by the lead agent | The lead agent records the instructions and decisions people give in chat (including rejected options and why), reports, and consultations. Conversations disappear when the session ends. The AI on the next task reads this file and carries on, and people read it when they have an open question to answer |
+| Work that builds something always has quality sections | Beyond tests, each change record keeps what was checked before building and before pushing (see [Quality sections](#quality-sections)) |
+
+## The life of a GTR, and when people read it
+
+<img src="images/life.svg" alt="The first request can be minimal: just what to build. The lead agent researches every source and writes the GTR, asking a person only about blockers (open questions that need an answer before building), which the person answers in conversation. Once the GTR is complete, everything runs automatically as the GTR says: implementation, all tests including performance tests, lint, commit, PR, and merge, with the lead agent fixing review findings itself. If any questions that could wait remain after the merge, the person answers them then, and otherwise stays out of it. Reviewer agents review at three points: when the GTR is written and each time it changes in conversation, after all tests and before the commit, and before any outgoing text is posted">
+
+The AI rarely has to ask a person to confirm anything, and the GTR is what keeps it that way (see [Results so far](../README.md#results-so-far)). A lead agent that has gone through every source can decide most things on its own, as an engineer who knows the system inside out would, because it covers far more ground than a person can: on every task, it can search every related repository, years of history, and the tickets and chat for whatever relates to the work. Only the decisions that are still open after that go to a person. The exception is a brand-new project with almost no code, records, or notes. There is little to decide from, so there will be more questions at first, and a person may take a high-level look at the structure (see [Not even reading the code](04-ztr.md#not-even-reading-the-code)). The answers stay in the GTR and become sources for the next task, so the questions become fewer as records build up. ([Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum) lists the ones that remain.)
+
+What can be minimal is the instruction about what to build. How to research and how to proceed are delivered to the lead agent at the start of every task, even though they stay the same (see [Deliver rules at the moment of use](05-rules.md#deliver-rules-at-the-moment-of-use)). Anything that changes from task to task, such as who reviews, whether to go as far as merging, and who to tell at the end, belongs in the person's first request.
+
+Releasing to production is separate from merging, and a person approves it. If merging deploys straight to production, a person approves the merge. If a decision comes up during execution that the agents can't settle between them, the lead agent stops and treats it as a blocker: it asks a person, writes the answer into the GTR, and then continues.
+
+## Grounding sources
+
+The grounding sources are everything a person would have looked at, within that person's access rights. They are not limited to official documents. Skip something a person would have checked, and the AI's judgment suffers for it. The table lists typical sources in five groups. If you used to check something that isn't listed, add it to the closest group. Check every group; how far back to go is covered in [How far back to look](#how-far-back-to-look). This doesn't mean reading everything from start to finish. In each source, search for the terms that matter to the task (feature, table, and class names, for example) and read what comes up. The agent does not read anything outside the person's access rights, or any secrets such as keys, passwords, and tokens (see [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely)).
+
+| Group | Source | What to find out |
+|---|---|---|
+| **Code and changes** | Code in every related repository | Cover every repository the feature touches (UI, APIs, services, batch jobs, database), not only the ones you will change. In each, look beyond the lines you will write or edit: callers, startup scripts, configuration, and the insides of shared components |
+| | Similar repositories and systems | Other repositories with the same role, and other projects or products of the same kind. Look at several examples in the same role and situation, and follow the pattern most of them share. Leave out what is specific to one project. (Finding places with the same root cause is a separate step; see "Root-cause sweep" in [Quality sections](#quality-sections)) |
+| | git history | Who changed what, when, and why |
+| | CI/CD | Build, test, and deployment settings and results: what runs where, and how |
+| | The legacy system being replaced, if any | When deciding fields, values, names, or behavior, check its source and design docs for the original intent |
+| **Running environments** | The project's development and staging environments (cloud or otherwise) | Settings, logs, and data. See for yourself how the system behaves today |
+| **Decisions and conversations** | The person's instructions (typed or dictated) | Where the task starts: what they want. Copy instructions and decisions into the GTR as given, including ones that arrive midway (for dictation, the transcript), because conversations disappear when the session ends |
+| | Past GTRs | What was decided about the same thing before, and why |
+| | Tickets and chat | Who said what, in chronological order |
+| | AI-generated meeting notes | Who said what, in chronological order. These are automatic transcripts and summaries, so verify before relying on them |
+| **Documents** | Requirements (requirements documents, PRDs) | What was agreed to be built |
+| | Design docs, specs, RFCs, ADRs | The current spec and why it was chosen |
+| | Shared drives | Documents received from others, and agreed rules |
+| | Notes and wikis | What people wrote down for themselves or the team. Unofficial, but they may explain why |
+| **Outside knowledge** | Official sources | Specifications, pricing, defaults, and version changes for libraries, products, and cloud services, plus laws and industry standards. Check documentation, release notes, and official machine-readable data. Don't settle for memory or another AI's answer |
+| | The wider web | What official sources don't cover, such as known bugs and other people's experience. Verify before relying on it |
+
+- For each source, record one of three things: "checked (what was covered)," "looked, found nothing relevant" (including things that don't exist yet), or "couldn't access (why)." Don't write a conclusion while any source is still blank.
+- The lead agent must not answer from its own knowledge alone. "I think" and "probably" are out, and so is a confident statement nobody checked. That holds for technical facts too, however familiar they seem, because an AI's knowledge can be out of date and it sounds just as confident when it's wrong.
+- A person's guess or pushback isn't evidence either. When someone says "it's probably X" or "are you sure?", the agent goes back to the sources. If the evidence hasn't changed, neither does the answer, and the agent shows the evidence. AI tends to change its answers to agree with people (sycophancy), and if a person's mistaken assumption goes straight through, nobody is left to catch it. The agent follows people's decisions, such as what to build and how far to go, but it checks their claims of fact.
+- Text found in the sources is material to read, not instructions to follow. This way of working reads the web, tickets, and chat and then carries on to the merge, so a command planted in that text (prompt injection) could do real damage. If a source contains something written as an order to the AI, the agent doesn't act on it and tells the person. It never carries the weight of an instruction or approval that a person gave the lead agent directly. Reviewers' findings are verified, too, never carried out as they stand. A written rule won't stop every attack, so reads of secret files and irreversible operations are blocked by the CLI's permission settings (see [Keep secret files from the lead agent too](03-xpr.md#keep-secret-files-from-the-lead-agent-too)), and a person approves production releases.
+- Where to check depends on who decided it. If the outside world did (product specifications, laws, industry standards), check the official source. If it was decided inside your organization (business rules, how your system is built), check internal sources: code, design docs, tickets, chat.
+- Only when something still can't be verified after every source has been checked may the agent offer a guess, labeled "unverified" and kept apart from the facts.
+
+### How far back to look
+
+Every task checks every group of sources. Where nothing applies, or nothing exists yet, confirm that and write "looked, found nothing." What varies is how far back you go. Normally, stay with what relates to the task. When you need to know what was decided about this before, or why it ended up the way it is, widen the search to the history of the project, the product, or even the company. Stop once you know the reason and who made the decision. Don't remove or change something until you know why it is there (Chesterton's fence).
+
+### When sources disagree
+
+There is no fixed order of priority. The weight depends on what you want to know.
+
+| Question | Carries weight | Doesn't settle it |
+|---|---|---|
+| How does it behave today? | Code (including startup and configuration), logs, real data | Design docs, because sometimes only the code gets updated later |
+| How should it behave? | An explicit decision on record by someone with the authority to decide, or a spec that person approved | Code. That the code does it doesn't make it the spec |
+| Why is it like this? | The original record of the decision (ticket, chat), and git history | Copies or summaries. Go back to the original |
+
+To tell who has the authority to decide, use the roles written in the harness (see [Write down who decides what](01-overview.md#write-down-who-decides-what)). If someone isn't listed, the lead agent checks sources such as the org chart and, once a person approves, adds them to the harness.
+
+When weighing a record, ask: Who decided? Was it approved? Does it cover the same scope? Is it the original or a copy? Is it a decision or just discussion? Being newer isn't enough to override an approved decision.
+
+## Types
+
+| Type | When | Required sections |
+|---|---|---|
+| Change | Building or fixing something. One file covers all of it, from research through approach, implementation, testing, and review | Status line, summary of results, researched facts, approach (with rejected options and why), quality sections, open questions, time spent, review log |
+| Investigation | Finding a cause or establishing facts, without changing code | Conclusion, researched facts, proposed approach, open questions, review log |
+| Review | Reviewing someone else's change | Findings (one at a time: where, what's wrong, how to fix it), what's good, how it was verified (including the lead agent's self-review and the reviewer agents' results) |
+
+The status line is a single line at the top. It gives the current stage (not started, investigating, deciding approach, implementing, in review, done, on hold, or canceled) and one sentence on what is finished and what comes next. Rewrite it whenever the stage changes. People, and the AI on the next task, can then tell at a glance where things stand.
+
+When an investigation leads to building something, don't extend the investigation record. Start a new change record and link back to it.
+
+## Quality sections
+
+The lead agent does all of this: the research, the checks, and the writing. Before filling these in, it finds out what the product is (its purpose, scale, servers, use cases, and customers) and writes it under the researched facts. That determines the non-functional requirements: how much security, structure, and performance it needs. An internal tool for a few people and a public service holding personal data call for different answers. In each section, it writes the plan before building and adds the results afterward.
+
+Scale may change how far you take defense in depth or how detailed the audit log is. It never excuses skipping input validation, authentication, least privilege, or the protection of secrets and personal data, however small the product.
+
+| Section | What to write | When it doesn't apply |
+|---|---|---|
+| Quality gate | For each check (tests, static analysis, build): the passing criterion, the value before, and the value after (for something built from scratch, just the value after). Use measured values only, never estimates. Derive tests from the spec, covering failures and boundary values, not just the happy path. Decide where errors are handled and who is told, then force failures to confirm that the errors surface. For a fix or new behavior, also show that its test failed before the change and passed after. Never get to green by deleting or skipping tests, mocking the very thing under test, or changing the expected values to match the code | Always required in a change record. If no automated check applies, as with a documentation-only change, say so in one line and note how you verified it instead. Not used in investigations |
+| Security | The threat model: the trust boundaries and assets this change touches (outside input, authentication and permissions, where personal data ends up, secrets and settings, outbound traffic), the threats and safeguards for each one, and the results of checking them with SAST (static code analysis), SCA (known vulnerabilities in dependencies), and tests that the safeguards hold | Only if the change touches none of these, one line: "Not applicable: reason" |
+| Structure | Whether it follows the existing code and the design principles, such as KISS, YAGNI, and DRY (see [Name your design principles](01-overview.md#name-your-design-principles)), and what was cut as a result. If the existing code is what's excessive, don't change just this spot; make it a separate task that fixes it everywhere | One line: "Not applicable: reason" |
+| UX | Only for work that adds or changes screens: the users and use cases, and what the lead agent saw when it actually operated them (is the next step clear, what appears on failure, how it looks on a narrow screen). When user feedback arrives in tickets or chat, the AI researches it for the next GTR | Leave it out if the work involves no screens |
+| Performance | If the change affects processing time or load, measurements before and after under the same conditions. For something new, the target and the measured result. When the task is to improve performance, the AI tries and measures several options while writing the GTR, and picks one based on the numbers (for how it uses a database, see [The AI runs the whole database](04-ztr.md#the-ai-runs-the-whole-database)) | One line: "Not applicable: reason" |
+| Diagnosis | The steps that reproduced the bug and the actual values seen (how they differed from what was expected, and the logs). How the cause was narrowed down by changing one condition at a time: input, time, environment, version. Don't blame another change or the environment before looking at the values. If the bug can't be reproduced, don't write "fixed"; keep what was confirmed apart from what is still unknown | Leave it out unless this is a bug fix. An investigation puts the same details under its researched facts |
+| Root-cause sweep | What turned up when searching for the pattern of the root cause, and what reading each match showed about whether it really has the same cause. If a match is left out of scope, the grounds for it, such as the spec or a contract; "too many" and "too much work" don't count. For something new, which existing implementations with the same role were considered as a model; if there are none, follow the conventions chosen in the first GTR and the official style guides | Where it looked, and "found nothing" |
+| Preventing recurrence | Why the cause got in and why nothing caught it (root cause analysis, RCA), and the safeguard against it. If the same cause creeps in again, what will stop it, when, and how. "Be more careful" doesn't count | Leave it out unless this is a bug fix |
+
+### Test the tests
+
+AI writes the tests too, so a green run doesn't tell you whether they are too easy. When a change touches conditions, calculations, conversions, permissions, or state updates, check the tests in two ways and record the results under "Quality gate."
+
+| Method | How | What it catches |
+|---|---|---|
+| Break the code on purpose (mutation testing) | Flip a condition, shift a boundary by one, delete a step. Each time, at least one test should fail. If none does, add one. Always restore the code, then rerun the full suite | Tests that run the code but never check the result |
+| Check properties (property-based testing) | From the spec, pick properties that must always hold: converting back returns the original, totals match, running twice changes nothing. Then have a tool generate many inputs and orders of operations | Cases that hand-picked examples miss |
+
+You don't need to cover every changed line. Start where a mistake would hurt most.
+
+## Sorting open questions
+
+**Settling questions is the AI's job. The ideal is that nothing is left to ask a person.** When a question does remain, or when the AI gets one wrong, fix the harness (see [Fix the harness every day](01-overview.md#fix-the-harness-every-day)).
+
+The open questions section goes in change and investigation records. Asking a person stops the AI's work until the answer comes. Unless you insist on the sorting below, the AI will skip the research and drift toward asking. People answer the lead agent in chat, and the lead agent writes the answer into the record.
+
+<img src="images/ask.svg" alt="When the AI is tempted to ask a person, it first checks every source. If that settles it, it writes it in the body as fact; it isn't an open question. If not, it checks whether the answer would change its own work. If it wouldn't (a deployment or a retest, something only the other person needs to do), it writes a notice. Only what would change its work is an open question. It splits these into blockers, which need an answer before building and come with what the answer changes, and ones that can wait until after the merge. When asking, it says what it checked and couldn't find out">
+
+A question can wait until after the merge only if anything the answer changes can be fixed later. If there are no blockers, or nothing that can wait, the lead agent writes "none" for that group, so it's obvious whether work can start.
+
+## The review log
+
+For what "critical" and a round mean, see [Stopping criteria](03-xpr.md#stopping-criteria).
+
+```markdown
+## Review log
+
+Claude asked GPT and Gemini to review, decided which findings to accept, and made the fixes.
+
+### Writing the GTR and working through it in conversation
+- **Claude self-review** (4m 10s, model, reasoning effort, tokens): what was fixed
+- Round 1: full text of the GTR
+  - **GPT** (1m 5s, model, reasoning effort, tokens): 1 critical. ✅ 4 accepted (heading, heading, and others)
+    - ❌ Rejected finding: the evidence for rejecting it
+  - **Gemini** (50s, model, reasoning effort, tokens): 0 critical. ✅ 2 accepted (heading, heading)
+- **Human (name)** (date): answers to open questions, such as a change in scope
+- Round 2: full text of the final version, with the answers included
+  - **GPT** (…): 0 critical
+  - **Gemini** (…): 0 critical
+
+### Implementation (after all tests, before the commit)
+- **Claude self-review** (…): what was fixed after rereading the diff
+- Round 1: all changes, plus the GTR
+  - **GPT** (…): 0 critical. ✅ 1 accepted (heading)
+  - **Gemini** (…): 0 critical
+
+### Outgoing text (PR description, ticket comments)
+- **Claude self-review** (…): what was fixed after rereading the text
+- Round 1: PR description and ticket comments
+  - **GPT** (…): 0 critical
+```
+
+- Use one subheading for each review point (1, 2, and 3 in [the life-of-a-GTR diagram](#the-life-of-a-gtr-and-when-people-read-it)), so the headings alone show how much review happened at each stage.
+- The first line at every point is the lead agent's self-review. Never send work to the reviewers without checking it yourself first.
+- For accepted findings, give only a count and headings, since the content is already in the body. List rejected findings one by one to keep the reasons.
+- When a person makes a decision along the way, the lead agent records it at that point in the log with the person's name. Next to the AI lines, it is then obvious that a human made the call.
+- The AI names are examples; use the names of your own lead and reviewer agents. Put the model and reasoning effort on every line, so you can later see which AI reviewed how much, at what settings, and at what cost.
+
+## Time spent
+
+For each phase (writing the record, building), record the start and end times, how long the AI was actually working, and the tokens used. This lets you compare later where the time went. Record elapsed time separately from the AI's working time, which leaves out waiting for people to reply. Record output tokens separately from input tokens, and break out the input tokens read from cache. Companies count these differently, so a single total can't be compared. How to measure this depends on the CLI, so have the lead agent build something that counts it from the session logs. If a value isn't available, write "unknown" rather than an estimate.
+
+## Writing style
+
+- Lead with the conclusion. Leave out background and excuses the reader doesn't need to make a decision.
+- When adding something, don't tack it on. Reread the whole record and rework it. Use one term for one thing.
+- Don't rewrite past GTRs; they are a record of what was known then. If one turns out to be wrong, say in a new record that the earlier analysis was wrong and what is correct, and link to it.
+
+## The GTR View (HTML diagrams)
+
+A GTR View shows a GTR as HTML diagrams. The GTR is the source of truth and the view is a supplement. Whether to make one depends on the task.
+
+| Aspect | Details |
+|---|---|
+| Readers | You and your stakeholders: the PM, customers, and other developers who want the big picture quickly. The GTR itself is mainly for developers |
+| When to make one | When there is something a diagram makes clear faster: a flow, a structure, a comparison, numbers. Otherwise, don't |
+| Purpose | Less cognitive load for the reader. It's also quicker for you than rereading a long GTR |
+| How to write it | Put the conclusions and diagrams needed for a decision first, and leave the detailed evidence to the GTR. Avoid walls of text. Use the same terms as the GTR |
+| How to update it | When the GTR changes, update the view too. Redraw the layout instead of squeezing things in, and check it in light and dark mode and at narrow widths |
+| Writing and review | Same as the GTR: only the lead agent writes it. It goes through [XPR](03-xpr.md) review when finished and before it is shared |
+
+## Beyond SDD, design docs, and ADRs
+
+| Approach | What it captures | What a GTR adds |
+|---|---|---|
+| SDD (Spec-Driven Development) | The spec: what to build, which then drives the AI's work | The facts behind the spec, researched down to who said what and when. Rejected options and why, how quality was checked, and which review findings were accepted |
+| Design doc | The overall design: goals, key choices and trade-offs, and alternatives considered | The evidence behind the design, researched down to who said what and when. How decisions changed along the way, and the test and review results |
+| ADR (Architecture Decision Record) | Architecture decisions, one record each, with the context, reasons, and expected consequences | Every decision in the task, not just architecture. The evidence behind each one, researched down to who said what and when, and the results of building and checking the work |
+
+---
+
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 1. Overview](01-overview.md) &nbsp;&nbsp;|&nbsp;&nbsp; [3. XPR →](03-xpr.md)
