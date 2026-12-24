@@ -101,7 +101,7 @@ Whenever a rule is added, changed, or removed, have the lead agent do the follow
 2. Decide where it goes (the table above).
 3. Don't tack it on. Reread the section and rework it so nothing overlaps or conflicts.
 4. If there are duplicates (below), update all of them.
-5. Check that the guardrail's message and the terms it looks for still match the rule. If you change a guardrail, run its tests.
+5. Check that the guardrail's message and the terms it looks for still match the rule. If the guardrail changes, run its tests.
 6. Show it to another company's AI ([XPR](03-xpr.md)).
 7. Commit it to git.
 
@@ -114,7 +114,7 @@ The default is DRY: keep one original and refer to it from everywhere else. Dupl
 
 ### Clean up regularly
 
-Adding rules one at a time eventually leads to overlaps and contradictions. Set a threshold, such as the length of the instruction file or the time since the last cleanup, and go through everything when you pass it. Before you start, take a backup that can't be overwritten.
+Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and flags it when either passes a threshold. The person only gives the go-ahead; the lead agent does the cleanup, after taking a backup that can't be overwritten.
 
 ## Enforcing rules with guardrails
 
@@ -199,11 +199,11 @@ Count the logged blocks and warnings for each rule.
 | A rule that hasn't been hit in a long time | Either the AI no longer breaks it, or the guardrail isn't working. Find out which before shortening it |
 | A warn-only rule that is still broken after the warning | A warning isn't enough. See whether it can be made to block |
 
-Go over the counts on a regular schedule, such as once a month.
+The lead agent tallies and reviews the counts on a regular schedule, such as once a month.
 
 ### Compare before and after
 
-To find out whether a rule can be shortened, run an A/B test.
+To find out whether a rule can be shortened, the lead agent runs an A/B test.
 
 1. From past tasks, pick situations where the rule should matter: ones where it blocked something or someone pointed out a violation.
 2. Give the AI the same request under the old rules (A) and the new rules (B). Keep the repository and the request identical and change only the rules.
