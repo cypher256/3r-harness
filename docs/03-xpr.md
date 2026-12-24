@@ -2,9 +2,9 @@
 
 # 3. XPR (Cross-Provider Review): working with AI from other companies
 
-XPR is more than code review. The idea is that no decision rests on a single company's AI alone. "Review" here covers every kind of second look by another company's AI, including consultations and cross-checks, and the AI that does it is called a reviewer agent throughout. The lead agent turns to reviewer agents before starting, before answering, when work is finished, and before anything is published or sent (see [When to ask](#when-to-ask)). The diagram shows one round of the review part.
+XPR is more than code review. The idea is that no decision rests on a single company's AI alone. "Review" here covers every kind of second look by another company's AI, including consultations and cross-checks, and the AI that does it is called a reviewer agent throughout. The lead agent turns to reviewer agents before starting, before answering, when work is finished, and before anything is published or sent (see [When to ask](#when-to-ask)). The diagram shows the review loop.
 
-<img src="images/xpr.svg" alt="The lead agent (for example, Claude) builds something and reviews it itself, then shows the same version to reviewer agents from other companies (for example, GPT and Gemini) in parallel. It verifies each finding, decides whether to accept it, and makes fixes. It also judges whether critical findings remain, repeats until none do, and then pushes. No human takes part in this loop; only the lead agent and the reviewer agents do">
+<img src="images/xpr.svg" alt="The lead agent (for example, Claude) builds something and reviews it itself, then shows the same version to reviewer agents from other companies (for example, GPT and Gemini) in parallel. It verifies each finding, decides whether to accept it, and makes fixes. It also decides whether another round is needed, repeats until no further round is needed, and then pushes. No human takes part in this loop; only the lead agent and the reviewer agents do">
 
 ## Why another company's AI
 
@@ -36,39 +36,25 @@ These are the typical moments.
 - Quick-answer mode is how to cross-check in a hurry. (1) Send the same question in the background before the lead agent starts thinking. If your setup can run a reviewer in the background, the two think in parallel and you wait only as long as the slower one takes. (2) Lower the reviewer's reasoning effort so it answers sooner. Which questions deserve this mode depends on you and how you work; treat the table as a starting point. Consultations and reviews for actual work use normal effort.
 - Consultations and cross-checks take one pass. The reviewer's answer is still a hypothesis: the lead agent checks it against primary sources before accepting it. If one of them shaped the work, note who was asked and what was accepted next to the decision in the GTR. This is separate from the log of review rounds.
 - The unit of review is a coherent piece of work, the same unit a [GTR](02-gtr.md) covers: building one feature or service, changing one feature, fixing one bug. Don't review file by file. Split it only where later work builds on a decision and a mistake would be expensive to undo.
-- The rest of this chapter, from "Running a round" to "The log," is about reviews.
+- The sections from "Running a round" to "The log" cover what happens inside each "Review" box in the diagram above.
 
 ## Running a round
 
-The steps are in the first diagram of this chapter. Four things it doesn't show:
+<img src="images/round.svg" alt="What happens inside each Review box in the When to ask diagram. 1. Send the request, the full diff, and the full text when needed. 2. The reviewer agents, GPT and Gemini, read in parallel in the background. 3. The lead agent verifies each finding and accepts or rejects it. 4. If there is a critical finding, or a major one affecting behavior or the spec was accepted, fix, self-review, and run another round. If such a major finding was rejected with evidence logged, or only small fixes were made, it is OK to stop. 5. Log every round at the end of the GTR">
 
-- The example has two reviewers, GPT and Gemini, but one, or three or more, works the same way. Run them in the background while the lead agent gets on with other work.
+- The diagram shows two reviewers, but one, or three or more, works the same way.
 - Always run reviewers on the latest model, for consultations and cross-checks too. Update the CLI before each call, and don't hard-code a model version in the instructions: have the lead agent pick the provider's newest model in the tier you use, such as the fast one or the deep-reasoning one. If you pin a version, an outdated model keeps reviewing until someone notices that a newer one has been released.
-- Prove findings about behavior by running code wherever possible. Write a test with the input the finding describes, see whether it really fails, and decide with the spec in hand. For findings that can't be run, such as structure or wording, check the code and the sources.
-- Before accepting a finding, check whether the fix would make this file differ from others that play the same role. If it would, don't change just this one; make it a separate task that changes them all.
-
-## What to send
-
-| Send | Contents |
-|---|---|
-| The request | "Don't edit files; return findings only." "For each finding, give a severity (critical, major, minor), the evidence, and a fix." What to look for, such as incorrect behavior, security holes, and over- or under-engineering (see [Quality sections](02-gtr.md#quality-sections)). Findings rejected in earlier rounds, so they don't come back |
-| The changes | The full diff, no matter how many files it touches. In an ordinary round, full text is needed only for a few representative files |
-| The full text | After restructuring or rewording, and for the final version before stopping. A diff alone hides contradictions between what changed and what didn't |
-
-For what must not be sent, see [Sending data to another provider safely](#sending-data-to-another-provider-safely).
+- Ask for a severity of critical, major, or minor. What to look for includes incorrect behavior, security holes, and over- or under-engineering (see [Quality sections](02-gtr.md#quality-sections)). Include findings rejected in earlier rounds so they don't come back.
+- A diff alone hides contradictions between what changed and what didn't. Even in an ordinary round, add the full text of a few representative files. For what must not be sent, see [Sending data to another provider safely](#sending-data-to-another-provider-safely).
+- For a finding about behavior, write a test, see whether it really fails, and decide with the spec in hand.
+- If accepting a finding would make this file differ from others that play the same role, don't change just this one; make it a separate task that changes them all.
 
 ## Stopping criteria
 
-A critical finding is one about incorrect behavior, a security hole, or data loss or corruption.
+Step 4 in the diagram above decides whether to go on or stop. A critical finding is one about incorrect behavior, a security hole, or data loss or corruption.
 
-| Situation | What to do |
-|---|---|
-| There is a critical finding | Fix it and run another round, however many rounds that takes. The work isn't done while a critical finding is open |
-| No critical findings, but you fixed a major one that affects behavior or the spec | Run another round |
-| No critical findings, and you fixed only wording or small details (minor findings, and major ones about wording alone; the same goes for rejected ones, with the reason logged) | You can stop |
-| You rejected a major finding that affects behavior or the spec | You can stop if you log evidence from a primary source. If you can't, accept the finding |
-| You made fixes after the final full-text round | Use the rows above. If you fixed a critical finding, or a major one that affects behavior or the spec, run another round |
-
+- The work isn't done while a critical finding is open. Rejecting a major finding about behavior or the spec takes evidence from a primary source; without it, accept the finding.
+- If you made fixes after the final full-text round, the same conditions apply.
 - Always review, but scale the number of rounds and the amount of testing to the risk. Data migrations and hard-to-reproduce bugs get more of both. For a small fix, decide up front where to stop (say, one run of the affected tests and one full run at the end), and don't rerun passing tests when neither code nor configuration has changed.
 - If critical findings persist round after round, or the reviewers disagree and the lead agent can't settle it, it writes the history and the evidence into the GTR and hands the decision to a person (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)).
 - To save usage: if none of a reviewer's findings were accepted in a round, you can run the next ones with the other reviewer only and bring the first one back for the full-text round.
@@ -78,9 +64,7 @@ A critical finding is one about incorrect behavior, a security hole, or data los
 
 Whatever was reviewed (code, design docs, outgoing text, the harness, the GTR itself), log each round in the same format at the end of that task's GTR ([chapter 2](02-gtr.md#the-review-log) shows the format). When the GTR itself was reviewed, its findings go in the same place. The review covers the body as it stood then, so adding to the log doesn't call for another round.
 
-- Who reviewed: the lead agent's self-review, each reviewer agent, and human decisions. Identify each AI by name, such as Claude or GPT
-- Time taken, model, reasoning effort, and tokens used
-- The number of critical findings, headings of accepted findings, and each rejected finding with its reason
+Identify each AI by name, such as Claude or GPT. Log the lead agent's self-review and human decisions as well.
 
 ## Sending data to another provider safely
 
