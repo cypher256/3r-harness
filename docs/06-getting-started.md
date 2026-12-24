@@ -6,14 +6,18 @@ You don't have to build all of this at once. Some parts go in from the start, an
 
 ## What you need
 
-| What | Example |
-|---|---|
-| A CLI for the lead agent | Claude Code, Codex CLI, or Gemini CLI (pick one) |
-| CLIs for one or two reviewer agents from other companies | If Claude leads: Codex CLI and Gemini CLI |
-| A folder for GTRs (task records) | By default, keep GTRs in the same repository as the code, so they are versioned alongside it and other people and their AI can search past ones. If your tasks span several repositories, set up a suitable repository for them. A shared folder works too, if that makes sharing easier in your organization. Wherever they go, never keep them only on your own machine |
-| git | To keep a history of the harness (rules, skills, guardrails) |
+You set up just one thing: your first AI, the lead agent. It sets up the rest. Ask it to read this chapter and get everything ready. It handles the installs, the configuration, and any steps in the browser.
+
+| What | Set up by | Examples and notes |
+|---|---|---|
+| A CLI for the lead agent | You | Claude Code, Codex CLI, or Gemini CLI (pick one) |
+| CLIs for one or two reviewer agents from other companies | AI | If Claude leads: Codex CLI and Gemini CLI |
+| A folder for GTRs (task records) | AI | By default, keep GTRs in the same repository as the code, so they are versioned alongside it and other people and their AI can search past ones. If your tasks span several repositories, set up a suitable repository for them. A shared folder works too, if that makes sharing easier in your organization. Wherever they go, never keep them only on your own machine |
+| git | AI | To keep a history of the harness (rules, skills, guardrails) |
 
 The lead agent must be able to call the reviewer CLIs non-interactively: pass the request as an argument or a file, and get the answer back.
+
+During setup, you step in only where the AI can't: when your organization's policy blocks an install, for example, or when a sign-in needs you to verify your identity. If something is blocked, the AI shouldn't work around it; have it tell you exactly what you need to do. Some agents can even complete a subscription sign-up once you've approved the terms and cost. How far the AI can go depends on the agent and your organization.
 
 ## The order
 
