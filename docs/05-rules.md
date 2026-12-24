@@ -129,11 +129,13 @@ Enforce the rules that get broken most with guardrails: hooks that run before or
 By default, CLIs ask a person for permission before running commands or editing files. That ties someone to the screen and makes it impossible to run many tasks in parallel. It also tends to turn into clicking "approve" without reading. So run the agent in a mode that doesn't ask, and let guardrails and deny rules stop dangerous actions.
 
 - The lead agent builds the guardrails and deny rules first and tests that they still block in that mode. Only then, with a person's approval, does it switch over. In Claude Code, for example, [hooks that deny an action](https://code.claude.com/docs/en/hooks-guide) and [deny rules](https://code.claude.com/docs/en/permission-modes) still apply in the mode that skips permission prompts (`bypassPermissions`). Don't assume other CLIs work the same way.
-- Things can get past guardrails (see [Keep the written rule even with a guardrail](#keep-the-written-rule-even-with-a-guardrail)). The Claude Code documentation says to use this mode only in isolated environments, such as containers or VMs without internet access. If you run it on your everyday machine, add layers that limit the damage when something gets through:
-  - Irreversible actions are the first things the lead agent blocks: deleting whole folders, force-pushing, and discarding uncommitted changes.
+- **Whether to run it on your everyday machine or in an isolated environment is your call, within your organization's policy.** Our position is that an everyday machine is fine, as long as you are strict about blocking dangerous actions with hooks.
+- Some guidance is more cautious. The Claude Code documentation says to use this mode only in isolated environments, such as containers or VMs without internet access. GPT, reviewing this document, also recommended limiting it to isolated environments. The reason is that things can get past guardrails (see [Keep the written rule even with a guardrail](#keep-the-written-rule-even-with-a-guardrail)).
+- So if you run it on your everyday machine, do all of the following:
+  - Block irreversible actions with both hooks and deny rules: deleting whole folders, force-pushing, and discarding uncommitted changes.
   - Keep automatic backups somewhere other than that machine.
   - Keep credentials that can change production out of the AI's reach.
-- Some CLIs have a mode where another AI, rather than a person, decides whether to allow an action. Use that until those layers are in place.
+- Some CLIs have a mode where another AI, rather than a person, decides whether to allow an action. Use that mode until all of the safeguards above are in place.
 
 ### What to specify for each rule
 
