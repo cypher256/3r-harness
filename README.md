@@ -124,6 +124,23 @@ The day after its first release, a new project is an existing one too, and its r
 
 [What to research, and how far back →](docs/02-gtr.md)
 
+## "Aren't the AI vendors' own methods enough?"
+
+For a new product whose spec you control, they often are. 3R itself is built on the vendors' CLIs and documentation. The difference is the kind of development it's designed for.
+
+| | Typical examples in vendor docs | What 3R is designed for |
+|---|---|---|
+| The spec | The team building it can decide | Customers or other departments decide, and the team can't change it alone |
+| Why it is the way it is | Write what matters in the repository | The reasons are scattered across years of tickets, chat, and history, so trace them before building (GTR) |
+| Review | An AI from the same vendor, or a person | Always an AI from a different company, so that blind spots are less likely to overlap (XPR) |
+| People reading code | A person reads and approves it, or reads it when needed | The process doesn't count on it. Even if only 10% needed human eyes, you'd end up reading all of it if you couldn't tell which 10% (ZTR) |
+
+OpenAI has published a case where it [built a product of its own with no hand-written code](https://openai.com/index/harness-engineering/). Human code review was optional, almost all review moved to agents, and people set priorities and validated the results. But the project started from an empty repository, and the article warns against assuming the approach carries over without a similar investment. 3R describes what that investment looks like for teams that don't control the spec alone and have a long history behind them.
+
+Vendors also offer tools for getting a review from another company's AI, such as [OpenAI's plugin for calling Codex from Claude Code](https://github.com/openai/codex-plugin-cc). 3R adds the process around that: when to ask, what to hand over, and when to stop.
+
+[When the spec isn't yours to decide →](docs/01-overview.md)
+
 ## No ready-made harness, on purpose
 
 Hooks, skills, and settings can change syntax from one CLI release to the next, and someone else's harness grew around their environment and the mistakes their AI made. Instead, these docs describe what you need to build: what to check, when to check it, what to block, and why. Read them, pick the parts that make sense to you, and have your own agent build them for your environment.
