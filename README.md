@@ -12,6 +12,16 @@ The three hold each other up. Facts make the reviews work, reviews let people ke
 
 <img src="docs/images/overview.svg" alt="The human gives instructions and decisions only to the lead agent (for example, Anthropic's Claude) through chat, and reads the GTR, the task record the lead agent writes, only to check it against their intent and answer open questions. The lead agent consults reviewer agents from other companies (for example, OpenAI's GPT and Google's Gemini) before starting, cross-checks answers with them, and has them review finished work and anything about to be published or sent. It decides which findings to accept (XPR). The human never works directly with the reviewer agents or the tools (ZTR). The AI names are examples; substitute your own.">
 
+## Quick start
+
+Paste this into your coding agent:
+
+```text
+Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md, and set up this environment to follow the 3R Harness methodology. Before sending anything to another company's AI, ask me what may be sent. Tell me only what I have to decide or do myself.
+```
+
+Once it's ready, describe what you want built in a sentence or two. The agent takes it from there ([Getting started →](docs/06-getting-started.md)).
+
 ## Goals
 
 **Make AI's work trustworthy enough that no human has to look. That's what lets one person run many tasks at once.**
