@@ -1,6 +1,6 @@
 # Claude Builds. GPT and Gemini Review. Humans Don't Touch the Code.
 
-**3R Harness** is a methodology for handing development over to AI, with no human editing or even reading the code. The three Rs are Record (GTR), Review (XPR), and Rule (ZTR), and they only work together.
+**3R Harness** is a methodology for handing development over to AI, with no human editing or even reading the code. The three Rs are Record (GTR), Review (XPR), and Rule (ZTR), and they are meant to be used together.
 
 | Part | What it does | Without it |
 |---|---|---|
@@ -60,7 +60,7 @@ Running the same company's AI again can catch more, but AI from another company 
 
 The AI runs the tools as well. To improve performance, for example, it builds a local database, generates hundreds of millions of rows if it needs them, measures the options against each other, and throws it all away when it's done (see [The AI runs the whole database](docs/04-ztr.md#the-ai-runs-the-whole-database)).
 
-ZTR stands for Zero-Touch Rule. People set the direction, make the decisions, and approve production releases. They never edit the artifacts. These are the only points where people come in during a task:
+ZTR stands for Zero-Touch Rule. People set the direction, make the decisions, and approve production releases. They never edit the artifacts. Apart from approving a production release, these are the only points where people come in during a task:
 
 <img src="docs/images/life.svg" alt="The first request is just a sentence or two on what to build; everything else, including the detailed spec, is left to the AI. The lead agent researches every source and writes the GTR. The person checks whether it matches what they had in mind, says so in conversation if not, and answers any blockers (open questions that need an answer before building). The lead agent rewrites the GTR, and once it matches the intent and no blockers remain, it is complete, and everything runs automatically as the GTR says: implementation, all tests including performance tests, lint, commit, PR, and merge, with the lead agent fixing review findings itself. If any questions that could wait remain after the merge, the person answers them then, and otherwise stays out of it. Reviewer agents review at three points: when the GTR is written and each time it changes in conversation, after all tests and before the commit, and before any outgoing text is posted">
 
@@ -94,7 +94,7 @@ These figures were counted from the GTRs and commits of development done this wa
 | XPR | Tasks where, after that self-review, a finding from another company's AI was accepted and fixed | 100% |
 | XPR | Tasks with a critical finding, among those reviewed more than once (first round → last round) | 44% → 11% |
 | XPR | Rounds with a critical finding where only one of the two reviewers raised one | 81% |
-| GTR | Tasks with no open question for a person left before implementation | 92% |
+| GTR | Tasks where no question still needed a person's answer before implementation could start | 92% |
 | ZTR | Commits with an AI co-author trailer (`Co-Authored-By`) | 100% |
 
 - Treat these as reference values. They are not a before-and-after comparison, and yours will vary with your product, your AI, and the kind of work.

@@ -40,12 +40,12 @@ These are the typical moments.
 
 ## Running a round
 
-<img src="images/round.svg" alt="What happens inside each Review box in the When to ask diagram. 1. Send the request, the full diff, and the full text when needed. 2. The reviewer agents, GPT and Gemini, read in parallel in the background. 3. The lead agent verifies each finding and accepts or rejects it. 4. If there is a critical finding, or a major one affecting behavior or the spec was accepted, fix, self-review, and run another round. If such a major finding was rejected with evidence logged, or only small fixes were made, it is OK to stop. 5. Log every round at the end of the GTR">
+<img src="images/round.svg" alt="What happens inside each Review box in the When to ask diagram. 1. Send the request, the full diff, and the full text (usually a few representative files; everything after restructuring and in the last round). 2. The reviewer agents, GPT and Gemini, read in parallel in the background. 3. The lead agent verifies each finding and accepts or rejects it. 4. If there is a critical finding, or a major one affecting behavior or the spec was accepted, fix, self-review, and run another round. If such a major finding was rejected with evidence logged, or only small fixes were made, it is OK to stop. 5. Log every round at the end of the GTR">
 
 - The diagram shows two reviewers, but one, or three or more, works the same way.
 - The lead agent always runs reviewers on the latest model, for consultations and cross-checks too. It updates the CLI before each call, and no model version is hard-coded in the instructions: it picks the provider's newest model in the tier in use, such as the fast one or the deep-reasoning one. If you pin a version, an outdated model keeps reviewing until someone notices that a newer one has been released.
 - Ask for a severity of critical, major, or minor. What to look for includes incorrect behavior, security holes, and over- or under-engineering (see [Quality sections](02-gtr.md#quality-sections)). Include findings rejected in earlier rounds so they don't come back.
-- A diff alone hides contradictions between what changed and what didn't. Even in an ordinary round, add the full text of a few representative files. For what must not be sent, see [Sending data to another provider safely](#sending-data-to-another-provider-safely).
+- A diff alone hides contradictions between what changed and what didn't. Even in an ordinary round, add the full text of a few representative files. After restructuring, and in the last round, send the full text of every changed file. For what must not be sent, see [Sending data to another provider safely](#sending-data-to-another-provider-safely).
 - For a finding about behavior, the lead agent writes a test, sees whether it really fails, and decides with the spec in hand.
 - If accepting a finding would make this file differ from others that play the same role, the lead agent doesn't change just this one; it opens a separate task that changes them all.
 
@@ -54,10 +54,10 @@ These are the typical moments.
 Step 4 in the diagram above decides whether to go on or stop. A critical finding is one about incorrect behavior, a security hole, or data loss or corruption.
 
 - The work isn't done while a critical finding is open. Rejecting a major finding about behavior or the spec takes evidence from a primary source; without it, accept the finding.
-- If the lead agent made fixes after the final full-text round, the same conditions apply.
+- If the lead agent made fixes after that last full-text round, the same conditions apply.
 - Always review, but scale the number of rounds and the amount of testing to the risk. Data migrations and hard-to-reproduce bugs get more of both. For a small fix, decide up front where to stop (say, one run of the affected tests and one full run at the end), and don't rerun passing tests when neither code nor configuration has changed.
 - If critical findings persist round after round, or the reviewers disagree and the lead agent can't settle it, it writes the history and the evidence into the GTR and hands the decision to a person (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)).
-- To save usage: if none of a reviewer's findings were accepted in a round, the lead agent can run the next ones with the other reviewer only and bring the first one back for the full-text round.
+- To save usage: if none of a reviewer's findings were accepted in a round, the lead agent can run the next ones with the other reviewer only and bring the first one back for the last full-text round.
 - If a reviewer hits its usage limit, don't call it again until the limit resets, and use the other one in the meantime. If no reviewer is available, write "not reviewed" in the GTR and don't call the work done.
 
 ## The log
@@ -83,7 +83,7 @@ XPR means handing work, background material, questions, and images to another co
 
 | Remove | Examples |
 |---|---|
-| Personal data | User names, identifying numbers such as member or account IDs, addresses, phone numbers, usage history, including anything in logs, data, or screenshots from production or production-like environments |
+| Personal data | People's names, identifying numbers such as member or account IDs, addresses, phone numbers, usage history, including anything in logs, data, or screenshots from production or production-like environments |
 | Secrets | Passwords, API keys, tokens, connection strings |
 | Names of people outside your organization | Contacts at customers or partners. They haven't agreed to have their names sent to an AI provider, so refer to them by role, such as "the customer's contact" |
 

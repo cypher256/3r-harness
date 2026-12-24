@@ -8,7 +8,7 @@ A harness is the framework that an AI agent runs inside. Here it means three thi
 
 | Part | What it is | When it applies |
 |---|---|---|
-| Rules | What the agent must always follow (instruction files such as CLAUDE.md, AGENTS.md, and GEMINI.md) | Read in full, every session |
+| Rules | What the agent must always follow (instruction files such as CLAUDE.md, AGENTS.md, and GEMINI.md) | Loaded at the start of every session |
 | Skills | Reusable workflows for recurring jobs | Read only when needed |
 | Guardrails | Hooks that run before or after the agent acts, and block or flag anything that breaks a rule | Run on every action |
 

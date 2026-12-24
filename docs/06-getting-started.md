@@ -10,8 +10,8 @@ You set up just one thing: your first AI, the lead agent. It sets up the rest. A
 
 | What | Set up by | Examples and notes |
 |---|---|---|
-| A CLI for the lead agent | You | Claude Code, Codex CLI, or Gemini CLI (pick one) |
-| CLIs for one or two reviewer agents from other companies | AI | If Claude leads: Codex CLI and Gemini CLI |
+| A CLI for the lead agent | You | Claude Code, Codex CLI, or Gemini CLI / Antigravity CLI (pick one) |
+| CLIs for one or two reviewer agents from other companies | AI | If Claude leads: Codex CLI and Gemini CLI / Antigravity CLI |
 | A folder for GTRs (task records) | AI | By default, keep GTRs in the same repository as the code, so they are versioned alongside it and other people and their AI can search past ones. If your tasks span several repositories, set up a suitable repository for them. A shared folder works too, if that makes sharing easier in your organization. Wherever they go, never keep them only on your own machine |
 | git | AI | To keep a history of the harness (rules, skills, guardrails) |
 
@@ -49,7 +49,8 @@ These docs leave out CLI-specific syntax, such as hook event names, how to block
 | [Codex CLI](https://developers.openai.com/codex) | AGENTS.md | Hooks, skills, subagents |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | GEMINI.md (can be configured to read AGENTS.md as well) | Hooks, skills, subagents |
 
-- All three CLIs have hooks that run before and after tool use and at the end of a turn, skills that are read on demand, and subagents for delegating part of the work to an agent with its own context. Event names and ways to block differ between CLIs and change between versions, so have your agent read the current documentation before building.
+- On the free tier and on Google AI Pro and Ultra, Google has [moved Gemini CLI users to Antigravity CLI](https://github.com/google-gemini/gemini-cli), so use [Antigravity CLI](https://antigravity.google/docs) there. Gemini CLI remains available for enterprise licenses and paid API keys. The entries for Gemini CLI in these docs come from its own documentation, so check the Antigravity documentation for the differences.
+- Claude Code, Codex CLI, and Gemini CLI all have hooks that run before and after tool use and at the end of a turn, skills that are read on demand, and subagents for delegating part of the work to an agent with its own context. Event names and ways to block differ between CLIs and change between versions, so have your agent read the current documentation before building.
 - Share the content of the rules, but have the lead agent build guardrails and skills separately with each CLI's own features. Don't expect them to behave the same everywhere.
 - Hooks are not a last line of defense. ([The Codex CLI hooks documentation](https://developers.openai.com/codex/hooks) also says that hooks are not a complete enforcement boundary.) That's why the written rules stay (see [Keep the written rule even with a guardrail](05-rules.md#keep-the-written-rule-even-with-a-guardrail)).
 

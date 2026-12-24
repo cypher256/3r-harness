@@ -10,8 +10,8 @@
 
 | もの | 用意するのは | 例、補足 |
 |---|---|---|
-| 指示役の AI の CLI | 人 | Claude Code、Codex CLI、Gemini CLI のどれか 1 つ |
-| レビュー役の AI の CLI（作る会社の違うもの 1〜2 つ） | AI | 指示役が Claude なら、Codex CLI と Gemini CLI |
+| 指示役の AI の CLI | 人 | Claude Code、Codex CLI、Gemini CLI（または Antigravity CLI）のどれか 1 つ |
+| レビュー役の AI の CLI（作る会社の違うもの 1〜2 つ） | AI | 指示役が Claude なら、Codex CLI と Gemini CLI（または Antigravity CLI） |
 | GTR（作業の記録）を置くフォルダ | AI | 基本はコードと同じリポに入れる。コードと一緒に履歴が残り、ほかの人と AI も過去の記録を探せる。作業がいくつものリポにまたがるなら、GTR を置くのに適したリポを用意する。組織でそのほうが共有しやすいときは、共有フォルダでもよい。どこに置いても、手元だけには置かない |
 | git | AI | ハーネス（規則、手順、ガードレール）の履歴を持つため |
 
@@ -49,7 +49,8 @@
 | [Codex CLI](https://developers.openai.com/codex) | AGENTS.md | フック、スキル、サブエージェント |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | GEMINI.md（AGENTS.md も読める設定がある） | フック、スキル、サブエージェント |
 
-- 3 つの CLI のどれにも、ツールの実行の前後とターンの終わりに動くフック、要るときに読む手順（スキル）、作業の一部を別の文脈の AI に任せる仕組み（サブエージェント）があります。イベントの名前と止め方は CLI ごとに違い、版によっても変わります。作らせる前に、今の版の公式の資料を読ませてください
+- 無料と Google AI Pro、Ultra では、[Gemini CLI は Antigravity CLI に移りました](https://github.com/google-gemini/gemini-cli)。その場合は [Antigravity CLI](https://antigravity.google/docs) を使います。企業向けの契約と有料の API キーでは、Gemini CLI を引き続き使えます。この資料の Gemini CLI の説明は、Gemini CLI の公式の資料によるものなので、違いは Antigravity の資料で確かめてください
+- Claude Code、Codex CLI、Gemini CLI のどれにも、ツールの実行の前後とターンの終わりに動くフック、要るときに読む手順（スキル）、作業の一部を別の文脈の AI に任せる仕組み（サブエージェント）があります。イベントの名前と止め方は CLI ごとに違い、版によっても変わります。作らせる前に、今の版の公式の資料を読ませてください
 - 規則の中身は共通にし、ガードレールと手順は、各 CLI の仕組みで、指示役に別々に作らせます。「どの CLI でも同じに動く」とは考えないでください
 - フックは、守らせる決まりの最後の砦ではありません（[Codex CLI のフックの公式の資料](https://developers.openai.com/codex/hooks)も、フックは完全な強制の境界ではないと書いています）。だから文章の規則も残します（[5 章](05-rules.md)の「ガードレールを作っても、文章の規則は消さない」）
 
