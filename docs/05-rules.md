@@ -2,7 +2,7 @@
 
 # 5. Writing, enforcing, and measuring rules
 
-Give every AI its rules from one source, choose where each rule lives by how it gets read, enforce the ones that keep getting broken with guardrails, and measure the effect so you can cut back.
+Every AI gets its rules from one source. Where a rule lives depends on how it gets read, guardrails enforce the ones that keep getting broken, and measuring the effect shows which ones can go.
 
 The lead agent does all the work in this chapter. A person only points out in chat what the AI hasn't noticed, and approves the few changes that need it (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)). Rules, hook code, and hook tests are treated like product code: people neither write them nor read them ([ZTR](04-ztr.md)).
 
@@ -26,7 +26,7 @@ Skills are also text that the AI reads, so they can't enforce anything either. T
 
 ## One source of rules
 
-When you use AI from several companies, each wants its own instruction file (CLAUDE.md, AGENTS.md, GEMINI.md). Maintain them separately and they soon drift apart, so keep a single source of truth (SSOT). When a reviewer agent works from different rules than the lead agent, its findings miss the point.
+When you use AI from several companies, each wants its own instruction file (CLAUDE.md, AGENTS.md, GEMINI.md). Maintained separately, they soon drift apart, so the lead agent keeps a single source of truth (SSOT). When a reviewer agent works from different rules than the lead agent, its findings miss the point.
 
 <img src="images/source.svg" alt="A script builds each AI's instruction file (for example, CLAUDE.md, AGENTS.md, GEMINI.md) from the shared rules plus that AI's own additions. Generated files are never edited directly. The lead agent (for example, Claude) and the reviewer agents (for example, GPT and Gemini) each read their own file. A test checks that the generated files match the source">
 
@@ -109,12 +109,12 @@ Whenever a rule is added, changed, or removed, have the lead agent do the follow
 
 The default is DRY: keep one original and refer to it from everywhere else. Duplicate on purpose where the AI is likely to fail because it won't follow the reference: exact commands inside a skill, prohibitions, safety rules.
 
-- When you duplicate something, write next to the original: "Also in X. Change both."
+- When something is duplicated, the lead agent writes next to the original: "Also in X. Change both."
 - When in doubt, choose whichever makes the AI fail less often.
 
 ### Clean up regularly
 
-Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and flags it when either passes a threshold. The person only gives the go-ahead; the lead agent does the cleanup, after taking a backup that can't be overwritten.
+Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and flags it when either passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, has AI from other companies review the result, and reports what changed. It doesn't ask whether to start. It needs a person's approval only to loosen or remove a rule.
 
 ## Enforcing rules with guardrails
 
@@ -133,9 +133,9 @@ Enforce the rules that get broken most with guardrails: hooks that run before or
 
 By default, CLIs ask a person for permission before running commands or editing files. That ties someone to the screen and makes it impossible to run many tasks in parallel. It also tends to turn into clicking "approve" without reading. So run the agent in a mode that doesn't ask, and let guardrails and deny rules stop dangerous actions.
 
-- Build the guardrails and deny rules first, and test that they still block in that mode. Only then switch over. In Claude Code, for example, [hooks that deny an action](https://code.claude.com/docs/en/hooks-guide) and [deny rules](https://code.claude.com/docs/en/permission-modes) still apply in the mode that skips permission prompts (`bypassPermissions`). Don't assume other CLIs work the same way.
+- The lead agent builds the guardrails and deny rules first and tests that they still block in that mode. Only then, with a person's approval, does it switch over. In Claude Code, for example, [hooks that deny an action](https://code.claude.com/docs/en/hooks-guide) and [deny rules](https://code.claude.com/docs/en/permission-modes) still apply in the mode that skips permission prompts (`bypassPermissions`). Don't assume other CLIs work the same way.
 - Things can get past guardrails (see [Keep the written rule even with a guardrail](#keep-the-written-rule-even-with-a-guardrail)). The Claude Code documentation says to use this mode only in isolated environments, such as containers or VMs without internet access. If you run it on your everyday machine, add layers that limit the damage when something gets through:
-  - Make irreversible actions the first things you block: deleting whole folders, force-pushing, and discarding uncommitted changes.
+  - Irreversible actions are the first things the lead agent blocks: deleting whole folders, force-pushing, and discarding uncommitted changes.
   - Keep automatic backups somewhere other than that machine.
   - Keep credentials that can change production out of the AI's reach.
 - Some CLIs have a mode where another AI, rather than a person, decides whether to allow an action. Use that until those layers are in place.
@@ -164,14 +164,14 @@ Things get past guardrails, depending on how they are built.
 | It sees only certain tools or paths | It watches file writes but not files rewritten through shell commands |
 | No automatic check can really tell whether the rule was followed | Whether research was actually done can only be judged by whether a required line is present |
 
-So for every guardrail, keep at least one line in the instruction file saying what it protects. If any row above applies, keep the full rule, with its conditions, exceptions, and reasons, and add: "The X guardrail blocks this. Follow the rule even when the guardrail stays silent."
+So for every guardrail, the lead agent keeps at least one line in the instruction file saying what it protects. If any row above applies, it also keeps the full rule, with its conditions, exceptions, and reasons, and adds: "The X guardrail blocks this. Follow the rule even when the guardrail stays silent."
 
 ### Told twice? Build a safeguard
 
-When a person has pointed out problems with the same root cause twice, don't just add another written rule. The AI in the next session won't remember being corrected in the last one. "I'll be more careful next time" fixes nothing.
+When a person has pointed out problems with the same root cause twice, the lead agent doesn't just add another written rule. The AI in the next session won't remember being corrected in the last one. "I'll be more careful next time" fixes nothing.
 
-1. Prevent it as close to the source as you can. In order of preference: design (make the mistake impossible), types, static analysis, tests, guardrails. A written rule alone is the last resort.
-2. If you build a check or a guardrail, prefer what costs no context, meaning check scripts (and their tests) that run without the AI reading them. First see whether adding a case to an existing guardrail or check is enough.
+1. Prevent it as close to the source as possible. In order of preference: design (make the mistake impossible), types, static analysis, tests, guardrails. A written rule alone is the last resort.
+2. For a new check or guardrail, prefer what costs no context, meaning check scripts (and their tests) that run without the AI reading them. First see whether adding a case to an existing guardrail or check is enough.
 3. Add a test case that proves it really catches the problem.
 4. For what can't be detected automatically, such as paraphrases and misread meaning, write down why, and what will catch it instead: a step written into a skill, or something for reviewers to look for.
 
@@ -179,19 +179,19 @@ Use guardrails that warn by adding text sparingly. Everything they add takes up 
 
 ### Test the guardrails too
 
-Use examples to check that each guardrail blocks what it should and lets correct actions through. After changing one, run every example before using it. When you find something that was blocked by mistake, add it to the tests before fixing it. As with product code, break the guardrail's checks on purpose and see whether an example fails (see mutation testing in [Chapter 2](02-gtr.md)). If none does, add one that covers that check.
+The lead agent uses examples to check that each guardrail blocks what it should and lets correct actions through. After changing a guardrail, it runs every example before putting it to use. When something is blocked by mistake, it adds that case to the tests before fixing the guardrail. As with product code, it breaks the guardrail's checks on purpose and sees whether an example fails (see mutation testing in [Chapter 2](02-gtr.md)). If none does, it adds one that covers that check.
 
 ### Log every hit
 
-Whenever a guardrail blocks or warns, log the rule's name and the time. The next section counts these.
+Whenever a guardrail blocks or warns, it logs the rule's name and the time. The next section counts these.
 
 ## Measuring whether rules work
 
-Rules tend to pile up. The more there are, the more text is read every session, the more context it takes, and the less reliably the later ones are followed. When you want to cut or shorten a rule, measure first to see whether you can.
+Rules tend to pile up. The more there are, the more text is read every session, the more context it takes, and the less reliably the later ones are followed. Before a rule is cut or shortened, the lead agent measures to see whether that is safe.
 
 ### Count the hits
 
-Count the logged blocks and warnings for each rule.
+The lead agent counts the logged blocks and warnings for each rule.
 
 | Result | What it means |
 |---|---|
@@ -212,7 +212,7 @@ To find out whether a rule can be shortened, the lead agent runs an A/B test.
 
 - A single run is subject to the model's non-determinism. Run each situation several times.
 - Use the same model and reasoning effort for A and B, and record both. When the lead agent moves to a new model, don't carry over old results; measure again. The same effort level can behave differently from model to model, so choose the level again for the new model before measuring.
-- If the test has the lead agent swap out your real instruction files, run it when no other AI is working, and confirm afterward that the originals are back.
+- If the test has the lead agent swap out the real instruction files, run it when no other AI is working, and confirm afterward that the originals are back.
 
 ---
 

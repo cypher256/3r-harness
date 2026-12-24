@@ -50,7 +50,7 @@ These docs leave out CLI-specific syntax, such as hook event names, how to block
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | GEMINI.md (can be configured to read AGENTS.md as well) | Hooks, skills, subagents |
 
 - All three CLIs have hooks that run before and after tool use and at the end of a turn, skills that are read on demand, and subagents for delegating part of the work to an agent with its own context. Event names and ways to block differ between CLIs and change between versions, so have your agent read the current documentation before building.
-- Share the content of the rules, but build guardrails and skills separately with each CLI's own features. Don't expect them to behave the same everywhere.
+- Share the content of the rules, but have the lead agent build guardrails and skills separately with each CLI's own features. Don't expect them to behave the same everywhere.
 - Hooks are not a last line of defense. ([The Codex CLI hooks documentation](https://developers.openai.com/codex/hooks) also says that hooks are not a complete enforcement boundary.) That's why the written rules stay (see [Enforcing rules with guardrails](05-rules.md#enforcing-rules-with-guardrails)).
 
 ---

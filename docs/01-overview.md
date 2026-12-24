@@ -22,7 +22,7 @@ Rules in an instruction file aren't always followed. Enforce what must always ha
 
 - A harness is never finished. Models, tools, and projects all change. Expect the details to go stale quickly, and when something feels off in daily use, fix it then rather than putting it off.
 - Problems show up only when a harness is used in real work every day. If it's just built and handed out, no one sees how it gets used, and it goes unfixed when the model changes.
-- Keep the harness in git. If a change breaks something, you can compare it with the last good version and go back. Back it up automatically somewhere outside your work machine as well. If the whole folder is deleted and there is no other copy, the git history is gone too.
+- The lead agent keeps the harness in git. If a change breaks something, the harness can be compared with the last good version and rolled back. The lead agent also sets up automatic backups somewhere outside the work machine. If the whole folder is deleted and there is no other copy, the git history is gone too.
 
 **Two events matter most as reasons to fix the harness.** The aim is for the AI to settle every question without asking a person.
 
@@ -49,7 +49,7 @@ In both cases, the lead agent investigates and makes the fix on its own, the fir
 
 ### Write down who decides what
 
-Put people's roles in the harness: who has the authority to decide what. A [GTR](02-gtr.md) traces who decided and who said what, and the same statement carries more weight from someone with the authority to decide than from someone without it. An org chart may exist somewhere, but the AI won't look it up every time. In an instruction file that is read every session, the roles are there whenever the AI weighs a statement.
+The lead agent records people's roles in the harness: who has the authority to decide what. A [GTR](02-gtr.md) traces who decided and who said what, and the same statement carries more weight from someone with the authority to decide than from someone without it. An org chart may exist somewhere, but the AI won't look it up every time. In an instruction file that is read every session, the roles are there whenever the AI weighs a statement.
 
 - Tell the AI who has decision rights over what. For each person, write the name, the role, and what they decide. For example: "A: PM. Decides specs and scope." "B: Release manager. Decides branching and release rules."
 - Split them by layer. People whose authority is the same on every project, such as a department head, go in a shared layer. People whose role depends on the project go in that project's layer. The same person may have different authority on another project.
@@ -57,7 +57,7 @@ Put people's roles in the harness: who has the authority to decide what. A [GTR]
 
 ## Name your design principles
 
-The AI already knows the established principles, so naming one is enough. That keeps the rules short. All you need to add is how the AI tends to break it.
+The AI already knows the established principles, so naming one is enough. That keeps the rules short. The only thing to add is how the AI tends to break it.
 
 | Principle | How the AI tends to break it |
 |---|---|
@@ -110,7 +110,7 @@ Run tasks side by side and they will collide: two agents touch the same file, or
 
 <img src="images/worktree.svg" alt="Each task gets its own worktree in every repository it touches. The main checkouts of Repo 1 (web UI), Repo 2 (API), and Repo 3 (batch jobs) through Repo 10 (design docs) stay on the target branch, and nobody edits there. Lead A changes 10 repositories for one task, Lead B changes 2, and Lead C changes 1, each in worktrees on its own branch. The leads tell each other which files they touch, and if those overlap, they agree on an order or a split. Worktrees are created from the main checkout when a task starts and removed after the merge, when the main checkout is updated">
 
-- Workspaces are kept apart with git worktrees, which let you check out several branches of a repository at once, each in its own directory. In development repositories there are no exceptions: use a worktree even when only one task is running, for a one-line fix, or just to check someone else's PR.
+- Workspaces are kept apart with git worktrees, which let you check out several branches of a repository at once, each in its own directory. In development repositories there are no exceptions: the lead agent uses a worktree even when only one task is running, for a one-line fix, or just to check someone else's PR.
 - One task can span ten repositories. It still has one lead agent and one GTR. Each repository gets its own PR, and the ones other repositories depend on are merged first.
 - Other lead agents' changes land on the target branch while a task is in progress. Right before pushing and right before merging, the lead agent fetches the latest. If the target has moved, it merges those changes into its own branch and reruns all the tests.
 - When a lead agent finds changes it doesn't recognize, it finds out whose they are before doing anything else. It never deletes or overwrites them.
