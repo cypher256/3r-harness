@@ -40,9 +40,10 @@ These are the typical moments.
 
 ## Running a round
 
-The steps are in the first diagram of this chapter. Three things it doesn't show:
+The steps are in the first diagram of this chapter. Four things it doesn't show:
 
 - The example has two reviewers, GPT and Gemini, but one, or three or more, works the same way. Run them in the background while the lead agent gets on with other work.
+- Always run reviewers on the latest model, for consultations and cross-checks too. Update the CLI before each call, and don't hard-code a model version in the instructions: have the lead agent pick the provider's newest model in the tier you use, such as the fast one or the deep-reasoning one. If you pin a version, an outdated model keeps reviewing until someone notices that a newer one has been released.
 - Prove findings about behavior by running code wherever possible. Write a test with the input the finding describes, see whether it really fails, and decide with the spec in hand. For findings that can't be run, such as structure or wording, check the code and the sources.
 - Before accepting a finding, check whether the fix would make this file differ from others that play the same role. If it would, don't change just this one; make it a separate task that changes them all.
 
