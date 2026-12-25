@@ -34,7 +34,7 @@ Once it's ready, describe what you want built in a sentence or two. The agent ta
 
 ## Why people don't need to read the code
 
-Because with a GTR and XPR, AI can find and fix mistakes in the code without a person reading it. The GTR settles what to build before any code is written. Then AI from a different company than the one that wrote the code checks the code against the GTR through XPR, and the lead agent fixes whatever doesn't match before the merge. In our records, a bug where the code didn't match the GTR was found after the merge in **2%** of the tasks AI built (see [Results so far](#results-so-far)).
+Because with a GTR and XPR, AI can find and fix mistakes in the code without a person reading it. The GTR settles what to build before any code is written. Then AI from a different company than the one that wrote the code checks the code against the GTR through XPR, and the lead agent fixes whatever doesn't match before the merge. In our records, a bug where the code didn't match the GTR was found after the merge in **2%** of the tasks AI built (see [Results so far](#results-so-far)). Each time such a bug is found, we add a guardrail to the harness against the same mistake, aiming for 0% (see [Fix the harness every day](docs/01-overview.md#fix-the-harness-every-day)).
 
 What people look at isn't the code. It's the GTR, before anything is built. They judge whether it's right for the system as a whole. This is also the stage for stopping mistakes in the GTR itself. That judgment used to depend on what a few very good engineers carried in their heads. What 3R changes isn't how good the people are. It's how much checking each task gets.
 
