@@ -63,12 +63,12 @@ What you build first is a foundation to grow. It doesn't have to be perfect, but
 
 | What the foundation needs | Where |
 |---|---|
-| How every task runs: write a GTR first ([chapter 2](02-gtr.md)), show it to AI from other companies ([chapter 3](03-xpr.md)), and keep people hands-off ([chapter 4](04-ztr.md)) | Instruction file |
+| How every task runs: write a GTR first ([chapter 2](02-gtr.md)), ask AI from other companies for a consultation before hard-to-reverse decisions and a review of the finished work ([chapter 3](03-xpr.md)), and keep people hands-off ([chapter 4](04-ztr.md)) | Instruction file |
 | The rule to check every source, and the list of sources (see [Record where your sources are first](#record-where-your-sources-are-first)) | Instruction file |
 | Who decides what, what may be sent to other companies' AI, and which actions need a person's approval | Instruction file |
 | How to write a GTR (required sections and the review log) | Skill |
 | How to read the sources (those that need a command or a search) | Skill |
-| How to ask AI from other companies (the command to call them, what to hand over, when to stop) | Skill |
+| How to consult AI from other companies and request reviews (the command to call them, what to hand over, when to stop reviewing) | Skill |
 | A safeguard that sends the AI back when it states a conclusion with sources left unchecked | Hook |
 | A safeguard that blocks writing code until the task has a GTR | Hook |
 
