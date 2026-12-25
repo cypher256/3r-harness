@@ -19,7 +19,7 @@ A new project with no existing system and no past records uses GTRs the same way
 | Ground the work in researched facts before building | Go through every source and record who said what and when, in chronological order. When sources disagree, weigh them by who made the decision and whether it was approved |
 | Research before asking a person | If going through the sources can settle a question, it must be settled that way and written down as fact (see [Sorting open questions](#sorting-open-questions)) |
 | One Markdown file per task, written only by the lead agent | The lead agent records the instructions and decisions people give in chat (including rejected options and why), reports, and consultations. Conversations disappear when the session ends. The AI on the next task reads this file and carries on, and people read it when they check it against what they had in mind or answer an open question |
-| The finished GTR is the source of truth for what gets built | XPR and tests check the code against the GTR. That's why people can judge the whole from the GTR without reading the code (see [Why people don't need to read the code](01-overview.md#why-people-dont-need-to-read-the-code)) |
+| The finished GTR is the source of truth for what gets built | XPR checks the code and its tests against the GTR. That's why people can judge the whole from the GTR without reading the code (see [Why people don't need to read the code](01-overview.md#why-people-dont-need-to-read-the-code)) |
 | Work that builds something always has quality sections | Beyond tests, each change record keeps what was checked before building and before pushing (see [Quality sections](#quality-sections)) |
 
 ## The life of a GTR, and when people read it
