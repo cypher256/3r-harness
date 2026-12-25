@@ -102,21 +102,17 @@ Taking your hands off the code doesn't take you off the hook. People still decid
 
 ## Results so far
 
-These figures were counted from the GTRs, commits, and PRs of development done this way.
+These figures come from the records of development done with 3R. Yours will vary with your product, your AI, and the kind of work.
 
 | Part | What was counted | Result |
 |---|---|---|
+| GTR | Tasks with no questions left that a person had to answer before implementation | 92% |
 | XPR | Tasks where the lead agent's self-review found something to fix | 80% |
 | XPR | Tasks where, after that self-review, a finding from another company's AI was accepted and fixed | 100% |
-| XPR | Tasks with a critical finding, among those reviewed more than once (first round → last round) | 44% → 11% |
 | XPR | Rounds with a critical finding where only one of the two reviewers raised one | 81% |
-| GTR | Tasks where no question still needed a person's answer before implementation could start | 92% |
-| ZTR | Commits with an AI co-author trailer (`Co-Authored-By`) | 100% |
-| ZTR | Tasks built by AI where a bug from code not matching the GTR was found after the merge | 2% |
-| ZTR | PRs merged without another person's approval (the rest required one by policy) | 96% |
-
-- Treat these as reference values. They are not a before-and-after comparison, and yours will vary with your product, your AI, and the kind of work.
-- The 2% covers bugs found so far. Problems that came from an error or gap in the GTR itself are not included. AI traced later fixes back to their causes and classified them, and unclear cases were counted as code bugs.
+| XPR | Tasks with a critical finding, among those reviewed more than once (first round → last round) | 44% → 11% |
+| ZTR | Tasks where a bug from code not matching the GTR was found after the merge | 2% |
+| ZTR | PRs merged without another person's approval | 100% |
 
 [Why another company's AI reviews after the self-review →](docs/03-xpr.md#why-another-companys-ai) &nbsp;&nbsp;|&nbsp;&nbsp; [How to measure whether your rules work →](docs/05-rules.md#measuring-whether-rules-work)
 
@@ -126,7 +122,7 @@ These figures were counted from the GTRs, commits, and PRs of development done t
 
 An AI actually told me this. More than once.
 
-If you've had AI write code, you've probably run into at least one of the doubts on the left of the diagram. If nobody reads the code, what protects quality? An AI that doesn't know what the product is tends to protect too little and build too much. So the lead agent starts every change by finding that out, then answers each doubt. If one doesn't apply, it writes down why (UX applies only to work on screens). AI does all the work shown in the diagram.
+If you've had AI write code, you've probably run into at least one of the doubts on the left of the diagram. If nobody reads the code, what protects quality? An AI that doesn't know what the product is tends to protect too little and build too much. So the lead agent starts every change by finding that out, then answers each doubt. If one doesn't apply, it writes down why. AI does all the work shown in the diagram.
 
 <img src="docs/images/doubts.svg" alt="Common doubts about AI-written code, and the answers. First, the AI learns what the product is: purpose, scale, servers, use cases, customers. Before building, the AI plans what fits in the GTR; afterward, it checks the work and records the result there. Won't listen. Completely ignores the rules: deliver the rules that apply at the start of the task, back them with hooks, and have the reviewers check against the same rules. Forgets everything you said: write instructions and decisions in the GTR instead of leaving them only in the chat, then reread it to check that nothing was missed. Misleads. Guesses stated as fact: check the sources, using official documentation for technical facts, then check that every conclusion gives its evidence and the scope of what was checked. Swayed by leading questions: check people's claims against the sources, too, and give the same answer as long as the evidence is the same. Invents bugs to fix: prove the bug with the spec or a reproduction, or leave the code alone, then check that tests weren't rewritten to match the code. Faked or too-easy tests: set the expected results from the spec first, failure cases included, then confirm the tests fail before the change, pass after it, and fail again when the code is broken on purpose. Swallowed exceptions: decide where errors are handled and reported, then force failures and check that the errors surface. Overbuilds. Excessive checks and layers: learn which values can actually occur, build by KISS and YAGNI, and cut what isn't needed, but keep validation of outside input. Ignores existing functions: search every related repository for one to reuse, then check that no near-duplicate was added (DRY). Falls short on quality. Bugs: study similar code and past failures, run all regression tests, and fix bugs with the same cause elsewhere. Security: threat-model each trust boundary, then use SAST, SCA, and tests that the safeguards hold. UX, for screens: identify the users and use cases, then the AI operates the screens end to end to check that they are easy to use. Speed: set a target, then measure and compare under the same conditions. Other companies' AI reviews both the plan and the result (XPR), and the work isn't done while a critical finding is open">
 
