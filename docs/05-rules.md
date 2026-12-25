@@ -129,7 +129,7 @@ Enforce the rules that get broken most with guardrails: hooks that run before or
 By default, CLIs ask a person for permission before running commands or editing files. That ties someone to the screen and makes it impossible to run many tasks in parallel. It also tends to turn into clicking "approve" without reading. So run the agent in a mode that doesn't ask, and let guardrails and deny rules stop dangerous actions.
 
 - The lead agent builds the guardrails and deny rules first, tests that they still block in that mode, and switches to it only with a person's approval. In Claude Code, [hooks that deny an action](https://code.claude.com/docs/en/hooks-guide) and [deny rules](https://code.claude.com/docs/en/permission-modes) still apply in the mode that skips permission prompts (`bypassPermissions`).
-- Whether to run it on your everyday machine is your call, within your organization's policy. Our position is that it's fine if the machine can't reach production and you use hooks to strictly block irreversible actions, such as deleting whole folders and force-pushing. The Claude Code documentation recommends an isolated environment, and so does GPT.
+- Whether to run it on your everyday machine is your call, within your organization's policy. In 3R, it's fine if the machine can't reach production and you use hooks to strictly block irreversible actions, such as deleting whole folders and force-pushing. The Claude Code documentation recommends an isolated environment, and so does GPT.
 - Until those safeguards are in place, use a mode where another AI decides whether to allow each action, if your CLI has one.
 
 ### What to specify for each rule

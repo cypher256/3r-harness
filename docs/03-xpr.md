@@ -10,7 +10,7 @@ XPR is more than code review. The idea is that no decision rests on a single com
 
 Self-review by the lead agent works. Unlike at the start of the task, it now has the facts it gathered and a finished piece of work in front of it. But a review in the same conversation tends to carry over the assumptions the work began with, and some misses are shared by every instance of the same company's AI. AI from another company often misses different things, so it can find what's left. That is why the lead agent fixes what its own review turns up first, then shows the result to another company's AI.
 
-In our records, 100% of tasks that had been through self-review still had a finding from another company's AI that was accepted and fixed. Among tasks reviewed more than once, the share with a critical finding fell from 44% in the first round to 11% in the last (see [Results so far](../README.md#results-so-far) for the full table).
+In records from projects run this way, 100% of tasks that had been through self-review still had a finding from another company's AI that was accepted and fixed. Among tasks reviewed more than once, the share with a critical finding fell from 44% in the first round to 11% in the last (see [Results so far](../README.md#results-so-far) for the full table).
 
 <img src="images/blind.svg" alt="Three instances of one company's AI have overlapping blind spots, so the misses they share remain. With two companies, only what both miss remains, and with three, even less. Different companies' AI can still miss the same thing, so the overlap never reaches zero">
 

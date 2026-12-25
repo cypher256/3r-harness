@@ -34,7 +34,9 @@ Once it's ready, describe what you want built in a sentence or two. The agent ta
 
 ## Why people don't need to read the code
 
-Because with a GTR and XPR, AI can find and fix mistakes in the code without a person reading it. The GTR settles what to build before any code is written. Then AI from a different company than the one that wrote the code checks the code against the GTR through XPR, and the lead agent fixes whatever doesn't match before the merge. In our records, a bug where the code didn't match the GTR was found after the merge in **2%** of the tasks AI built (see [Results so far](#results-so-far)). Each time such a bug is found, we add a guardrail to the harness against the same mistake, aiming for 0% (see [Fix the harness every day](docs/01-overview.md#fix-the-harness-every-day)).
+Because with a GTR and XPR, AI can find and fix mistakes in the code without a person reading it. The GTR settles what to build before any code is written. Then AI from a different company than the one that wrote the code checks the code against the GTR through XPR, and the lead agent fixes whatever doesn't match before the merge.
+
+In records from projects run this way, a bug where the code didn't match the GTR was found after the merge in **2%** of the tasks AI built (see [Results so far](#results-so-far)). 3R doesn't stop there. Each time such a bug is found, the lead agent adds a guardrail to your harness against the same mistake. Working toward 0% as you go is part of the methodology (see [Fix the harness every day](docs/01-overview.md#fix-the-harness-every-day)).
 
 What people look at isn't the code. It's the GTR, before anything is built. They judge whether it's right for the system as a whole. This is also the stage for stopping mistakes in the GTR itself. That judgment used to depend on what a few very good engineers carried in their heads. What 3R changes isn't how good the people are. It's how much checking each task gets.
 
@@ -50,11 +52,11 @@ But if AI simply does more, people wear out on reviews instead. The same three p
 
 The diagram at the top shows a single task. One person runs many of these at the same time.
 
-<img src="docs/images/team.svg" alt="One human gives instructions and decisions in chat to several lead agents and runs many tasks at once. Each task has its own lead agent, with its own reviewers, tools, and GTR. The lead agents talk to each other: they check whether their work will collide and redistribute it to finish sooner. It is a harness for one person to do the work of 100; 10 tasks in parallel means 30 agents (1 lead and 2 reviewers each), and a single task can span 10 repositories under one lead agent">
+<img src="docs/images/team.svg" alt="One human gives instructions and decisions in chat to several lead agents and runs many tasks at once. Each task has its own lead agent, with its own reviewers, tools, and GTR. The lead agents talk to each other: they check whether their work will collide and redistribute it to finish sooner. It is a methodology for one person to do the work of 100; 10 tasks in parallel means 30 agents (1 lead and 2 reviewers each), and a single task can span 10 repositories under one lead agent">
 
 The lead agents coordinate among themselves, too, so the person is much less likely to become the bottleneck as tasks are added.
 
-The goal is for one person to do the work of 100 people.
+The goal of 3R is for one person to do the work of 100 people.
 
 [How to keep work moving, and how lead agents coordinate →](docs/01-overview.md#never-leave-anyone-waiting)
 
@@ -132,9 +134,9 @@ These figures were counted from the GTRs, commits, and PRs of development done t
 
 Critics say the demos that wow people on social media are mostly one person's new, throwaway projects. They're right that this proves little. Something you plan to throw away has no history to respect and no users to let down, so its success says little about a product you have to maintain.
 
-This harness grew out of daily work on an existing system that spans many repositories. When something fails at that scale, it looks for missing facts and checks before blaming the model.
+3R grew out of daily work on an existing system that spans many repositories. When something fails at that scale, look for missing facts and checks before blaming the model.
 
-| What people say | Why it happens | How this harness answers it |
+| What people say | Why it happens | How 3R answers it |
 |---|---|---|
 | It works on small personal projects, not at scale | The context window is limited, so the AI works from the files in front of it without knowing the rest | Don't try to load everything. For each task, search across repositories for what's relevant and write the facts in the GTR. Split large work, and let the lead agents coordinate |
 | It works on new projects, not on existing code | The AI changes code without knowing why it is that way, and breaks something far away | Recover the reasons from history, tickets, and chat. Check the callers and everywhere else with the same root cause, and run all regression tests. Where there are no tests, first write characterization tests that pin down the current behavior |
