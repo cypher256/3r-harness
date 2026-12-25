@@ -2,6 +2,51 @@
 
 # 1. Overview
 
+## Why people don't need to read the code
+
+Because three things work together: a record of researched facts ([GTR](02-gtr.md)), review by AI from other companies ([XPR](03-xpr.md)), and the rule that people stay hands-off ([ZTR](04-ztr.md)).
+
+### Use human judgment before building, not at the merge
+
+<img src="images/shift.svg" alt="When human judgment is used, compared. When a person looks at the merge, the human asks, the AI plans, builds, and reviews, and then the human reads the code before it is merged. A gap in the plan surfaces after the code is built, so the work starts over from the plan. With 3R, the human asks, the AI writes the GTR, and the human judges the whole; if it is off, the GTR is rewritten. After that, the AI builds, AI finds and fixes code errors through XPR and tests, and the merge is automatic">
+
+Approving a production release is separate and stays with a person. Nor does this mean the AI writes code without mistakes. Once the GTR settles what to build, what's left afterward is mostly code that doesn't match the GTR. That can be found by checking the code against the GTR, so XPR and tests catch it and the lead agent fixes it before the merge, without a person reading the code. In our records, people asked for a code fix before the merge on 0% of PRs (see [Results so far](../README.md#results-so-far)).
+
+A mistake in the GTR itself is a separate problem. Checking the code against the GTR won't reveal it, so the sources, XPR, and the person's check have to stop it before building. If one still gets through, fix the harness so it doesn't happen again (see [Fix the harness every day](#fix-the-harness-every-day)).
+
+### What changes is not just when people look, but what they look at
+
+This isn't the same check moved earlier. What people look at changes from the code to decisions about the system as a whole.
+
+<img src="images/lens.svg" alt="What people look at, compared. Before: reviews for many tasks all land on one go-to senior engineer, who has no time left. How they search the sources, and how deep, varies. They work from the code diff and the design docs. Of what goes in design docs, the spec and scope are there, but structure and data, performance, and security are often covered system-wide at best, not per task. What senior engineers think about (who decided, when, and why; rejected options and why; impact on distant parts; the same cause elsewhere; past failures and prevention; product scale and usage) is only in their heads. One person hunts for bugs, fills the gaps from memory, and judges the whole, so quality depends on who reviews and how busy they are. With 3R: each task has its own lead agent, which researches every source every time and writes a GTR that is reviewed through XPR. Both groups of items are always there, for every task. People judge whether this is right for the system, and after building, AI checks the code against the GTR through XPR and tests to find bugs. Every task gets the same items, every time">
+
+- People used to read code at the merge because there weren't enough other ways to stop bugs. While they were at it, they also had to work out from the code whatever the design docs left out.
+- Structure, performance, and security can erode through small changes, but there was rarely time to check them on each one. With a GTR, even a small task checks all three in detail every time, and if one doesn't apply, the GTR says why (see [Quality sections](02-gtr.md#quality-sections)).
+- Senior engineers weren't the problem. The difference is how much checking can go into each task. No one, however good, can go through every source on every task. AI can be added for each task, so it can go through everything each time and have another company's AI review the result.
+- A diff shows only what was built. What nobody thought of isn't in it, so careful reading alone rarely reveals a gap. A GTR has a fixed set of items, so gaps are easier to notice.
+- Before there is any code, a system-level problem can be fixed by rewriting the GTR.
+
+For how a GTR differs from design docs, see [Beyond design docs, SDD, and ADRs](02-gtr.md#beyond-design-docs-sdd-and-adrs).
+
+### Why more checking doesn't wear people out
+
+If AI just does more, there is more to read, and people burn out on reviews. That doesn't happen here because the sources, XPR, and ZTR each take some of the load off people, and all of them are connected.
+
+<img src="images/chain.svg" alt="AI does far more, so more gets built and more gets checked. If people review it all, more output means more to read, people wear out, work stalls there, and they miss more. With 3R, AI settles what it can from the sources, so people get fewer questions. AI reviews and fixes through XPR and tests, so people have less to read. People don't read or edit code; they only judge the big picture from the GTR (ZTR). Every decision and reason is kept as GTRs build up, and they become sources for the next task, so even fewer questions reach people">
+
+So adopting just one part won't have the same effect. Add only AI review, and people are still left reading the findings and deciding on them. Just stop reading the code, and nothing is left to catch its mistakes.
+
+### A PR is no longer where people look for mistakes
+
+If code is merged without a person reading it, the PR's job changes too. This is what remains.
+
+| What remains | What it does |
+|---|---|
+| Record | Says what changed and why, with a link to the GTR for the full background |
+| Automated checks | Keeps out any change that fails the tests or static analysis |
+| Unit of integration | Lets parallel changes land one at a time, and lets a single change be reverted if it causes trouble |
+| Approval | A person approves only where merging deploys straight to production, or where policy requires it |
+
 ## What a harness is
 
 A harness is the framework that an AI agent runs inside. Here it means three things.
@@ -98,39 +143,6 @@ People become the bottleneck in any task they are part of, so the ideal is no hu
 | Loosening the AI's permissions, a quality or approval gate, or the conditions for a production release | The AI must not be able to remove its own constraints |
 | Changing who decides what in the harness, including adding someone new | It determines whose statements carry weight |
 | Changing production | It affects users directly |
-
-### Use human judgment before building, not at the merge
-
-<img src="images/shift.svg" alt="When human judgment is used, compared. When a person looks at the merge, the human asks, the AI plans, builds, and reviews, and then the human reads the code before it is merged. A gap in the plan surfaces after the code is built, so the work starts over from the plan. With 3R, the human asks, the AI writes the GTR, and the human checks that it matches their intent; if it is off, the GTR is rewritten. After that, the AI builds, AI finds and fixes code errors through XPR and tests, and the merge is automatic">
-
-Approving a production release is separate and stays with a person. Nor does this mean the AI writes code without mistakes. Once the GTR settles what to build, what's left afterward is mostly code that doesn't match the GTR. That can be found by checking the code against the GTR, so XPR and tests catch it and the lead agent fixes it before the merge, without a person reading the code.
-
-A mistake in the GTR itself is a separate problem. Checking the code against the GTR won't reveal it, so the sources, XPR, and the person's check have to stop it before building. If one still gets through, fix the harness so it doesn't happen again (see [Fix the harness every day](#fix-the-harness-every-day)).
-
-### What changes is not just when people look, but what they look at
-
-This isn't the same check moved earlier. What people look at changes from the code to decisions about the system as a whole.
-
-<img src="images/lens.svg" alt="What people look at, compared. Before: reviews for many tasks all land on one go-to senior engineer, who has no time left. How they search the sources, and how deep, varies. They work from the code diff and the design docs. Of what goes in design docs, the spec and scope are there, but structure and data, performance, and security are often covered system-wide at best, not per task. What senior engineers think about (who decided, when, and why; rejected options and why; impact on distant parts; the same cause elsewhere; past failures and prevention; product scale and usage) is only in their heads. One person hunts for bugs, fills the gaps from memory, and judges the whole, so quality depends on who reviews and how busy they are. With 3R: each task has its own lead agent, which researches every source every time and writes a GTR that is reviewed through XPR. Both groups of items are always there, for every task. People judge whether this is right for the system, and after building, AI checks the code against the GTR through XPR and tests to find bugs. Every task gets the same items, every time">
-
-- People used to read code at the merge because there weren't enough other ways to stop bugs. While they were at it, they also had to work out from the code whatever the design docs left out.
-- Structure, performance, and security can erode through small changes, but there was rarely time to check them on each one. With a GTR, even a small task checks all three in detail every time, and if one doesn't apply, the GTR says why (see [Quality sections](02-gtr.md#quality-sections)).
-- Senior engineers weren't the problem. The difference is how much checking can go into each task. No one, however good, can go through every source on every task. AI can be added for each task, so it can go through everything each time and have another company's AI review the result.
-- A diff shows only what was built. What nobody thought of isn't in it, so careful reading alone rarely reveals a gap. A GTR has a fixed set of items, so gaps are easier to notice.
-- Before there is any code, a system-level problem can be fixed by rewriting the GTR.
-
-For how a GTR differs from design docs, see [Beyond design docs, SDD, and ADRs](02-gtr.md#beyond-design-docs-sdd-and-adrs).
-
-### A PR is no longer where people look for mistakes
-
-If code is merged without a person reading it, the PR's job changes too. This is what remains.
-
-| What remains | What it does |
-|---|---|
-| Record | Says what changed and why, with a link to the GTR for the full background |
-| Automated checks | Keeps out any change that fails the tests or static analysis |
-| Unit of integration | Lets parallel changes land one at a time, and lets a single change be reverted if it causes trouble |
-| Approval | A person approves only where merging deploys straight to production, or where policy requires it |
 
 ## Never leave anyone waiting
 

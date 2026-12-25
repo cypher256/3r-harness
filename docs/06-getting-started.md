@@ -25,7 +25,7 @@ During setup, you only make decisions and handle what the AI can't. Decide up fr
 
 | What to add | Why |
 |---|---|
-| [GTR](02-gtr.md), [XPR](03-xpr.md), [ZTR](04-ztr.md) | Add them later, and you'll have a mix of manual edits and unrecorded work from before |
+| [GTR](02-gtr.md), [XPR](03-xpr.md), [ZTR](04-ztr.md) | They depend on each other, so put all three in from the start (see [Why people don't need to read the code](01-overview.md#why-people-dont-need-to-read-the-code)). Leave one out, and people end up back in the code |
 | [One source of rules](05-rules.md#one-source-of-rules), [where rules live](05-rules.md#where-rules-live) | Files maintained separately for each AI drift apart |
 | [Enforcing rules with guardrails](05-rules.md#enforcing-rules-with-guardrails) | When you've pointed out the same thing twice, another written rule isn't enough |
 | [Measuring whether rules work](05-rules.md#measuring-whether-rules-work) | When you want fewer rules, this tells you which ones can go |

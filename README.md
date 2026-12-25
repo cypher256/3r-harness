@@ -4,11 +4,11 @@
 
 | Part | What it does | Without it |
 |---|---|---|
-| **GTR**<br>Grounded Task **Record** | Before building, the AI writes down the facts it found and the reasons behind each decision | Reviewers have no evidence either, so guesses get checked against guesses |
-| **XPR**<br>Cross-Provider **Review** | AI from other companies reviews both the plan and the result | The AI grades its own work, and the same blind spots remain |
-| **ZTR**<br>Zero-Touch **Rule** | Only AI writes and fixes the artifacts | Work waits for a free pair of human hands, and unrecorded changes creep in |
+| **GTR**<br>Grounded Task **Record** | Before building, the AI writes down the facts it found and the reasons behind each decision | More questions land on people. Reviewers have no evidence either, so guesses get checked against guesses |
+| **XPR**<br>Cross-Provider **Review** | AI from other companies reviews both the plan and the result | The AI grades its own work, and people have to hunt for what it missed |
+| **ZTR**<br>Zero-Touch **Rule** | Only AI writes and fixes the artifacts. People don't read the code; they only make decisions | People have more and more to review until they wear out and the work stalls. Unrecorded changes creep in, too |
 
-It takes all three to get people out of the code (see [Why people don't need to read the code](#why-people-dont-need-to-read-the-code)). Claude, GPT, and Gemini are examples. Any coding agent can take the lead.
+The three depend on each other. Take one away, and people end up back in the code. Claude, GPT, and Gemini are examples. Any coding agent can take the lead.
 
 <img src="docs/images/overview.svg" alt="The human gives instructions and decisions only to the lead agent (for example, Anthropic's Claude) through chat, and reads the GTR, the task record the lead agent writes, only to check it against their intent and answer open questions. The lead agent consults reviewer agents from other companies (for example, OpenAI's GPT and Google's Gemini) before starting, cross-checks answers with them, and has them review finished work and anything about to be published or sent. It decides which findings to accept (XPR). The human never works directly with the reviewer agents or the tools (ZTR). The AI names are examples; substitute your own.">
 
@@ -32,13 +32,27 @@ Once it's ready, describe what you want built in a sentence or two. The agent ta
 | Never block it (speed) | Don't let humans slow the AI down. People become the bottleneck in any task they are part of, so the ideal is no human in the loop at all. For now, human effort goes only where human judgment and accountability are needed, such as deciding scope and releasing to production (see [Keep human decisions to a minimum](docs/01-overview.md#keep-human-decisions-to-a-minimum)) |
 | Let it compound (learning) | Reasons stay in the GTRs, and failures turn into guardrails. The next task's AI starts by reading them, so the more you use it, the fewer questions reach a person and the fewer mistakes repeat |
 
+## Why people don't need to read the code
+
+What needs human eyes isn't the code. It's the decision about whether this is right for the system as a whole. That used to depend on what a few very good engineers carried in their heads. What 3R changes isn't how good the people are. It's how much checking each task gets.
+
+<img src="docs/images/lens.svg" alt="What people look at, compared. Before: reviews for many tasks all land on one go-to senior engineer, who has no time left. How they search the sources, and how deep, varies. They work from the code diff and the design docs. Of what goes in design docs, the spec and scope are there, but structure and data, performance, and security are often covered system-wide at best, not per task. What senior engineers think about (who decided, when, and why; rejected options and why; impact on distant parts; the same cause elsewhere; past failures and prevention; product scale and usage) is only in their heads. One person hunts for bugs, fills the gaps from memory, and judges the whole, so quality depends on who reviews and how busy they are. With 3R: each task has its own lead agent, which researches every source every time and writes a GTR that is reviewed through XPR. Both groups of items are always there, for every task. People judge whether this is right for the system, and after building, AI checks the code against the GTR through XPR and tests to find bugs. Every task gets the same items, every time">
+
+But if AI simply does more, people wear out on reviews instead. The same three parts prevent that, too.
+
+<img src="docs/images/chain.svg" alt="AI does far more, so more gets built and more gets checked. If people review it all, more output means more to read, people wear out, work stalls there, and they miss more. With 3R, AI settles what it can from the sources, so people get fewer questions. AI reviews and fixes through XPR and tests, so people have less to read. People don't read or edit code; they only judge the big picture from the GTR (ZTR). Every decision and reason is kept as GTRs build up, and they become sources for the next task, so even fewer questions reach people">
+
+AI finds and fixes code errors through XPR and tests, with the GTR as the source of truth. In our records, people asked for a code fix before the merge on **0%** of PRs (see [Results so far](#results-so-far)).
+
+[Why human judgment goes before building, and what a PR is for →](docs/01-overview.md#why-people-dont-need-to-read-the-code)
+
 ## One person, many tasks at once
 
 The diagram at the top shows a single task. One person runs many of these at the same time.
 
 <img src="docs/images/team.svg" alt="One human gives instructions and decisions in chat to several lead agents and runs many tasks at once. Each task has its own lead agent, with its own reviewers, tools, and GTR. The lead agents talk to each other: they check whether their work will collide and redistribute it to finish sooner. It is a harness for one person to do the work of 100; 10 tasks in parallel means 30 agents (1 lead and 2 reviewers each), and a single task can span 10 repositories under one lead agent">
 
-Adding agents doesn't help if a person still has to check everything they produce. Here, the person doesn't read the code and steps in only where a human decision is needed, and the lead agents coordinate among themselves. The person is then much less likely to become the bottleneck as tasks are added.
+The lead agents coordinate among themselves, too, so the person is much less likely to become the bottleneck as tasks are added.
 
 The goal is for one person to do the work of 100 people.
 
@@ -79,16 +93,6 @@ Isn't it faster to fix a typo yourself? Only for that one typo. Ask the AI, and 
 Taking your hands off the code doesn't take you off the hook. People still decide what gets built and answer for the result. So the AI gives them diagrams, annotated screenshots, and short text, to make those decisions quick.
 
 [Why hands off, and where the lines are →](docs/04-ztr.md)
-
-## Why people don't need to read the code
-
-What needs human eyes isn't the code. It's the decision about whether this is right for the system as a whole. That used to depend on what a few very good engineers carried in their heads. What 3R changes isn't how good the people are. It's how much checking each task gets.
-
-<img src="docs/images/lens.svg" alt="What people look at, compared. Before: reviews for many tasks all land on one go-to senior engineer, who has no time left. How they search the sources, and how deep, varies. They work from the code diff and the design docs. Of what goes in design docs, the spec and scope are there, but structure and data, performance, and security are often covered system-wide at best, not per task. What senior engineers think about (who decided, when, and why; rejected options and why; impact on distant parts; the same cause elsewhere; past failures and prevention; product scale and usage) is only in their heads. One person hunts for bugs, fills the gaps from memory, and judges the whole, so quality depends on who reviews and how busy they are. With 3R: each task has its own lead agent, which researches every source every time and writes a GTR that is reviewed through XPR. Both groups of items are always there, for every task. People judge whether this is right for the system, and after building, AI checks the code against the GTR through XPR and tests to find bugs. Every task gets the same items, every time">
-
-AI finds and fixes code errors through XPR and tests, with the GTR as the source of truth. That's why it takes all three, GTR, XPR, and ZTR, to get people out of the code.
-
-[Why human judgment goes before building, and what a PR is for →](docs/01-overview.md#use-human-judgment-before-building-not-at-the-merge)
 
 ## "But AI-written code isn't safe"
 
@@ -174,7 +178,7 @@ Once you have a harness, keep improving it the way you build your product: with 
 
 | Chapter | What it covers |
 |---|---|
-| [1. Overview](docs/01-overview.md) | What a harness is, which design principles to name, why you fix it every day, which decisions stay with people, why they come before building, what a PR is for, how to run many tasks without waiting, how lead agents coordinate, how to check delegated work, and what changes when the spec isn't yours to decide |
+| [1. Overview](docs/01-overview.md) | Why people don't need to read the code, what a PR is for, what a harness is, why you fix it every day, which design principles to name, which decisions stay with people, how to run many tasks without waiting, how lead agents coordinate, how to check delegated work, and what changes when the spec isn't yours to decide |
 | [2. GTR: the task record](docs/02-gtr.md) | Grounding sources, required sections, the review log, and the GTR View |
 | [3. XPR: working with AI from other companies](docs/03-xpr.md) | When to consult, cross-check, and review; what to hand over; when to stop; and what must never be sent to another provider |
 | [4. ZTR: hands off](docs/04-ztr.md) | Why people don't touch the artifacts, the tools, or the reviewer agents, and why requests go only to the lead agent. How to make what people see quick to judge. How the AI runs a database from creation to disposal |
