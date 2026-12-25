@@ -209,7 +209,7 @@ A GTR View shows a GTR as HTML diagrams. The GTR is the source of truth and the 
 
 | Approach | What it captures | What a GTR adds |
 |---|---|---|
-| High-level and detailed design specs | The finished design: how to build the UI, APIs, data, and processing | Why the design is what it is: researched facts, rejected options, impact on distant parts, past failures, and what was verified. The AI writes the design docs from the GTR |
+| High-level and detailed design specs | The finished design: how to build the UI, APIs, data, and processing. Beyond the spec, how much gets written tends to vary by feature and author | Why the design is what it is: researched facts, rejected options, impact on distant parts, past failures, and what was verified. The AI writes the design docs from the GTR |
 | SDD (Spec-Driven Development) | The spec: what to build, which then drives the AI's work | The facts behind the spec, researched down to who said what and when. Rejected options and why, how quality was checked, and which review findings were accepted |
 | Design doc | The overall design: goals, key choices and trade-offs, and alternatives considered | The evidence behind the design, researched down to who said what and when. How decisions changed along the way, and the test and review results |
 | ADR (Architecture Decision Record) | Architecture decisions, one record each, with the context, reasons, and expected consequences | Every decision in the task, not just architecture. The evidence behind each one, researched down to who said what and when, and the results of building and checking the work |
