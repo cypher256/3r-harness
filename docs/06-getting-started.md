@@ -59,7 +59,7 @@ The lead agent writes the rules, the skills, and the hooks. You make requests an
 
 ### Build the foundation first
 
-What you build first is a foundation to grow. It doesn't have to be perfect, but it does need everything below. Leave one out, and the three parts don't work. Have the lead agent write the actual content into the rules and skills. If they only say "read these docs," they won't work in a session that doesn't have the docs at hand.
+Start with a foundation you can build on. It doesn't have to be perfect, but it does need everything below. Leave one out, and the three parts don't work. Have the lead agent write the actual content into the rules and skills. If they only say "read these docs," they won't work in a session that doesn't have the docs at hand.
 
 | What the foundation needs | Where |
 |---|---|
