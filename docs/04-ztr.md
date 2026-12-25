@@ -10,7 +10,7 @@ People never touch the artifacts, and no fix is too small to count. This doesn't
 |---|---|---|
 | Artifacts | Code, tests, configuration, design docs, the harness itself (rules, skills, guardrails), the [GTR](02-gtr.md) (task record) and GTR View (HTML diagrams), and the text and comments of tickets and PRs | Only the lead agent |
 | Instructions and decisions | Scope, direction, answers to open questions | A person tells the lead agent in chat. The lead agent writes them into the GTR, and the person reads it only to check it against their intent and answer open questions |
-| Approvals | Production releases, any change that loosens a quality or approval gate, and any change to who decides what | A person, who only approves and doesn't edit the artifact |
+| Approvals | Production releases, any change that loosens the AI's permissions or a quality or approval gate, and any change to who decides what | A person, who only approves and doesn't edit the artifact |
 | Messages from stakeholders | Replies from customers or users, acceptance test results | The person who receives them passes them to the lead agent word for word. The lead agent copies them unedited into the ticket and the GTR, masking only personal data (names, contact details, ID numbers, and so on). It also writes the summary, the reply, and the design doc updates |
 
 <img src="images/ztr.svg" alt="The human gives instructions and decisions to the lead agent in chat, reads the GTR it writes only to check it against their intent and answer open questions, and never works directly with the reviewer agents or the tools. The lead agent (for example, Claude) calls the reviewer agents (for example, GPT and Gemini) and operates the editor, browser, git, database, tickets, and CI/CD">

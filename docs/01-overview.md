@@ -76,7 +76,7 @@ Rules in an instruction file aren't always followed. Enforce what must always ha
 | The AI couldn't settle something and asked a person | Find out what would have let it settle the question, and add the missing source or research step to the harness. Record the person's answer too, so it can be looked up next time |
 | The AI got something wrong | Don't stop at fixing the work itself. Find out whether it missed a source or misread one, then fix the harness so the same mistake doesn't happen again. Don't try to prevent it by asking people more often |
 
-In both cases, the lead agent investigates and fixes the harness the first time this happens, without waiting to be told. It needs a person's approval only to loosen a gate or to change who has the authority to decide what, including adding someone new (see [Keep human decisions to a minimum](#keep-human-decisions-to-a-minimum)).
+In both cases, the lead agent investigates and fixes the harness the first time this happens, without waiting to be told. It needs a person's approval only to loosen the AI's permissions or a gate, or to change who has the authority to decide what, including adding someone new (see [Keep human decisions to a minimum](#keep-human-decisions-to-a-minimum)).
 
 **Update the harness the same way you build the product.** People neither write nor read the rules or the hook code ([ZTR](04-ztr.md)). The AI wrote them and keeps a record of why, so it knows the harness better than any person does.
 

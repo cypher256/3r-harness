@@ -114,7 +114,7 @@ The default is DRY: keep one original and refer to it from everywhere else. Dupl
 
 ### Clean up regularly
 
-Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and alerts the lead agent when either one passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, has AI from other companies review the result, and reports what changed. It doesn't ask for permission to start. It needs a person's approval only if a change would loosen a gate or alter who has the authority to decide what.
+Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and alerts the lead agent when either one passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, has AI from other companies review the result, and reports what changed. It doesn't ask for permission to start. It needs a person's approval only if a change would loosen the AI's permissions or a gate, or alter who has the authority to decide what.
 
 ## Enforcing rules with guardrails
 
