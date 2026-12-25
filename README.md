@@ -1,6 +1,6 @@
 # Claude, GPT, Gemini: One Builds, the Others Review. Humans Don't Touch the Code.
 
-**3R Harness** is a methodology for handing development over to AI, with no human editing or even reading the code. The three Rs are Record (GTR), Review (XPR), and Rule (ZTR), and they are meant to be used together.
+**3R Harness** is a methodology for handing development over to AI, with no human editing or even reading the code. The work runs on **cross-provider orchestration**: one AI, the lead agent, does the building and has AI from other companies advise on the approach, cross-check its answers, and review what it builds. The three Rs are Record (GTR), Review (XPR), and Rule (ZTR), and they are meant to be used together.
 
 | Part | What it does | Without it |
 |---|---|---|
@@ -8,7 +8,7 @@
 | **XPR**<br>Cross-Provider **Review** | AI from other companies is consulted before the approach is settled, cross-checks answers, and reviews both the GTR and the finished work | People have to hunt for what's left after the AI's self-review |
 | **ZTR**<br>Zero-Touch **Rule** | Only AI writes and fixes the artifacts. People don't read the code; they only make decisions | People have more and more to review until they wear out and the work stalls. Unrecorded changes creep in, too |
 
-The three depend on each other. Take one away, and people end up back in the code. Claude, GPT, and Gemini are examples. Any coding agent can be the lead agent, the *cross-provider orchestrator* for its task.
+The three depend on each other. Take one away, and people end up back in the code. The lead agent at the center of the team is the **cross-provider orchestrator**. Claude, GPT, and Gemini are examples; any coding agent can take that role.
 
 <img src="docs/images/overview.svg" alt="Cross-provider orchestration. The human gives instructions and decisions only to the lead agent (for example, Anthropic's Claude), a cross-provider orchestrator, through chat, and reads the GTR, the task record the lead agent writes, only to check it against their intent and answer open questions. The lead agent consults reviewer agents from other companies (for example, OpenAI's GPT and Google's Gemini) before starting, cross-checks answers with them, and has them review finished work and anything about to be published or sent. It decides which findings to accept (XPR). The human never works directly with the reviewer agents or the tools (ZTR). The AI names are examples; substitute your own.">
 
@@ -74,7 +74,7 @@ Long-time engineers know why the system looks the way it does. Much of that know
 
 [Sources, required sections, and the review log →](docs/02-gtr.md)
 
-## XPR: AI from other companies finds what the lead agent missed
+## XPR: cross-provider orchestration finds what the lead agent missed
 
 XPR stands for Cross-Provider Review.
 
