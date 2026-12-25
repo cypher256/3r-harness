@@ -99,6 +99,27 @@ People become the bottleneck in any task they are part of, so the ideal is no hu
 | Changing who decides what in the harness, including adding someone new | It determines whose statements carry weight |
 | Changing production | It affects users directly |
 
+### Use human judgment before building, not at the merge
+
+<img src="images/shift.svg" alt="When human judgment is used, compared. When a person looks at the merge, the human asks, the AI plans, builds, and reviews, and then the human reads the code before it is merged. A gap in the plan surfaces after the code is built, so the work starts over from the plan. With 3R, the human asks, the AI writes the GTR, and the human checks that it matches their intent; if it is off, the GTR is rewritten. After that, the AI builds, AI finds and fixes code errors through XPR and tests, and the merge is automatic">
+
+Spec, impact, performance, security, past decisions: a gap in any of these is hard to spot in a finished diff. A diff shows what was built, not what nobody thought of. So human judgment goes into the GTR, while there is still nothing built.
+
+This doesn't mean the AI writes code without mistakes. Once the GTR settles what to build, what's left afterward is mostly code that doesn't match the GTR. That can be found by checking the code against the GTR, so XPR and tests catch it and the lead agent fixes it before the merge, without a person reading the code.
+
+A mistake in the GTR itself is a separate problem. Checking the code against the GTR won't reveal it, so the sources, XPR, and the person's check have to stop it before building. If one still gets through, fix the harness so it doesn't happen again (see [Fix the harness every day](#fix-the-harness-every-day)).
+
+### A PR is no longer where people look for mistakes
+
+If code is merged without a person reading it, the PR's job changes too. This is what remains.
+
+| What remains | What it does |
+|---|---|
+| Record | Says what changed and why, with a link to the GTR for the full background |
+| Automated checks | Keeps out any change that fails the tests or static analysis |
+| Unit of integration | Lets parallel changes land one at a time, and lets a single change be reverted if it causes trouble |
+| Approval | A person approves only where merging deploys straight to production, or where policy requires it |
+
 ## Never leave anyone waiting
 
 Neither people nor AI should sit idle.

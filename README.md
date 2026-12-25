@@ -8,7 +8,7 @@
 | **XPR**<br>Cross-Provider **Review** | AI from other companies reviews both the plan and the result | The AI grades its own work, and the same blind spots remain |
 | **ZTR**<br>Zero-Touch **Rule** | Only AI writes and fixes the artifacts | Work waits for a free pair of human hands, and unrecorded changes creep in |
 
-The three hold each other up. Facts make the reviews work, reviews let people keep their hands off, and hands-off keeps the record complete. Claude, GPT, and Gemini are examples. Any coding agent can take the lead.
+It takes all three to get people out of the code. The GTR is the source of truth for what to build, and AI checks the code against it through XPR and tests. That is why nobody has to read it. Human judgment goes in before building, not at the merge (see [Use human judgment before building, not at the merge](docs/01-overview.md#use-human-judgment-before-building-not-at-the-merge)). Claude, GPT, and Gemini are examples. Any coding agent can take the lead.
 
 <img src="docs/images/overview.svg" alt="The human gives instructions and decisions only to the lead agent (for example, Anthropic's Claude) through chat, and reads the GTR, the task record the lead agent writes, only to check it against their intent and answer open questions. The lead agent consults reviewer agents from other companies (for example, OpenAI's GPT and Google's Gemini) before starting, cross-checks answers with them, and has them review finished work and anything about to be published or sent. It decides which findings to accept (XPR). The human never works directly with the reviewer agents or the tools (ZTR). The AI names are examples; substitute your own.">
 
@@ -96,7 +96,7 @@ None of this guarantees zero problems. When one slips through, the fix includes 
 
 ## Results so far
 
-These figures were counted from the GTRs and commits of development done this way.
+These figures were counted from the GTRs, commits, and PRs of development done this way.
 
 | Part | What was counted | Result |
 |---|---|---|
@@ -106,8 +106,11 @@ These figures were counted from the GTRs and commits of development done this wa
 | XPR | Rounds with a critical finding where only one of the two reviewers raised one | 81% |
 | GTR | Tasks where no question still needed a person's answer before implementation could start | 92% |
 | ZTR | Commits with an AI co-author trailer (`Co-Authored-By`) | 100% |
+| ZTR | PRs where a person asked for a code fix before the merge | 0% |
+| ZTR | PRs merged without another person's approval (the rest required one by policy) | 96% |
 
 - Treat these as reference values. They are not a before-and-after comparison, and yours will vary with your product, your AI, and the kind of work.
+- The 0% means no PR needed a person to step in on the code before the merge. It doesn't mean the code had no bugs: those found after the merge were not counted.
 
 [Why another company's AI reviews after the self-review →](docs/03-xpr.md#why-another-companys-ai) &nbsp;&nbsp;|&nbsp;&nbsp; [How to measure whether your rules work →](docs/05-rules.md#measuring-whether-rules-work)
 
@@ -161,7 +164,7 @@ Once you have a harness, keep improving it the way you build your product: with 
 
 | Chapter | What it covers |
 |---|---|
-| [1. Overview](docs/01-overview.md) | What a harness is, which design principles to name, why you fix it every day, which decisions stay with people, how to run many tasks without waiting, how lead agents coordinate, how to check delegated work, and what changes when the spec isn't yours to decide |
+| [1. Overview](docs/01-overview.md) | What a harness is, which design principles to name, why you fix it every day, which decisions stay with people, why they come before building, what a PR is for, how to run many tasks without waiting, how lead agents coordinate, how to check delegated work, and what changes when the spec isn't yours to decide |
 | [2. GTR: the task record](docs/02-gtr.md) | Grounding sources, required sections, the review log, and the GTR View |
 | [3. XPR: working with AI from other companies](docs/03-xpr.md) | When to consult, cross-check, and review; what to hand over; when to stop; and what must never be sent to another provider |
 | [4. ZTR: hands off](docs/04-ztr.md) | Why people don't touch the artifacts, the tools, or the reviewer agents, and why requests go only to the lead agent. How to make what people see quick to judge. How the AI runs a database from creation to disposal |

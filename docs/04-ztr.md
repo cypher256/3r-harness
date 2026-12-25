@@ -33,7 +33,7 @@ People don't just stop writing code. They stop reading it. When someone asks, "W
 
 The one exception is the early days of a project, when there are few sources to research. The AI has little to base its decisions on, so a person may take a high-level look at the product to make sure the AI hasn't picked a bad structure or architecture. Even then, they don't go line by line, and they leave any fixes to the lead agent.
 
-After that, they stop looking. No person can read every change across many parallel tasks and check each one against all the related repositories and years of history. Review by AI from other companies ([XPR](03-xpr.md)) and a mature [GTR](02-gtr.md), backed by a deep set of sources, do that on every task.
+After that, they stop looking. No person can read every change across many parallel tasks and check each one against all the related repositories and years of history. Review by AI from other companies ([XPR](03-xpr.md)) and a mature [GTR](02-gtr.md), backed by a deep set of sources, do that on every task. Human judgment goes into the GTR before building, not into the code (see [Use human judgment before building, not at the merge](01-overview.md#use-human-judgment-before-building-not-at-the-merge)).
 
 ## Make everything people see quick to judge
 
