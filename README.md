@@ -12,9 +12,9 @@ The three depend on each other. Take one away, and people end up back in the cod
 
 <img src="docs/images/overview.svg" alt="The human gives instructions and decisions only to the lead agent (for example, Anthropic's Claude) through chat, and reads the GTR, the task record the lead agent writes, only to check it against their intent and answer open questions. The lead agent consults reviewer agents from other companies (for example, OpenAI's GPT and Google's Gemini) before starting, cross-checks answers with them, and has them review finished work and anything about to be published or sent. It decides which findings to accept (XPR). The human never works directly with the reviewer agents or the tools (ZTR). The AI names are examples; substitute your own.">
 
-## Quick start: have your AI build your harness
+## Quick start: have your AI build your 3R harness
 
-A harness is the framework your AI runs inside: rules, skills, hooks, and so on. Your own agent reads these docs and builds one that fits your environment and your project. Paste this into your coding agent:
+A harness is the framework your AI runs inside: rules, skills, hooks, and so on. Your own agent reads these docs and builds a 3R harness that fits your environment and your project. Paste this into your coding agent:
 
 ```text
 Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md, and follow it in order to build the 3R Harness foundation in this environment. If there are sources you can't find on your own, ask me where they are and write the locations into the harness. Before sending anything to another company's AI, ask me what may be sent. Tell me only what I have to decide or do myself.
