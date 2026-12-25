@@ -10,7 +10,7 @@
 
 The three depend on each other. Take one away, and people end up back in the code. Claude, GPT, and Gemini are examples. Any coding agent can be the lead agent, the *cross-provider orchestrator* for its task.
 
-<img src="docs/images/overview.svg" alt="The human gives instructions and decisions only to the lead agent (for example, Anthropic's Claude), a cross-provider orchestrator, through chat, and reads the GTR, the task record the lead agent writes, only to check it against their intent and answer open questions. The lead agent consults reviewer agents from other companies (for example, OpenAI's GPT and Google's Gemini) before starting, cross-checks answers with them, and has them review finished work and anything about to be published or sent. It decides which findings to accept (XPR). The human never works directly with the reviewer agents or the tools (ZTR). The AI names are examples; substitute your own.">
+<img src="docs/images/overview.svg" alt="Cross-provider orchestration. The human gives instructions and decisions only to the lead agent (for example, Anthropic's Claude), a cross-provider orchestrator, through chat, and reads the GTR, the task record the lead agent writes, only to check it against their intent and answer open questions. The lead agent consults reviewer agents from other companies (for example, OpenAI's GPT and Google's Gemini) before starting, cross-checks answers with them, and has them review finished work and anything about to be published or sent. It decides which findings to accept (XPR). The human never works directly with the reviewer agents or the tools (ZTR). The AI names are examples; substitute your own.">
 
 ## Quick start: have your AI build your 3R harness
 
