@@ -42,7 +42,7 @@ But if AI simply does more, people wear out on reviews instead. The same three p
 
 <img src="docs/images/chain.svg" alt="AI does far more, so more gets built and more gets checked. If people review it all, more output means more to read, people wear out, work stalls there, and they miss more. With 3R, AI settles what it can from the sources, so people get fewer questions. AI reviews and fixes through XPR and tests, so people have less to read. People don't read or edit code; they only judge the big picture from the GTR (ZTR). Every decision and reason is kept as GTRs build up, and they become sources for the next task, so even fewer questions reach people">
 
-AI finds and fixes code errors through XPR and tests, with the GTR as the source of truth. In our records, people asked for a code fix before the merge on **0%** of PRs (see [Results so far](#results-so-far)).
+AI finds and fixes code errors through XPR and tests, with the GTR as the source of truth. In our records, a bug where the code didn't match the GTR was found after the merge in **about 1%** of the tasks AI built (see [Results so far](#results-so-far)).
 
 [Why human judgment goes before building, and what a PR is for →](docs/01-overview.md#why-people-dont-need-to-read-the-code)
 
@@ -120,11 +120,11 @@ These figures were counted from the GTRs, commits, and PRs of development done t
 | XPR | Rounds with a critical finding where only one of the two reviewers raised one | 81% |
 | GTR | Tasks where no question still needed a person's answer before implementation could start | 92% |
 | ZTR | Commits with an AI co-author trailer (`Co-Authored-By`) | 100% |
-| ZTR | PRs where a person asked for a code fix before the merge | 0% |
+| ZTR | Tasks built by AI where a bug from code not matching the GTR was found after the merge | about 1% |
 | ZTR | PRs merged without another person's approval (the rest required one by policy) | 96% |
 
 - Treat these as reference values. They are not a before-and-after comparison, and yours will vary with your product, your AI, and the kind of work.
-- The 0% means no PR needed a person to step in on the code before the merge. It doesn't mean the code had no bugs: those found after the merge were not counted.
+- The "about 1%" covers bugs found so far. Problems that came from an error or gap in the GTR itself are not included. AI traced later fixes back to their causes and classified them, and unclear cases were counted as code bugs.
 
 [Why another company's AI reviews after the self-review →](docs/03-xpr.md#why-another-companys-ai) &nbsp;&nbsp;|&nbsp;&nbsp; [How to measure whether your rules work →](docs/05-rules.md#measuring-whether-rules-work)
 
