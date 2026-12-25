@@ -52,7 +52,7 @@ Once people stop touching the work, what's left for them is judgment. Hand them 
 
 | What | What the AI does | Where the line is |
 |---|---|---|
-| GTR | Writes down researched facts, instructions and decisions, reports, consultations, and review results | People read it only to check it against their intent and answer open questions. If something needs changing, they tell the lead agent in chat |
+| GTR | Writes down researched facts, instructions and decisions, reports, consultations and cross-checks that shaped the work, and review results | People read it only to check it against their intent and answer open questions. If something needs changing, they tell the lead agent in chat |
 | Reviewer agents | The lead agent calls them to consult, cross-check, and review ([XPR](03-xpr.md)) | People don't prompt them directly, and don't act on their findings themselves. The lead agent decides which answers and findings to accept. Only what it can't settle goes into the GTR for a person to decide |
 | Editor and terminal | Reads and writes files, starts the app, runs APIs and batch jobs to check them | — |
 | Browser | Opens the pages it built, uses them, and checks screenshots | — |

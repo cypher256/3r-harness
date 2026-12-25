@@ -5,7 +5,7 @@
 | Part | What it does | Without it |
 |---|---|---|
 | **GTR**<br>Grounded Task **Record** | Before building, the AI writes down the facts it found and the reasons behind each decision | More questions land on people. Reviewers have no evidence either, so guesses get checked against guesses |
-| **XPR**<br>Cross-Provider **Review** | AI from other companies reviews both the plan and the result | People have to hunt for what's left after the AI's self-review |
+| **XPR**<br>Cross-Provider **Review** | AI from other companies is consulted before the approach is settled, cross-checks answers, and reviews both the GTR and the finished work | People have to hunt for what's left after the AI's self-review |
 | **ZTR**<br>Zero-Touch **Rule** | Only AI writes and fixes the artifacts. People don't read the code; they only make decisions | People have more and more to review until they wear out and the work stalls. Unrecorded changes creep in, too |
 
 The three depend on each other. Take one away, and people end up back in the code. Claude, GPT, and Gemini are examples. Any coding agent can take the lead.
@@ -80,7 +80,7 @@ XPR stands for Cross-Provider Review.
 
 <img src="docs/images/blind.svg" alt="Three instances of one company's AI have overlapping blind spots, so the misses they share remain. With two companies, only what both miss remains, and with three, even less. Different companies' AI can still miss the same thing, so the overlap never reaches zero">
 
-The lead agent reviews its own work first and fixes what it finds. AI from other companies then finds what it still missed (see [Results so far](#results-so-far)). Reviews cover what it built and any text about to go out. The lead agent also consults the other AIs before it starts and cross-checks with them before it answers. It verifies each finding, decides whether to accept it, fixes the ones that hold up, and records why it rejected the rest. The loop ends when no critical findings remain.
+The lead agent reviews its own work first and fixes what it finds. AI from other companies then finds what it still missed (see [Results so far](#results-so-far)). XPR is more than review: the lead agent consults the other AIs before settling the approach, cross-checks with them before answering a question, and has them review what it built and any text about to go out. It verifies each finding, decides whether to accept it, fixes the ones that hold up, and records why it rejected the rest. Reviews repeat until no critical findings remain.
 
 [When to ask, what to hand over, and when to stop →](docs/03-xpr.md)
 
@@ -92,7 +92,7 @@ The AI runs the tools as well. To improve performance, for example, it builds a 
 
 ZTR stands for Zero-Touch Rule. People set the direction, make the decisions, and approve production releases. They never edit the artifacts. Apart from approving a production release, these are the only points where people come in during a task:
 
-<img src="docs/images/life.svg" alt="The first request is just a sentence or two on what to build; everything else, including the detailed spec, is left to the AI. The lead agent researches every source and writes the GTR. The person checks whether it matches what they had in mind, says so in conversation if not, and answers any blockers (open questions that need an answer before building). The lead agent rewrites the GTR, and once it matches the intent and no blockers remain, it is complete, and everything runs automatically as the GTR says: implementation, all tests including performance tests, lint, commit, PR, and merge, with the lead agent fixing review findings itself. If any questions that could wait remain after the merge, the person answers them then, and otherwise stays out of it. Reviewer agents review at three points: when the GTR is written and each time it changes in conversation, after all tests and before the commit, and before any outgoing text is posted">
+<img src="docs/images/life.svg" alt="The first request is just a sentence or two on what to build; everything else, including the detailed spec, is left to the AI. The lead agent researches every source and writes the GTR. The person checks whether it matches what they had in mind, says so in conversation if not, and answers any blockers (open questions that need an answer before building). The lead agent rewrites the GTR, and once it matches the intent and no blockers remain, it is complete, and everything runs automatically as the GTR says: implementation, all tests including performance tests, lint, commit, PR, and merge, with the lead agent fixing review findings itself. If any questions that could wait remain after the merge, the person answers them then, and otherwise stays out of it. The lead agent consults the reviewer agents before settling the approach. Reviewer agents review at three points: when the GTR is written and each time it changes in conversation, after all tests and before the commit, and before any outgoing text is posted">
 
 Isn't it faster to fix a typo yourself? Only for that one typo. Ask the AI, and it also looks for the same typo everywhere else and leaves a record. When a person edits by hand, the AI doesn't know about the change, so it can't fix the other places with the same root cause or keep the mistake from happening again.
 

@@ -12,7 +12,7 @@ You set up just one thing: your first AI, the lead agent. It sets up the rest. Y
 |---|---|---|
 | A CLI for the lead agent | You | Claude Code, Codex CLI, or Gemini CLI / Antigravity CLI (pick one) |
 | CLIs for one or two reviewer agents from other companies | AI | If Claude leads: Codex CLI and Gemini CLI / Antigravity CLI |
-| A folder for GTRs (task records) | AI | By default, keep GTRs in the same repository as the code, so they are versioned alongside it and other people and their AI can search past ones. If your tasks span several repositories, set up a suitable repository for them. A shared folder works too, if that makes sharing easier in your organization. Wherever they go, never keep them only on your own machine |
+| A folder for GTRs (task records) | AI | By default, in the same repository as the code. For other choices, see [Key principles](02-gtr.md#key-principles) |
 | git | AI | To keep a history of the harness (rules, skills, guardrails) |
 
 The lead agent must be able to call the reviewer CLIs non-interactively: pass the request as an argument or a file, and get the answer back.
@@ -50,7 +50,7 @@ Later, when a new source appears or a gap comes to light, the lead agent adds it
 | Where your sources are ([above](#record-where-your-sources-are-first)) | A GTR is written by checking every source |
 | [GTR](02-gtr.md), [XPR](03-xpr.md), [ZTR](04-ztr.md) | They depend on each other, so put all three in from the start (see [Why people don't need to read the code](01-overview.md#why-people-dont-need-to-read-the-code)). Leave one out, and people end up back in the code |
 | [One source of rules](05-rules.md#one-source-of-rules), [where rules live](05-rules.md#where-rules-live) | Files maintained separately for each AI drift apart |
-| [Enforcing rules with guardrails](05-rules.md#enforcing-rules-with-guardrails) | When you've pointed out the same thing twice, another written rule isn't enough |
+| [Enforcing rules with guardrails](05-rules.md#enforcing-rules-with-guardrails) | Beyond the hooks in the foundation, add one wherever you've pointed out the same thing twice. Another written rule would just be broken again |
 | [Measuring whether rules work](05-rules.md#measuring-whether-rules-work) | When you want fewer rules, this tells you which ones can go |
 
 ## Having your AI build it
@@ -63,27 +63,27 @@ What you build first is a foundation to grow. It doesn't have to be perfect, but
 
 | What the foundation needs | Where |
 |---|---|
-| How every task runs: write a GTR first ([chapter 2](02-gtr.md)), ask AI from other companies for a consultation before hard-to-reverse decisions and a review of the finished work ([chapter 3](03-xpr.md)), and keep people hands-off ([chapter 4](04-ztr.md)) | Instruction file |
+| How every task runs: write a GTR first ([chapter 2](02-gtr.md)), ask AI from other companies for a consultation before hard-to-reverse decisions, a cross-check before answering, and a review of the finished work ([chapter 3](03-xpr.md)), and keep people hands-off ([chapter 4](04-ztr.md)) | Instruction file |
 | The rule to check every source, and the list of sources (see [Record where your sources are first](#record-where-your-sources-are-first)) | Instruction file |
 | Who decides what, what may be sent to other companies' AI, and which actions need a person's approval | Instruction file |
 | How to write a GTR (required sections and the review log) | Skill |
 | How to read the sources (those that need a command or a search) | Skill |
-| How to consult AI from other companies and request reviews (the command to call them, what to hand over, when to stop reviewing) | Skill |
+| How to ask AI from other companies for consultations, cross-checks, and reviews (the command to call them, what to hand over, when to stop reviewing) | Skill |
 | A safeguard that sends the AI back when it states a conclusion with sources left unchecked | Hook |
 | A safeguard that blocks writing code until the task has a GTR | Hook |
 
 "Write the GTR first" also needs a hook to enforce it, because AI breaks this rule when it exists only as text. On small fixes, it often changes the code first and writes the GTR afterward. That takes away your chance to judge the GTR before any code is written. The hook can only tell whether a GTR exists; checking what it says is up to XPR and you.
 
-Have the lead agent decide up front how the hook knows which GTR belongs to the current task: the branch name, a task number, and so on. If any GTR at all is enough to pass, the hook stops blocking from the second task on. If the status line is all it checks, the hook won't block while another task's GTR is still open.
+Have the lead agent decide up front how the hook knows which GTR belongs to the current task. Get this wrong, and the hook stops blocking from the second task on (see [What to specify for each rule](05-rules.md#what-to-specify-for-each-rule)).
 
 If you run the agent without permission prompts, also have it build the hooks that block dangerous actions from the start (see [Don't make a person approve every action](05-rules.md#dont-make-a-person-approve-every-action)).
 
-Follow these steps in order. Building a harness is a task too, so it runs the way every later task will. There are no skills yet, so the lead agent follows chapters 2 and 3 directly for how to write the GTR and how to ask for a review.
+Follow these steps in order. Building a harness is a task too, so it runs the way every later task will. There are no skills yet, so the lead agent follows chapters 2 and 3 directly for how to write the GTR and how to work with AI from other companies.
 
 1. Have the lead agent read chapters 2 to 5, then ask: "Build the foundation with the CLIs we have here."
 2. The lead agent sets up its share of [What you need](#what-you-need). You decide what may be sent to other companies' AI. Until you do, nothing goes to the reviewer agents.
 3. The lead agent gathers the locations of your sources and shows you the list (see the section above).
-4. It writes a plan for the foundation in a GTR, shows it to the reviewer agents, and revises it (XPR).
+4. It consults the reviewer agents on the approach, writes the plan for the foundation in a GTR, and revises it through review (XPR).
 5. If the GTR has open questions, answer them in chat, then let it build. You don't read the resulting rules (see [chapter 5](05-rules.md)). For every hook, have it also write tests for both what should be blocked (such as when the only GTRs belong to other tasks, both finished and still open) and what should pass. Writing them isn't enough: have it run them all and confirm that the hook blocks and passes as expected before you rely on it.
 6. Open a new session and test it with one small task. The session that built the foundation already knows what's in it, so it can't be the test. If the new one checks the list of sources, writes a GTR before any code, and shows it to the reviewers without being told how, the foundation works. If not, tell the lead agent and have it fix the harness.
 

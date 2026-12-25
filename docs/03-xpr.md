@@ -20,7 +20,7 @@ In records from projects run this way, 100% of tasks that had been through self-
 
 ## When to ask
 
-Whenever one of these moments comes up, the lead agent asks. Every time. Requesting the review, fixing what it finds, and keeping the log are all the lead agent's work, not a person's.
+Whenever one of these moments comes up, the lead agent asks. Every time. Making the request, acting on what comes back, and keeping the log are all the lead agent's work, not a person's.
 
 <img src="images/when.svg" alt="When building: after the request, consult before starting, review when the work is finished, and review again before anything is pushed, posted, or sent. When answering: cross-check before writing the answer to a question. The cross-check is sent in the background before the lead agent starts thinking. The text of an outgoing reply also gets the review before it is sent. Consultations, cross-checks, and reviews all go to AI from other companies (the reviewer agents). AI does everything except the request and the question">
 
@@ -35,7 +35,7 @@ These are the typical moments.
 
 - "It's small" and "it's urgent" are not reasons to skip. If you skip the cross-check when rushed, a wrong assumption from a single AI goes straight to a person. Keep the check and remove the wait instead, using quick-answer mode.
 - Quick-answer mode is how to cross-check in a hurry. (1) The lead agent sends the same question in the background before it starts thinking. If your setup can run a reviewer in the background, the two think in parallel and you wait only as long as the slower one takes. (2) It lowers the reviewer's reasoning effort so the answer comes sooner. Which questions deserve this mode depends on you and how you work; treat the table as a starting point. Consultations and reviews for actual work use normal effort.
-- Consultations and cross-checks take one pass. The reviewer's answer is still a hypothesis: the lead agent checks it against primary sources before accepting it. If one of them shaped the work, note who was asked and what was accepted next to the decision in the GTR. This is separate from the log of review rounds.
+- Consultations and cross-checks take one pass. The reviewer's answer is still a hypothesis: the lead agent checks it against primary sources before accepting it. If one of them shaped the work, note who was asked and what was accepted next to the decision in the GTR (for a change, in the approach section). This is separate from the log of review rounds.
 - The unit of review is a coherent piece of work, the same unit a [GTR](02-gtr.md) covers: building one feature or service, changing one feature, fixing one bug. Don't review file by file. Split it only where later work builds on a decision and a mistake would be expensive to undo.
 - The sections from "Running a round" to "The log" cover what happens inside each "Review" box in the diagram above.
 

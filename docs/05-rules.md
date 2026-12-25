@@ -26,9 +26,9 @@ Skills are also text that the AI reads, so they can't enforce anything either. T
 
 ## What to build
 
-<img src="images/kit.svg" alt="The workflow (research and GTR, review, build and test, commit to merge, fix the harness), with skills above and hooks below. Skills say how to do the work: how to write a GTR, read tickets and chat, consult another company's AI and request reviews, run the app and check the screens, open a PR, clean up worktrees, add a rule, and do the regular cleanup. Hooks block or warn. They send the AI back when it reaches a conclusion with sources left unchecked, asks a person without researching, or stops just to wait. They block calls while a usage limit is in effect, writing code with no GTR, dangerous deletes, commits in the wrong format, and test changes with no reason given. They warn before a rule is edited and say when a cleanup is due">
+<img src="images/kit.svg" alt="The workflow (research and GTR, review, build and test, commit to merge, fix the harness), with skills above and hooks below. Skills say how to do the work: how to write a GTR, read tickets and chat, ask another company's AI for consultations, cross-checks, and reviews, run the app and check the screens, open a PR, clean up worktrees, add a rule, and do the regular cleanup. Hooks block or warn. They send the AI back when it reaches a conclusion with sources left unchecked, asks a person without researching, or stops just to wait. They block calls while a usage limit is in effect, writing code with no GTR, dangerous deletes, commits in the wrong format, and test changes with no reason given. They warn before a rule is edited and say when a cleanup is due">
 
-These are typical examples. Reviews also run after the build and before anything goes out ([chapter 3](03-xpr.md)). You don't need everything on day one. To start, three kinds of skills are enough: writing a GTR, reading the sources, and asking for a review. For hooks, start with two: one that sends back conclusions reached with sources left unchecked, and one that blocks writing code until the task has a GTR (see [chapter 6](06-getting-started.md#build-the-foundation-first)). Add others where the same mistake has happened twice (see [Told twice? Build a safeguard](#told-twice-build-a-safeguard)). The exception is a mode that skips permission prompts: before using one, have the hooks that block dangerous actions in place (see [Don't make a person approve every action](#dont-make-a-person-approve-every-action)).
+These are typical examples. Reviews also run after the build and before anything goes out ([chapter 3](03-xpr.md)). You don't need everything on day one. To start, three kinds of skills are enough: writing a GTR, reading the sources, and asking another company's AI for consultations, cross-checks, and reviews. For hooks, start with two: one that sends back conclusions reached with sources left unchecked, and one that blocks writing code until the task has a GTR (see [chapter 6](06-getting-started.md#build-the-foundation-first)). Add others where the same mistake has happened twice (see [Told twice? Build a safeguard](#told-twice-build-a-safeguard)). The exception is a mode that skips permission prompts: before using one, have the hooks that block dangerous actions in place (see [Don't make a person approve every action](#dont-make-a-person-approve-every-action)).
 
 ## One source of rules
 
@@ -82,7 +82,7 @@ Saying the same thing every time isn't wasteful. Pasting the same text by hand e
 
 | Part | Examples | How it gets delivered |
 |---|---|---|
-| What never changes | The sources that must be checked, the principles to follow, self-review, and review by the reviewer agents | Put it in a skill for each kind of task (write a record, review, build) that a person starts with a short command. The full text then reaches the lead agent on the spot |
+| What never changes | The sources that must be checked, the principles to follow, consulting and cross-checking with the reviewer agents, self-review, and review by the reviewer agents | Put it in a skill for each kind of task (write a record, review, build) that a person starts with a short command. The full text then reaches the lead agent on the spot |
 | What changes per task | The per-task choices in the diagram above | The person adds it to the command |
 
 - If you put the changing part in the harness, people stop seeing it, old choices linger, and both the person and the AI work from wrong assumptions.
@@ -144,6 +144,8 @@ Before building a guardrail, the lead agent writes down the following in the GTR
 | Exceptions | What must not be blocked, such as read-only commands |
 | The message | What the AI sees when it is blocked: what's wrong and how to fix it |
 | Tests | Both cases that should be blocked and cases that should pass |
+
+Some guardrails apply per task, such as "block code until this task has a GTR." For those, also write down how the hook knows which GTR belongs to the current task: the branch name, a task number, and so on. If any GTR at all is enough to pass, the hook stops blocking from the second task on. If the status line is all it checks, the hook won't block while another task's GTR is still open.
 
 ### Keep the written rule even with a guardrail
 

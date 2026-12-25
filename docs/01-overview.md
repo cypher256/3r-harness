@@ -92,11 +92,11 @@ Skills and guardrails (hooks) are split across the three layers, just like rules
 
 | Layer | What goes in it | Example |
 |---|---|---|
-| All projects | What stays the same on every project | Research before answering (rule), how to request a review (skill), block dangerous deletes (guardrail) |
+| All projects | What stays the same on every project | Research before answering (rule), how to work with AI from other companies (skill), block dangerous deletes (guardrail) |
 | Some projects | How a family of related projects works | How to run a shared product and check its UI (skill) |
 | One project | Terminology, where the [sources](02-gtr.md#grounding-sources) are, who decides what on this project, and how you work with whoever decides the spec | Where the design docs are (rule), block commits in the wrong format (guardrail) |
 
-[Choosing a layer](05-rules.md#choosing-a-layer) explains how to decide which one something belongs in. "Development" here covers planning, design, implementation, testing, and review.
+[Choosing a layer](05-rules.md#choosing-a-layer) explains how to decide which one something belongs in. "Development" in the figure covers planning, design, implementation, testing, and review.
 
 ### Write down who decides what
 
