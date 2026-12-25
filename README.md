@@ -8,7 +8,7 @@
 | **XPR**<br>Cross-Provider **Review** | AI from other companies reviews both the plan and the result | The AI grades its own work, and the same blind spots remain |
 | **ZTR**<br>Zero-Touch **Rule** | Only AI writes and fixes the artifacts | Work waits for a free pair of human hands, and unrecorded changes creep in |
 
-It takes all three to get people out of the code. The GTR is the source of truth for what to build, and AI checks the code against it through XPR and tests. That is why nobody has to read it. Human judgment goes in before building, not at the merge (see [Use human judgment before building, not at the merge](docs/01-overview.md#use-human-judgment-before-building-not-at-the-merge)). Claude, GPT, and Gemini are examples. Any coding agent can take the lead.
+It takes all three to get people out of the code (see [Why people don't need to read the code](#why-people-dont-need-to-read-the-code)). Claude, GPT, and Gemini are examples. Any coding agent can take the lead.
 
 <img src="docs/images/overview.svg" alt="The human gives instructions and decisions only to the lead agent (for example, Anthropic's Claude) through chat, and reads the GTR, the task record the lead agent writes, only to check it against their intent and answer open questions. The lead agent consults reviewer agents from other companies (for example, OpenAI's GPT and Google's Gemini) before starting, cross-checks answers with them, and has them review finished work and anything about to be published or sent. It decides which findings to accept (XPR). The human never works directly with the reviewer agents or the tools (ZTR). The AI names are examples; substitute your own.">
 
@@ -79,6 +79,16 @@ Isn't it faster to fix a typo yourself? Only for that one typo. Ask the AI, and 
 Taking your hands off the code doesn't take you off the hook. People still decide what gets built and answer for the result. So the AI gives them diagrams, annotated screenshots, and short text, to make those decisions quick.
 
 [Why hands off, and where the lines are →](docs/04-ztr.md)
+
+## Why people don't need to read the code
+
+What needs human eyes isn't the code. It's the decision about whether this is right for the system as a whole. People used to have no choice but to work that out from the code, too.
+
+<img src="docs/images/lens.svg" alt="What people look at, compared. In code review at the merge, the code diff is the main input, and the reviewer has to infer everything in their head: whether there are bugs, whether it matches the spec, whether it breaks something far away, whether it is fast and secure, why it was done this way, and what was decided or failed before. With the GTR in 3R, before building, AI researches all the sources and writes the results up by item. The items cover what design docs covered (spec and scope, structure and data, performance goals, security) and also what senior engineers kept in their heads (who decided it, when, and why; rejected options and reasons; impact on distant parts; the same root cause elsewhere; past failures and prevention; product scale and usage). A person judges the items and asks whether this is right for the whole system. Code bugs are caught after building, when AI checks the code against the GTR through XPR and tests">
+
+AI finds and fixes code errors through XPR and tests, with the GTR as the source of truth. That's why it takes all three, GTR, XPR, and ZTR, to get people out of the code.
+
+[Why human judgment goes before building, and what a PR is for →](docs/01-overview.md#use-human-judgment-before-building-not-at-the-merge)
 
 ## "But AI-written code isn't safe"
 

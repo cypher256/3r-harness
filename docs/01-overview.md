@@ -103,11 +103,21 @@ People become the bottleneck in any task they are part of, so the ideal is no hu
 
 <img src="images/shift.svg" alt="When human judgment is used, compared. When a person looks at the merge, the human asks, the AI plans, builds, and reviews, and then the human reads the code before it is merged. A gap in the plan surfaces after the code is built, so the work starts over from the plan. With 3R, the human asks, the AI writes the GTR, and the human checks that it matches their intent; if it is off, the GTR is rewritten. After that, the AI builds, AI finds and fixes code errors through XPR and tests, and the merge is automatic">
 
-Spec, impact, performance, security, past decisions: a gap in any of these is hard to spot in a finished diff. A diff shows what was built, not what nobody thought of. So human judgment goes into the GTR, while there is still nothing built.
-
 This doesn't mean the AI writes code without mistakes. Once the GTR settles what to build, what's left afterward is mostly code that doesn't match the GTR. That can be found by checking the code against the GTR, so XPR and tests catch it and the lead agent fixes it before the merge, without a person reading the code.
 
 A mistake in the GTR itself is a separate problem. Checking the code against the GTR won't reveal it, so the sources, XPR, and the person's check have to stop it before building. If one still gets through, fix the harness so it doesn't happen again (see [Fix the harness every day](#fix-the-harness-every-day)).
+
+### What changes is not just when people look, but what they look at
+
+This isn't the same check moved earlier. What people look at changes from the code to decisions about the system as a whole.
+
+<img src="images/lens.svg" alt="What people look at, compared. In code review at the merge, the code diff is the main input, and the reviewer has to infer everything in their head: whether there are bugs, whether it matches the spec, whether it breaks something far away, whether it is fast and secure, why it was done this way, and what was decided or failed before. With the GTR in 3R, before building, AI researches all the sources and writes the results up by item. The items cover what design docs covered (spec and scope, structure and data, performance goals, security) and also what senior engineers kept in their heads (who decided it, when, and why; rejected options and reasons; impact on distant parts; the same root cause elsewhere; past failures and prevention; product scale and usage). A person judges the items and asks whether this is right for the whole system. Code bugs are caught after building, when AI checks the code against the GTR through XPR and tests">
+
+- People used to read code at the merge because there weren't enough other ways to stop bugs. While they were at it, they also had to work out from the code whether the design was sound.
+- A diff shows only what was built. What nobody thought of isn't in it, so careful reading alone rarely reveals a gap. A GTR has a fixed set of items, so gaps are easier to notice.
+- Before there is any code, a system-level problem can be fixed by rewriting the GTR.
+
+For how a GTR differs from design docs, see [Beyond design docs, SDD, and ADRs](02-gtr.md#beyond-design-docs-sdd-and-adrs).
 
 ### A PR is no longer where people look for mistakes
 
