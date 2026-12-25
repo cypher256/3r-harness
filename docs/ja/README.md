@@ -1,6 +1,6 @@
 <p align="right"><a href="../../README.md">English</a></p>
 
-# Claude が作り、GPT と Gemini がレビューし、人はコードに触らない
+# Claude、GPT、Gemini の 1 つが作り、残りがレビューし、人はコードに触らない
 
 **3R Harness** は、人がコードに触らず、見もせずに、AI に開発を任せるための方法論です。3R は、Record（記録、GTR）、Review（レビュー、XPR）、Rule（決まり、ZTR）のことで、3 つを一組で使います。
 

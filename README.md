@@ -1,4 +1,4 @@
-# Claude Builds. GPT and Gemini Review. Humans Don't Touch the Code.
+# Claude, GPT, Gemini: One Builds, the Others Review. Humans Don't Touch the Code.
 
 **3R Harness** is a methodology for handing development over to AI, with no human editing or even reading the code. The three Rs are Record (GTR), Review (XPR), and Rule (ZTR), and they are meant to be used together.
 
