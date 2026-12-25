@@ -34,15 +34,15 @@ Once it's ready, describe what you want built in a sentence or two. The agent ta
 
 ## Why people don't need to read the code
 
-What needs human eyes isn't the code. It's the decision about whether this is right for the system as a whole. That used to depend on what a few very good engineers carried in their heads. What 3R changes isn't how good the people are. It's how much checking each task gets.
+Because with a GTR and XPR, AI can find and fix mistakes in the code without a person reading it. The GTR settles what to build before any code is written. Then AI from a different company than the one that wrote the code checks the code against the GTR through XPR, and the lead agent fixes whatever doesn't match before the merge. In our records, a bug where the code didn't match the GTR was found after the merge in **2%** of the tasks AI built (see [Results so far](#results-so-far)).
+
+What people look at isn't the code. It's the GTR, before anything is built. They judge whether it's right for the system as a whole. This is also the stage for stopping mistakes in the GTR itself. That judgment used to depend on what a few very good engineers carried in their heads. What 3R changes isn't how good the people are. It's how much checking each task gets.
 
 <img src="docs/images/lens.svg" alt="What people look at, compared. Before: once the code is written, reviews for many tasks all land on one go-to senior engineer, who has no time left. How they search the sources, and how deep, varies. They work from the code diff and the design docs. Of what goes in design docs, the spec and scope are there, but structure and data, performance, and security are often covered system-wide at best, not per task. What senior engineers think about (who decided, when, and why; rejected options and why; impact on distant parts; the same cause elsewhere; past failures and prevention; product scale and usage) is only in their heads. People hunt for bugs, fill the gaps from memory, judge the whole, and fix the code by hand, so quality depends on who reviews and how busy they are. With 3R: before any code is written, each task has its own lead agent, which researches every source every time and writes a GTR that is reviewed through XPR. Both groups of items are always there, for every task. People judge whether this is right for the system, and AI fixes the GTR to match their decisions. Then AI writes the code, tests, and design docs from the GTR. Last, AI judges the code against the GTR through XPR and fixes the code; people never touch the code (ZTR). Every task gets the same items, every time">
 
 But if AI simply does more, people wear out on reviews instead. The same three parts prevent that, too.
 
 <img src="docs/images/chain.svg" alt="AI does far more, so more gets built and more gets checked. If people review it all, more output means more to read, people wear out, work stalls there, and they miss more. With 3R, AI settles what it can from the sources, so people get fewer questions. AI reviews and fixes through XPR, so people have less to read. People don't read or edit code; they only judge the big picture from the GTR (ZTR). Every decision and reason is kept as GTRs build up, and they become sources for the next task, so even fewer questions reach people">
-
-AI finds and fixes code errors through XPR, with the GTR as the source of truth. In our records, a bug where the code didn't match the GTR was found after the merge in **2%** of the tasks AI built (see [Results so far](#results-so-far)).
 
 [Why human judgment goes before building, and what a PR is for →](docs/01-overview.md#why-people-dont-need-to-read-the-code)
 
