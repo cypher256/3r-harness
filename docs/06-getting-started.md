@@ -70,6 +70,9 @@ What you build first is a foundation to grow. It doesn't have to be perfect, but
 | How to read the sources (those that need a command or a search) | Skill |
 | How to ask AI from other companies (the command to call them, what to hand over, when to stop) | Skill |
 | A safeguard that sends the AI back when it states a conclusion with sources left unchecked | Hook |
+| A safeguard that blocks writing code until the task has a GTR | Hook |
+
+"Write the GTR first" also needs a hook to enforce it, because AI breaks this rule when it exists only as text. On small fixes, it often changes the code first and writes the GTR afterward. That takes away your chance to judge the GTR before any code is written. The hook can only tell whether a GTR exists; checking what it says is up to XPR and you.
 
 If you run the agent without permission prompts, also have it build the hooks that block dangerous actions from the start (see [Don't make a person approve every action](05-rules.md#dont-make-a-person-approve-every-action)).
 
@@ -80,7 +83,7 @@ Follow these steps in order. Building a harness is a task too, so it runs the wa
 3. The lead agent gathers the locations of your sources and shows you the list (see the section above).
 4. It writes a plan for the foundation in a GTR, shows it to the reviewer agents, and revises it (XPR).
 5. If the GTR has open questions, answer them in chat, then let it build. You don't read the resulting rules (see [chapter 5](05-rules.md)). For every hook, have it also write tests for both what should be blocked and what should pass.
-6. Open a new session and test it with one small task. The session that built the foundation already knows what's in it, so it can't be the test. If the new one checks the list of sources, writes a GTR, and shows it to the reviewers without being told how, the foundation works. If not, tell the lead agent and have it fix the harness.
+6. Open a new session and test it with one small task. The session that built the foundation already knows what's in it, so it can't be the test. If the new one checks the list of sources, writes a GTR before any code, and shows it to the reviewers without being told how, the foundation works. If not, tell the lead agent and have it fix the harness.
 
 ### Add to it as you use it
 
