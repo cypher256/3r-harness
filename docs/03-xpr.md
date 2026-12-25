@@ -2,7 +2,7 @@
 
 # 3. XPR (Cross-Provider Review): working with AI from other companies
 
-XPR is more than code review. The idea is that no decision rests on a single company's AI alone. "Review" here covers every kind of second look by another company's AI, including consultations and cross-checks, and the AI that does it is called a reviewer agent throughout. The lead agent turns to reviewer agents before starting, before answering, when work is finished, and before anything is published or sent (see [When to ask](#when-to-ask)). The diagram shows the review loop.
+In XPR, AI from other companies finds what the lead agent missed. The lead agent always reviews its own finished work and fixes it before showing it to them, then verifies each finding and decides whether to accept it. XPR is more than reviewing finished work. "Review" here covers every kind of second look by another company's AI, including consultations and cross-checks, and the AI that does it is called a reviewer agent throughout. The lead agent turns to reviewer agents before starting, before answering, when work is finished, and before anything is published or sent (see [When to ask](#when-to-ask)). The diagram shows the review loop.
 
 <img src="images/xpr.svg" alt="The lead agent (for example, Claude) builds something and reviews it itself, then shows the same version to reviewer agents from other companies (for example, GPT and Gemini) in parallel. It verifies each finding, decides whether to accept it, and makes fixes. It also decides whether another round is needed, repeats until no further round is needed, and then pushes. No human takes part in this loop; only the lead agent and the reviewer agents do">
 

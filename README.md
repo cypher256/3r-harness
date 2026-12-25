@@ -5,7 +5,7 @@
 | Part | What it does | Without it |
 |---|---|---|
 | **GTR**<br>Grounded Task **Record** | Before building, the AI writes down the facts it found and the reasons behind each decision | More questions land on people. Reviewers have no evidence either, so guesses get checked against guesses |
-| **XPR**<br>Cross-Provider **Review** | AI from other companies reviews both the plan and the result | The AI grades its own work, and people have to hunt for what it missed |
+| **XPR**<br>Cross-Provider **Review** | AI from other companies reviews both the plan and the result | People have to hunt for what's left after the AI's self-review |
 | **ZTR**<br>Zero-Touch **Rule** | Only AI writes and fixes the artifacts. People don't read the code; they only make decisions | People have more and more to review until they wear out and the work stalls. Unrecorded changes creep in, too |
 
 The three depend on each other. Take one away, and people end up back in the code. Claude, GPT, and Gemini are examples. Any coding agent can take the lead.
@@ -70,13 +70,13 @@ Long-time engineers know why the system looks the way it does. Much of that know
 
 [Sources, required sections, and the review log →](docs/02-gtr.md)
 
-## XPR: no AI grades its own work
+## XPR: AI from other companies finds what the lead agent missed
 
 XPR stands for Cross-Provider Review.
 
 <img src="docs/images/blind.svg" alt="Three instances of one company's AI have overlapping blind spots, so the misses they share remain. With two companies, only what both miss remains, and with three, even less. Different companies' AI can still miss the same thing, so the overlap never reaches zero">
 
-Running the same company's AI again can catch more, but AI from another company still finds things the first one missed (see [Results so far](#results-so-far)). So the lead agent never decides alone. It consults the others before it starts, cross-checks with them before it answers, and has them review what it built and any text about to go out. It verifies each finding, fixes the ones that hold up, and records why it rejected the rest. The loop ends when no critical findings remain.
+The lead agent reviews its own work first and fixes what it finds. AI from other companies then finds what it still missed (see [Results so far](#results-so-far)). Reviews cover what it built and any text about to go out. The lead agent also consults the other AIs before it starts and cross-checks with them before it answers. It verifies each finding, decides whether to accept it, fixes the ones that hold up, and records why it rejected the rest. The loop ends when no critical findings remain.
 
 [When to ask, what to hand over, and when to stop →](docs/03-xpr.md)
 
