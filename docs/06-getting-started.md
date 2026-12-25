@@ -6,7 +6,7 @@ You don't have to build all of this at once. Some parts go in from the start, an
 
 ## What you need
 
-You set up just one thing: your first AI, the lead agent. It sets up the rest. Ask it to read this chapter and get everything ready. It handles the installs, the configuration, and any steps in the browser.
+You set up just one thing: your first AI, the lead agent. It sets up the rest. You also tell it where to find any sources it can't locate on its own (see [Record where your sources are first](#record-where-your-sources-are-first)). Ask it to read this chapter and get everything ready. It handles the installs, the configuration, and any steps in the browser.
 
 | What | Set up by | Examples and notes |
 |---|---|---|
@@ -19,12 +19,35 @@ The lead agent must be able to call the reviewer CLIs non-interactively: pass th
 
 During setup, you only make decisions and handle what the AI can't. Decide up front what may be sent to other companies' AI (see [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely)). The AI can't, for example, install something your organization's policy blocks or complete a sign-in that needs you to verify your identity. If something is blocked, the AI shouldn't work around it; have it tell you exactly what you need to do. Some agents can even complete a subscription sign-up once you've approved the terms and cost. How far the AI can go depends on the agent and your organization.
 
+## Record where your sources are first
+
+The AI can't check a [source](02-gtr.md#grounding-sources) it doesn't know about or can't find. And if you only mention one in chat, the AI in the next session won't know about it. So before you start, gather every location known at that point and have the lead agent write them all into the harness. Miss one, and on every task the AI will reach its conclusions without looking there.
+
+1. The lead agent goes down the table of sources in [chapter 2](02-gtr.md#grounding-sources) and finds what it can in your environment: repositories, git history, CI, and so on.
+2. It asks you, all at once and without putting it off, about the ones it couldn't find. You tell it where the chat, tickets, shared drives, wiki, legacy system, and so on are, and arrange any access it's missing. Also tell it which documents are out of date and can't be relied on.
+3. It checks that it can actually read each one, then sorts what it will record as follows. It writes this into the harness when it [builds the foundation](#build-the-foundation-first).
+4. It shows you a list covering every row of the chapter 2 table, each marked "location found," "doesn't exist in this project," or "can't access (why)." Development doesn't start until every row has one of these three. If some sources still can't be accessed, you decide whether to start anyway.
+
+| What to write | Where | Example |
+|---|---|---|
+| The rule to check every source | Instruction file (the layer for all projects) | "Before writing a conclusion, check every source on the project's list" |
+| The list of sources: where each one is, what it tells you, which are out of date, which don't exist, and which can't be accessed | Instruction file (the layer for one project, or the layer for some projects if they share the sources) | "Policies are in this folder on the shared drive. The design docs in the repository are the current ones; the copies on the shared drive are old" |
+| How to read each one (commands, how to search) | Skill | "How to search chat by keyword and date range" |
+| A safeguard against reaching a conclusion with sources left unchecked | Guardrail (hook) | "If a reply or GTR states a conclusion but is missing the result (checked, nothing found, or couldn't access) for any source on the list, send it back" |
+
+Have the lead agent build this hook from the start, because "check every source" is the rule AI breaks most easily. It tends to stop looking once an answer comes into view. The hook can only tell whether a result was written down, not whether the AI really looked. So keep the written rule too, and have XPR check it.
+
+Locations go in the instruction file because it's loaded every session. In memory, the content might never be read (see [What goes where](05-rules.md#what-goes-where)). This table settles what goes where; leave file names and format to the AI, since they depend on the CLI.
+
+Later, when a new source appears or a gap comes to light, the lead agent adds it right away (see [Fix the harness every day](01-overview.md#fix-the-harness-every-day)).
+
 ## The order
 
-<img src="images/steps.svg" alt="Start with GTR, XPR, and ZTR, which you can begin just by asking in plain words. Once you're used to it, add one source of rules and decide where rules live. When you notice mistakes, enforce rules with guardrails. Once the rules pile up, measure whether they work. Keep adding as you go. You ask, and the AI builds it">
+<img src="images/steps.svg" alt="Start by having the AI record where your sources are and by adopting GTR, XPR, and ZTR, which you can begin just by asking in plain words. Once you're used to it, add one source of rules and decide where rules live. When you notice mistakes, enforce rules with guardrails. Once the rules pile up, measure whether they work. Keep adding as you go. You ask, and the AI builds it">
 
 | What to add | Why |
 |---|---|
+| Where your sources are ([above](#record-where-your-sources-are-first)) | A GTR is written by checking every source |
 | [GTR](02-gtr.md), [XPR](03-xpr.md), [ZTR](04-ztr.md) | They depend on each other, so put all three in from the start (see [Why people don't need to read the code](01-overview.md#why-people-dont-need-to-read-the-code)). Leave one out, and people end up back in the code |
 | [One source of rules](05-rules.md#one-source-of-rules), [where rules live](05-rules.md#where-rules-live) | Files maintained separately for each AI drift apart |
 | [Enforcing rules with guardrails](05-rules.md#enforcing-rules-with-guardrails) | When you've pointed out the same thing twice, another written rule isn't enough |
@@ -32,12 +55,38 @@ During setup, you only make decisions and handle what the AI can't. Decide up fr
 
 ## Having your AI build it
 
-For an overview of what there is to build, see the diagram in [What to build](05-rules.md#what-to-build). Give your lead agent the parts you want and have it build what fits your environment.
+The lead agent writes the rules, the skills, and the hooks. You make requests and answer its questions.
 
-1. Have the lead agent read the chapter you want, then ask: "Write a plan in a GTR for building this methodology with the CLIs we have here."
-2. Have it show the plan to the reviewer agents (XPR).
-3. If the GTR has open questions, answer them in chat, then let it build. You don't read the resulting rules or hook code ([5. Writing, enforcing, and measuring rules](05-rules.md)). For guardrails (hooks), have it also write tests for both what should be blocked and what should pass.
-4. Use it every day. Have the lead agent fix the mistakes it notices on its own, writing a GTR first. When you notice something it hasn't, report it in chat (see [Fix the harness every day](01-overview.md#fix-the-harness-every-day)).
+### Build the foundation first
+
+What you build first is a foundation to grow. It doesn't have to be perfect, but it does need everything below. Leave one out, and the three parts don't work. Have the lead agent write the actual content into the rules and skills. If they only say "read these docs," they won't work in a session that doesn't have the docs at hand.
+
+| What the foundation needs | Where |
+|---|---|
+| How every task runs: write a GTR first ([chapter 2](02-gtr.md)), show it to AI from other companies ([chapter 3](03-xpr.md)), and keep people hands-off ([chapter 4](04-ztr.md)) | Instruction file |
+| The rule to check every source, and the list of sources (see [Record where your sources are first](#record-where-your-sources-are-first)) | Instruction file |
+| Who decides what, what may be sent to other companies' AI, and which actions need a person's approval | Instruction file |
+| How to write a GTR (required sections and the review log) | Skill |
+| How to read the sources (those that need a command or a search) | Skill |
+| How to ask AI from other companies (the command to call them, what to hand over, when to stop) | Skill |
+| A safeguard that sends the AI back when it states a conclusion with sources left unchecked | Hook |
+
+If you run the agent without permission prompts, also have it build the hooks that block dangerous actions from the start (see [Don't make a person approve every action](05-rules.md#dont-make-a-person-approve-every-action)).
+
+Follow these steps in order. Building a harness is a task too, so it runs the way every later task will. There are no skills yet, so the lead agent follows chapters 2 and 3 directly for how to write the GTR and how to ask for a review.
+
+1. Have the lead agent read chapters 2 to 5, then ask: "Build the foundation with the CLIs we have here."
+2. The lead agent sets up its share of [What you need](#what-you-need). You decide what may be sent to other companies' AI. Until you do, nothing goes to the reviewer agents.
+3. The lead agent gathers the locations of your sources and shows you the list (see the section above).
+4. It writes a plan for the foundation in a GTR, shows it to the reviewer agents, and revises it (XPR).
+5. If the GTR has open questions, answer them in chat, then let it build. You don't read the resulting rules (see [chapter 5](05-rules.md)). For every hook, have it also write tests for both what should be blocked and what should pass.
+6. Open a new session and test it with one small task. The session that built the foundation already knows what's in it, so it can't be the test. If the new one checks the list of sources, writes a GTR, and shows it to the reviewers without being told how, the foundation works. If not, tell the lead agent and have it fix the harness.
+
+### Add to it as you use it
+
+Use it every day and add what's missing. Have the lead agent fix the mistakes it notices on its own, writing a GTR first. When you notice something it hasn't, report it in chat (see [Fix the harness every day](01-overview.md#fix-the-harness-every-day)).
+
+For what you can add later, see the diagram in [What to build](05-rules.md#what-to-build). Have the lead agent build only what you need, following the same steps as the foundation.
 
 ## What each CLI offers
 

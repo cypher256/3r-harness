@@ -12,15 +12,19 @@ The three depend on each other. Take one away, and people end up back in the cod
 
 <img src="docs/images/overview.svg" alt="The human gives instructions and decisions only to the lead agent (for example, Anthropic's Claude) through chat, and reads the GTR, the task record the lead agent writes, only to check it against their intent and answer open questions. The lead agent consults reviewer agents from other companies (for example, OpenAI's GPT and Google's Gemini) before starting, cross-checks answers with them, and has them review finished work and anything about to be published or sent. It decides which findings to accept (XPR). The human never works directly with the reviewer agents or the tools (ZTR). The AI names are examples; substitute your own.">
 
-## Quick start
+## Quick start: have your AI build your harness
 
-Paste this into your coding agent:
+A harness is the framework your AI runs inside: rules, skills, hooks, and so on. Your own agent reads these docs and builds one that fits your environment and your project. Paste this into your coding agent:
 
 ```text
-Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md, and set up this environment to follow the 3R Harness methodology. Before sending anything to another company's AI, ask me what may be sent. Tell me only what I have to decide or do myself.
+Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md, and follow it in order to build the 3R Harness foundation in this environment. If there are sources you can't find on your own, ask me where they are and write the locations into the harness. Before sending anything to another company's AI, ask me what may be sent. Tell me only what I have to decide or do myself.
 ```
 
-Once it's ready, describe what you want built in a sentence or two. The agent takes it from there ([Getting started →](docs/06-getting-started.md)).
+What you get first is a foundation to grow: the rules for running every task on the three parts above, and a list of where your sources (code, tickets, chat, documents, and so on) are. Once it's ready, describe what you want built in a sentence or two. The agent takes it from there. As you use the harness, keep improving it the same way, with GTR, XPR, and ZTR (see [Fix the harness every day](docs/01-overview.md#fix-the-harness-every-day)).
+
+There's no ready-made harness here, on purpose. A harness grows around your environment and the mistakes your AI makes, and the syntax for hooks and skills changes from one CLI release to the next. Instead, these docs describe what to check, when to check it, what to block, and why.
+
+[What to set up first, and what to add later →](docs/06-getting-started.md)
 
 ## Goals
 
@@ -96,20 +100,6 @@ Taking your hands off the code doesn't take you off the hook. People still decid
 
 [Why hands off, and where the lines are →](docs/04-ztr.md)
 
-## "But AI-written code isn't safe"
-
-> "I read the rules, but I didn't follow them."
-
-An AI actually told me this. More than once.
-
-If you've had AI write code, you've probably run into at least one of the doubts on the left of the diagram. If nobody reads the code, what protects quality? An AI that doesn't know what the product is tends to protect too little and build too much. So the lead agent starts every change by finding that out, then answers each doubt. If one doesn't apply, it writes down why (UX applies only to work on screens). AI does all the work shown in the diagram.
-
-<img src="docs/images/doubts.svg" alt="Common doubts about AI-written code, and the answers. First, the AI learns what the product is: purpose, scale, servers, use cases, customers. Before building, the AI plans what fits in the GTR; afterward, it checks the work and records the result there. Won't listen. Completely ignores the rules: deliver the rules that apply at the start of the task, back them with hooks, and have the reviewers check against the same rules. Forgets everything you said: write instructions and decisions in the GTR instead of leaving them only in the chat, then reread it to check that nothing was missed. Misleads. Guesses stated as fact: check the sources, using official documentation for technical facts, then check that every conclusion gives its evidence and the scope of what was checked. Swayed by leading questions: check people's claims against the sources, too, and give the same answer as long as the evidence is the same. Invents bugs to fix: prove the bug with the spec or a reproduction, or leave the code alone, then check that tests weren't rewritten to match the code. Faked or too-easy tests: set the expected results from the spec first, failure cases included, then confirm the tests fail before the change, pass after it, and fail again when the code is broken on purpose. Swallowed exceptions: decide where errors are handled and reported, then force failures and check that the errors surface. Overbuilds. Excessive checks and layers: learn which values can actually occur, build by KISS and YAGNI, and cut what isn't needed, but keep validation of outside input. Ignores existing functions: search every related repository for one to reuse, then check that no near-duplicate was added (DRY). Falls short on quality. Bugs: study similar code and past failures, run all regression tests, and fix bugs with the same cause elsewhere. Security: threat-model each trust boundary, then use SAST, SCA, and tests that the safeguards hold. UX, for screens: identify the users and use cases, then the AI operates the screens end to end to check that they are easy to use. Speed: set a target, then measure and compare under the same conditions. Other companies' AI reviews both the plan and the result (XPR), and the work isn't done while a critical finding is open">
-
-None of this guarantees zero problems. When one slips through, the fix includes something that stops the same cause from coming back.
-
-[The sections every GTR must have →](docs/02-gtr.md#quality-sections) &nbsp;&nbsp;|&nbsp;&nbsp; [How to get rules followed →](docs/05-rules.md#putting-everything-in-the-instruction-file-doesnt-work)
-
 ## Results so far
 
 These figures were counted from the GTRs, commits, and PRs of development done this way.
@@ -129,6 +119,20 @@ These figures were counted from the GTRs, commits, and PRs of development done t
 - The 2% covers bugs found so far. Problems that came from an error or gap in the GTR itself are not included. AI traced later fixes back to their causes and classified them, and unclear cases were counted as code bugs.
 
 [Why another company's AI reviews after the self-review →](docs/03-xpr.md#why-another-companys-ai) &nbsp;&nbsp;|&nbsp;&nbsp; [How to measure whether your rules work →](docs/05-rules.md#measuring-whether-rules-work)
+
+## "But AI-written code isn't safe"
+
+> "I read the rules, but I didn't follow them."
+
+An AI actually told me this. More than once.
+
+If you've had AI write code, you've probably run into at least one of the doubts on the left of the diagram. If nobody reads the code, what protects quality? An AI that doesn't know what the product is tends to protect too little and build too much. So the lead agent starts every change by finding that out, then answers each doubt. If one doesn't apply, it writes down why (UX applies only to work on screens). AI does all the work shown in the diagram.
+
+<img src="docs/images/doubts.svg" alt="Common doubts about AI-written code, and the answers. First, the AI learns what the product is: purpose, scale, servers, use cases, customers. Before building, the AI plans what fits in the GTR; afterward, it checks the work and records the result there. Won't listen. Completely ignores the rules: deliver the rules that apply at the start of the task, back them with hooks, and have the reviewers check against the same rules. Forgets everything you said: write instructions and decisions in the GTR instead of leaving them only in the chat, then reread it to check that nothing was missed. Misleads. Guesses stated as fact: check the sources, using official documentation for technical facts, then check that every conclusion gives its evidence and the scope of what was checked. Swayed by leading questions: check people's claims against the sources, too, and give the same answer as long as the evidence is the same. Invents bugs to fix: prove the bug with the spec or a reproduction, or leave the code alone, then check that tests weren't rewritten to match the code. Faked or too-easy tests: set the expected results from the spec first, failure cases included, then confirm the tests fail before the change, pass after it, and fail again when the code is broken on purpose. Swallowed exceptions: decide where errors are handled and reported, then force failures and check that the errors surface. Overbuilds. Excessive checks and layers: learn which values can actually occur, build by KISS and YAGNI, and cut what isn't needed, but keep validation of outside input. Ignores existing functions: search every related repository for one to reuse, then check that no near-duplicate was added (DRY). Falls short on quality. Bugs: study similar code and past failures, run all regression tests, and fix bugs with the same cause elsewhere. Security: threat-model each trust boundary, then use SAST, SCA, and tests that the safeguards hold. UX, for screens: identify the users and use cases, then the AI operates the screens end to end to check that they are easy to use. Speed: set a target, then measure and compare under the same conditions. Other companies' AI reviews both the plan and the result (XPR), and the work isn't done while a critical finding is open">
+
+None of this guarantees zero problems. When one slips through, the fix includes something that stops the same cause from coming back.
+
+[The sections every GTR must have →](docs/02-gtr.md#quality-sections) &nbsp;&nbsp;|&nbsp;&nbsp; [How to get rules followed →](docs/05-rules.md#putting-everything-in-the-instruction-file-doesnt-work)
 
 ## "But AI can't handle large or existing codebases"
 
@@ -169,12 +173,6 @@ OpenAI has published a case where it [built a product of its own with no hand-wr
 Vendor docs naturally center on the vendor's own AI. How to combine AIs from different companies is up to you. Tools to connect them exist, such as [OpenAI's plugin for getting a Codex review from Claude Code](https://github.com/openai/codex-plugin-cc). 3R defines the process: when to ask, what to hand over, and when to stop.
 
 [When the spec isn't yours to decide →](docs/01-overview.md#when-the-spec-isnt-yours-to-decide)
-
-## No ready-made harness, on purpose
-
-Hooks, skills, and settings can change syntax from one CLI release to the next, and someone else's harness grew around their environment and the mistakes their AI made. Instead, these docs describe what you need to build: what to check, when to check it, what to block, and why. Read them, pick the parts that make sense to you, and have your own agent build them for your environment.
-
-Once you have a harness, keep improving it the way you build your product: with GTR, XPR, and ZTR (see [Fix the harness every day](docs/01-overview.md#fix-the-harness-every-day)).
 
 ## Chapters
 
