@@ -4,13 +4,13 @@
 
 **AI writes 100% of the code. It writes the tests, design docs, tickets, and PRs, too.** People don't write a single character, and they don't read the code, either.
 
-People never touch the artifacts, and no fix is too small to count. This doesn't mean giving up responsibility. People no longer write the artifacts themselves. They decide what to build, approve what goes to production, and answer for the result. The writing can be left to the AI because several safeguards back each other up: researched facts ([GTR](02-gtr.md)), review by AI from other providers ([XPR](03-xpr.md)), tests and static analysis, and approval before production.
+People never touch the artifacts, and no fix is too small to count. This doesn't mean giving up responsibility. People no longer write the artifacts themselves. They decide what to build, set the conditions for a production release, and answer for the result. The writing can be left to the AI because several safeguards back each other up: researched facts ([GTR](02-gtr.md)), review by AI from other providers ([XPR](03-xpr.md)), tests and static analysis, and the conditions for a production release.
 
 | Category | What it covers | Who handles it |
 |---|---|---|
 | Artifacts | Code, tests, configuration, design docs, the harness itself (rules, skills, guardrails), the [GTR](02-gtr.md) (task record) and GTR View (HTML diagrams), and the text and comments of tickets and PRs | Only the lead agent |
 | Instructions and decisions | Scope, direction, answers to open questions | A person tells the lead agent in chat. The lead agent writes them into the GTR, and the person reads it only to check it against their intent and answer open questions |
-| Approvals | Production releases, any change that loosens the AI's permissions or a quality or approval gate, and any change to who decides what | A person, who only approves and doesn't edit the artifact |
+| Approvals | Production releases (when the conditions call for a person's approval), any change that loosens the AI's permissions or a quality or approval gate, and any change to who decides what | A person, who only approves and doesn't edit the artifact |
 | Messages from stakeholders | Replies from customers or users, acceptance test results | The person who receives them passes them to the lead agent word for word. The lead agent copies them unedited into the ticket and the GTR, masking only personal data (names, contact details, ID numbers, and so on). It also writes the summary, the reply, and the design doc updates |
 
 <img src="images/ztr.svg" alt="The human gives instructions and decisions to the lead agent in chat, reads the GTR it writes only to check it against their intent and answer open questions, and never works directly with the reviewer agents or the tools. The lead agent (for example, Claude) calls the reviewer agents (for example, GPT and Gemini) and operates the editor, browser, git, database, tickets, and CI/CD">
@@ -56,10 +56,10 @@ Once people stop touching the work, what's left for them is judgment. Hand them 
 | Reviewer agents | The lead agent calls them to consult, cross-check, and review ([XPR](03-xpr.md)) | People don't prompt them directly, and don't act on their findings themselves. The lead agent decides which answers and findings to accept. Only what it can't settle goes into the GTR for a person to decide |
 | Editor and terminal | Reads and writes files, starts the app, runs APIs and batch jobs to check them | — |
 | Browser | Opens the pages it built, uses them, and checks screenshots | — |
-| git | Branches, commits, brings in the latest target branch, pushes, opens PRs, merges | A person approves production releases. If merging deploys straight to production, a person approves the merge |
-| Database | Runs a local development database from creation to disposal (see [The AI runs the whole database](#the-ai-runs-the-whole-database)), and writes migrations | Never makes unapproved changes to a database other people share, including shared development and staging. Never touches the production database directly. CI/CD applies changes after a person approves them |
+| git | Branches, commits, brings in the latest target branch, pushes, opens PRs, merges | Releases follow the conditions a person set in advance (see [When people step in depends on your share of the work](01-overview.md#when-people-step-in-depends-on-your-share-of-the-work)). If merging deploys straight to production, the same conditions apply to the merge |
+| Database | Runs a local development database from creation to disposal (see [The AI runs the whole database](#the-ai-runs-the-whole-database)), and writes migrations | Never makes unapproved changes to a database other people share, including shared development and staging. Never touches the production database directly. CI/CD applies changes once they meet the conditions for a release |
 | Tickets | Creates them, comments, changes their status | People don't write in them. Customer replies and acceptance results are copied in word for word by the lead agent, with only personal data masked |
-| CI/CD | Creates and edits pipelines, triggers runs, reads results, and investigates failures | A person approves production releases and any change that loosens a gate |
+| CI/CD | Creates and edits pipelines, triggers runs, reads results, and investigates failures | A person sets the conditions for a release and the gates, and approves any change that loosens them |
 
 ### The AI runs the whole database
 

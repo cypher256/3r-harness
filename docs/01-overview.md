@@ -12,7 +12,7 @@ Because three things work together: a record of researched facts ([GTR](02-gtr.m
 
 <img src="images/shift.svg" alt="When human judgment is used, compared. When a person looks at the merge, the human asks, the AI plans, builds, and reviews, and then the human reads the code before it is merged. A gap in the plan surfaces after the code is built, so the work starts over from the plan. With 3R, the human asks, the AI writes the GTR, and the human judges the whole; if it is off, the GTR is rewritten. After that, the AI builds, AI finds and fixes code errors through XPR, and the merge is automatic">
 
-Approving a production release is separate and stays with a person. Nor does this mean the AI writes code without mistakes. Once the GTR settles what to build, what's left afterward is mostly code that doesn't match the GTR. That can be found by checking the code against the GTR, so XPR catches it and the lead agent fixes it before the merge, without a person reading the code. AI writes the tests too, so XPR reviews them along with the code. In records from projects run this way, a bug where the code didn't match the GTR was found after the merge in 2% of the tasks AI built (see [Results so far](../README.md#results-so-far)).
+What happens between the merge and the production release, and who approves it, depends on the project (see [Keep human decisions to a minimum](#keep-human-decisions-to-a-minimum)). And none of this means that the AI writes code without mistakes. Once the GTR settles what to build, what's left afterward is mostly code that doesn't match the GTR. That can be found by checking the code against the GTR, so XPR catches it and the lead agent fixes it before the merge, without a person reading the code. AI writes the tests too, so XPR reviews them along with the code. In records from projects run this way, a bug where the code didn't match the GTR was found after the merge in 2% of the tasks AI built (see [Results so far](../README.md#results-so-far)).
 
 A mistake in the GTR itself is a separate problem. Checking the code against the GTR won't reveal it, so the sources, XPR, and the person's check have to stop it before building. If one still gets through, fix the harness so it doesn't happen again (see [Fix the harness every day](05-rules.md#fix-the-harness-every-day)).
 
@@ -47,7 +47,7 @@ If code is merged without a person reading it, the PR's job changes too. This is
 | Record | Says what changed and why, with a link to the GTR for the full background |
 | Automated checks | Keeps out any change that fails the tests or static analysis |
 | Unit of integration | Lets parallel changes land one at a time, and lets a single change be reverted if it causes trouble |
-| Approval | A person approves only where merging deploys straight to production, or where policy requires it |
+| Approval | A person approves only where the conditions for a release or company policy call for it |
 
 ## Keep human decisions to a minimum
 
@@ -60,7 +60,19 @@ People become the bottleneck in any task they are part of, so the ideal is no hu
 | The agents disagree, or the AI can't get a check to pass | The AI can't settle it alone |
 | Loosening the AI's permissions, a quality or approval gate, or the conditions for a production release | The AI must not be able to remove its own constraints |
 | Changing who decides what in the harness, including adding someone new | It determines whose statements carry weight |
-| Changing production | It affects users directly |
+| The conditions for a production release (what gets checked, and who approves) | A release affects users directly. The right conditions vary with the size of the project, what it handles, and the rules it falls under |
+
+When people make a request, judge a plan, or approve a release, they are checking for something. If you can write down what they check, you can build that check into the harness. What stays with people is only what nobody has written down yet.
+
+### When people step in depends on your share of the work
+
+3R covers your share of the work. However large that share is, you work the same way within it.
+
+- **Part of a large system**: Your share might end at the merge into the development branch. Integration testing, system testing, acceptance testing, and the release decision then follow your organization's process.
+- **A service you take all the way to production**: A person sets the conditions for a release first, and the lead agent follows them. If the rules call for approval by someone other than the author, or for separation of duties, those are part of the conditions.
+- **A tool where a failure affects only you**: You can just ask, and let AI judge the plan and release to production, too. In that case, only the sources and XPR stand between a mistake in the plan and the result.
+
+In every case, loosening the AI's permissions, a gate, or the conditions for a release takes a person's approval. The AI can't do that on its own.
 
 ## When the spec isn't yours to decide
 

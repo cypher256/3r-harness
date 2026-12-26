@@ -65,7 +65,7 @@ Start with a foundation you can build on. It doesn't have to be perfect, but it 
 |---|---|
 | How every task runs: write a GTR first ([chapter 2](02-gtr.md)); consult reviewer agents from other providers before hard-to-reverse decisions, cross-check answers with them, and have them review the finished work ([chapter 3](03-xpr.md)); let only AI write and fix ([chapter 4](04-ztr.md)); and have lead agents coordinate when tasks run side by side (see [Lead agents coordinate with each other](01-overview.md#lead-agents-coordinate-with-each-other)) | Instruction file |
 | The rule to check every source, and the list of sources (see [Record where your sources are first](#record-where-your-sources-are-first)) | Instruction file |
-| Who decides what, what may be sent to other providers' AI, and which actions need a person's approval | Instruction file |
+| Your share of the work, the conditions for a production release, who decides what, what may be sent to other providers' AI, and which actions need a person's approval | Instruction file |
 | How to write a GTR (required sections and the review log) | Skill |
 | How to read the sources (those that need a command or a search) | Skill |
 | How to ask AI from other providers for consultations, cross-checks, and reviews (the command to call them, what to hand over, when to stop reviewing) | Skill |

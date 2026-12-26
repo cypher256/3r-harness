@@ -14,7 +14,7 @@ There's no ready-made harness (the rules, skills, and hooks that your AI runs in
 
 The goal of 3R is for one person to do the work of 100. Three things make that possible.
 
-- **You don't become the bottleneck.** AI settles what it can on its own, and you decide only what needs you, such as the scope and the production release.
+- **You don't become the bottleneck.** AI settles what it can on its own, and you decide only what needs you, such as the scope and whether the plan is right.
 - **You can let go of the code.** Research, review, and automated checks (tests, static analysis) do the checking you would otherwise do by reading.
 - **The more you use it, the better it gets.** Every decision is recorded with its reason, and every failure leads to a safeguard against it. The AI on the next task starts with all of that, so it asks you less and repeats fewer mistakes.
 
@@ -62,9 +62,11 @@ AI does all of this work. When a check doesn't apply to a change, it writes down
 
 ## What you do, and what you never do
 
-<img src="docs/images/you.svg" alt="You ask in one or two sentences. AI researches and writes the plan. You judge whether the plan is right and answer its questions. AI builds, tests, reviews, fixes, and merges. You approve the production release">
+<img src="docs/images/you.svg" alt="Three examples of how large your share of the work is and when you step in. With a tool just for you (if it breaks, only you are affected), you ask, and AI does everything from the plan to production. With a team's service, you ask, AI researches and plans, you judge the plan, AI builds, merges, and tests, and a designated approver signs off on the release. With part of a large system, your share ends when AI merges into the development branch, and testing, release meetings, and so on follow your organization's process. However large your share is, you work the same way">
 
-Normally, you step in at three points: you ask, you judge the plan, and you approve the production release. In between, the lead agent asks you only when the AIs can't settle something themselves. If a question could wait until after the merge, you answer it then.
+3R covers your share of the work. Within your share, AI does the writing, the fixing, and the merging. Merging here means merging into the branch you work from, which is separate from releasing to production. How large your share is depends on the project.
+
+Normally, you step in when you ask and when you judge the plan. For a tool where a failure affects only you, asking can be enough. If your share includes production, you also set the conditions for a release in advance, such as who approves it. In between, the lead agent asks you only when the AIs can't settle something themselves. If a question could wait until after the merge, you answer it then.
 
 **AI writes 100% of the code, and the tests, design docs, tickets, and PRs, too.** You don't even fix a typo yourself. Ask the AI, and it also looks for the same typo everywhere else and leaves a record. When a person edits by hand, the AI doesn't know about the change.
 
