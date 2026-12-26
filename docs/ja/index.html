@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3R Harness：開発は、全部 AI に任せる。</title>
+<meta name="description" content="1 つの AI が作り、開発元の違う AI が見直し、人はコードに触らない。Claude、GPT、Gemini を組み合わせて進める、クロスプロバイダー・オーケストレーションの方法論。">
+<meta name="theme-color" content="#04040a">
+<link rel="canonical" href="https://cypher256.github.io/3r-harness/ja/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cypher256.github.io/3r-harness/ja/">
+<meta property="og:title" content="3R Harness：開発は、全部 AI に任せる。">
+<meta property="og:description" content="1 つの AI が作り、開発元の違う AI が見直し、人はコードに触らない。Claude、GPT、Gemini を組み合わせて進める、クロスプロバイダー・オーケストレーションの方法論。">
+<meta property="og:image" content="https://cypher256.github.io/3r-harness/site/share-ja.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="3R の概念図。中心に、調べた事実の記録（GTR）がある。そのまわりで、指示役の AI が作り、開発元の違うレビュー役の AI が見直す（XPR）。記録と AI を囲む輪の中では、書くのも直すのも AI だけ（ZTR）。人は輪の外から、指示するだけ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='11' r='8' fill='%23b392f0'/%3E%3Ccircle cx='9' cy='23' r='6' fill='%234fd1a8'/%3E%3Ccircle cx='23' cy='23' r='6' fill='%236cb0ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site/style.css">
+<script type="module" src="../site/main.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="bar" aria-hidden="true"></div>
+<header>
+<a class="brand" href="https://github.com/cypher256/3r-harness/blob/main/docs/ja/README.md">3R Harness</a>
+<nav><a href="../">English</a><a href="https://github.com/cypher256/3r-harness/blob/main/docs/ja/README.md">GitHub</a></nav>
+</header>
+<main>
+<section class="scene" id="concept" aria-label="3R の概念図。中心に、調べた事実の記録（GTR）がある。そのまわりで、指示役の AI が作り、開発元の違うレビュー役の AI が見直す（XPR）。記録と AI を囲む輪の中では、書くのも直すのも AI だけ（ZTR）。人は輪の外から、指示するだけ">
+<div class="pin">
+<div class="copy">
+<h1><span>開発は、全部 AI に任せる。</span></h1>
+<p>3R は、そのための方法論。<span class="lead">Claude</span>、<span class="green">GPT</span>、<span class="blue">Gemini</span> の 1 つが作り、残りがレビューする。</p>
+<ul class="three">
+<li data-at="2.52,1.32,.1" style="--c: #dfe6ff"><b>GTR</b><i>Record</i><span>事実を、土台にする。</span></li>
+<li data-at="2.52,.16,.1" style="--c: var(--green)"><b>XPR</b><i>Review</i><span>開発元の違う AI の目で、見直す。</span></li>
+<li data-at="2.52,-1.0,.1" style="--c: var(--human)"><b>ZTR</b><i>Rule</i><span>人は、コードに触らない。</span></li>
+</ul>
+</div>
+<div class="tag" data-at="-3.3,-.48,0" data-tall=".62,-2.62,0">人<small>指示するだけ</small></div>
+<div class="tag" data-at="0,1.27,.4">Claude<small>指示役（例）</small></div>
+<div class="tag" data-at="-1.1,-.635,.3">GPT<small>レビュー役（例）</small></div>
+<div class="tag" data-at="1.1,-.635,.3">Gemini<small>レビュー役（例）</small></div>
+</div>
+</section>
+<section class="scene" id="record">
+<div class="pin">
+<div class="copy">
+<p class="part" style="--c: var(--blue)">GTR：調べた事実の記録</p>
+<h2><span>作る前に、</span><span>全部調べる。</span></h2>
+<p>コード、履歴、チケット、チャット、公式の資料。AI が、調べた事実と、決めたことの理由を、1 つの計画にまとめる。</p>
+</div>
+</div>
+</section>
+<section class="scene" id="orchestration">
+<div class="pin">
+<div class="copy">
+<h2><span>クロスプロバイダー・</span><span>オーケストレーション</span></h2>
+<p>1 つの AI（指示役）が作りながら、開発元の違う AI に、相談、答え合わせ、レビューを頼む。この指示役が、クロスプロバイダー・オーケストレーター。</p>
+</div>
+<div class="tag" data-at="0,1.0,.8">Claude<small>指示役（例）</small></div>
+<div class="tag" data-at="-1.62,-1.25,.6">GPT<small>レビュー役（例）</small></div>
+<div class="tag" data-at="1.62,-1.25,.6">Gemini<small>レビュー役（例）</small></div>
+</div>
+</section>
+<section class="scene" id="review">
+<div class="pin">
+<div class="copy">
+<p class="part" style="--c: var(--green)">XPR：開発元の違う AI によるレビュー</p>
+<h2><span>開発元が違えば、</span><span>見落とす所も違う。</span></h2>
+<p>だから、1 つの AI が見落としても、開発元の違う AI が気づくことが多い。最後まで残るのは、どの AI も見落とした所だけ。</p>
+</div>
+<div class="tag" data-at="0,0,0">どの AI も見落とした所</div>
+</div>
+</section>
+<section class="scene middle" id="rule">
+<div class="pin">
+<div class="copy">
+<p class="part" style="--c: var(--human)">ZTR：人は触らないという決まり</p>
+<h2><span>人は、コードに触らない。</span></h2>
+<p>人が判断するのは、コードではなく計画。コードが計画のとおりかは、開発元の違う AI が確かめ、違っていれば、指示役の AI が直す。</p>
+</div>
+</div>
+</section>
+<section class="scene" id="hundred">
+<div class="pin">
+<div class="copy">
+<h2><span>1 人で、</span><span>100 人分の開発を。</span></h2>
+<p>どの作業にも、作る AI と、見直す AI が付く。分担と順番は、作る AI 同士で話し合って決める。1 人で 100 人分の開発をすることが、3R の目標。</p>
+</div>
+</div>
+</section>
+<section class="scene" id="stronger">
+<div class="pin">
+<div class="copy">
+<h2><span>使うほど、</span><span>良くなる。</span></h2>
+<p>失敗するたびに、同じ失敗を防ぐ仕組みを、AI が足していく。3R で進めた作業のうち、マージの後に、コードが計画のとおりになっていないバグが見つかったのは 2%（参考値）。</p>
+</div>
+</div>
+</section>
+<section class="scene middle" id="start">
+<div class="pin">
+<div class="copy">
+<h2><span>次は、あなたの開発で。</span></h2>
+<p>使っている AI に、この文を貼る。あなたのプロジェクトに合ったハーネスを、AI が作る。</p>
+<pre id="prompt">https://github.com/cypher256/3r-harness を、docs/ja/06-getting-started.md から順に読んで、この環境に 3R Harness の土台を作って。自分で見つけられない情報源は、場所を私に聞いて、ハーネスに書いて。開発元の違う AI に何かを送る前に、どこまで送ってよいかを私に確認して。私が決めることと、私にしかできないことだけを伝えて。</pre>
+<div class="acts"><button type="button" class="btn" id="copy" data-done="コピーしました">文をコピー</button><a class="btn line" href="https://github.com/cypher256/3r-harness/blob/main/docs/ja/README.md">GitHub で読む</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer><p>Claude、GPT、Gemini は例です。会社名、製品名は、各社の商標または登録商標で、このページはどの会社とも関係ありません。© 2026 cypher256、<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></p></footer>
+<div id="said" role="status"></div>
+<div class="tools"><button type="button" id="play">自動再生</button><button type="button" id="save" data-done="保存しました">画像で保存</button><button type="button" id="post">X に投稿</button></div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3R Harness: Hand development over to AI</title>
+<meta name="description" content="One AI builds, AIs from other providers review, and you never touch the code. Cross-provider orchestration for Claude, GPT, and Gemini.">
+<meta name="theme-color" content="#04040a">
+<link rel="canonical" href="https://cypher256.github.io/3r-harness/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cypher256.github.io/3r-harness/">
+<meta property="og:title" content="3R Harness: Hand development over to AI">
+<meta property="og:description" content="One AI builds, AIs from other providers review, and you never touch the code. Cross-provider orchestration for Claude, GPT, and Gemini.">
+<meta property="og:image" content="https://cypher256.github.io/3r-harness/site/share.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The idea of 3R in one picture. At the center, a record of the facts (GTR). Around it, a lead agent builds and reviewer agents from other providers review (XPR). Inside the outer ring, only AI writes and fixes (ZTR). People stay outside it and just ask for what they want">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='11' r='8' fill='%23b392f0'/%3E%3Ccircle cx='9' cy='23' r='6' fill='%234fd1a8'/%3E%3Ccircle cx='23' cy='23' r='6' fill='%236cb0ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/style.css">
+<script type="module" src="site/main.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="bar" aria-hidden="true"></div>
+<header>
+<a class="brand" href="https://github.com/cypher256/3r-harness">3R Harness</a>
+<nav><a href="https://github.com/cypher256/3r-harness">GitHub</a></nav>
+</header>
+<main>
+<section class="scene" id="concept" aria-label="The idea of 3R in one picture. At the center, a record of the facts (GTR). Around it, a lead agent builds and reviewer agents from other providers review (XPR). Inside the outer ring, only AI writes and fixes (ZTR). People stay outside it and just ask for what they want">
+<div class="pin">
+<div class="copy">
+<h1><span>Hand development over to AI.</span></h1>
+<p>3R is a methodology for exactly that. <span class="lead">Claude</span>, <span class="green">GPT</span>, <span class="blue">Gemini</span>: one builds, the others review.</p>
+<ul class="three">
+<li data-at="2.52,1.32,.1" style="--c: #dfe6ff"><b>GTR</b><i>Record</i><span>Build on the facts.</span></li>
+<li data-at="2.52,.16,.1" style="--c: var(--green)"><b>XPR</b><i>Review</i><span>Check with AIs from other providers.</span></li>
+<li data-at="2.52,-1.0,.1" style="--c: var(--human)"><b>ZTR</b><i>Rule</i><span>Keep human hands off.</span></li>
+</ul>
+</div>
+<div class="tag" data-at="-3.3,-.48,0" data-tall=".62,-2.62,0">You<small>Just ask</small></div>
+<div class="tag" data-at="0,1.27,.4">Claude<small>Lead (example)</small></div>
+<div class="tag" data-at="-1.1,-.635,.3">GPT<small>Reviewer (example)</small></div>
+<div class="tag" data-at="1.1,-.635,.3">Gemini<small>Reviewer (example)</small></div>
+</div>
+</section>
+<section class="scene" id="record">
+<div class="pin">
+<div class="copy">
+<p class="part" style="--c: var(--blue)">GTR: a record of the facts</p>
+<h2><span>First, the facts.</span><span>Then, the code.</span></h2>
+<p>Code, history, tickets, chat, official docs. AI gathers the facts into one plan, with the reason behind every decision.</p>
+</div>
+</div>
+</section>
+<section class="scene" id="orchestration">
+<div class="pin">
+<div class="copy">
+<h2><span>Cross-provider</span><span>orchestration</span></h2>
+<p>One AI, the lead agent, does the building. Along the way, it turns to AIs from other providers for advice, cross-checks, and reviews. The lead agent is the cross-provider orchestrator.</p>
+</div>
+<div class="tag" data-at="0,1.0,.8">Claude<small>Lead (example)</small></div>
+<div class="tag" data-at="-1.62,-1.25,.6">GPT<small>Reviewer (example)</small></div>
+<div class="tag" data-at="1.62,-1.25,.6">Gemini<small>Reviewer (example)</small></div>
+</div>
+</section>
+<section class="scene" id="review">
+<div class="pin">
+<div class="copy">
+<p class="part" style="--c: var(--green)">XPR: review by AIs from other providers</p>
+<h2><span>Different blind spots.</span><span>Fewer misses.</span></h2>
+<p>When one AI misses something, an AI from another provider often catches it. All that remains is what every AI missed.</p>
+</div>
+<div class="tag" data-at="0,0,0">Missed by every AI</div>
+</div>
+</section>
+<section class="scene middle" id="rule">
+<div class="pin">
+<div class="copy">
+<p class="part" style="--c: var(--human)">ZTR: the hands-off rule</p>
+<h2><span>Humans don’t</span><span>touch the code.</span></h2>
+<p>You judge the plan, not the code. AIs from other providers check the code against it, and the lead agent fixes whatever doesn’t match.</p>
+</div>
+</div>
+</section>
+<section class="scene" id="hundred">
+<div class="pin">
+<div class="copy">
+<h2><span>One person.</span><span>The work of 100.</span></h2>
+<p>That’s the goal of 3R. Every task gets its own team of AIs, and the lead agents decide together who does what, and in what order.</p>
+</div>
+</div>
+</section>
+<section class="scene" id="stronger">
+<div class="pin">
+<div class="copy">
+<h2><span>Every failure</span><span>adds a safeguard.</span></h2>
+<p>After each mistake, AI adds a safeguard against repeating it. In 2% of the tasks done with 3R, a mismatch between the code and the plan surfaced as a bug after the merge. Your numbers will vary.</p>
+</div>
+</div>
+</section>
+<section class="scene middle" id="start">
+<div class="pin">
+<div class="copy">
+<h2><span>Now it’s your turn.</span></h2>
+<p>Paste this into your coding agent, and it builds a harness that fits your project.</p>
+<pre id="prompt">Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md, and follow it in order to build the 3R Harness foundation in this environment. If there are sources you can't find on your own, ask me where they are and write the locations into the harness. Before sending anything to another provider's AI, ask me what may be sent. Tell me only what I have to decide or do myself.</pre>
+<div class="acts"><button type="button" class="btn" id="copy" data-done="Copied">Copy the prompt</button><a class="btn line" href="https://github.com/cypher256/3r-harness">Read the docs on GitHub</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer><p>Claude, GPT, and Gemini are examples. Company and product names are trademarks or registered trademarks of their respective owners, and this page is not affiliated with any of them. © 2026 cypher256, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></footer>
+<div id="said" role="status"></div>
+<div class="tools"><button type="button" id="play">Play</button><button type="button" id="save" data-done="Saved">Save image</button><button type="button" id="post">Post on X</button></div>
+</body>
+</html>
