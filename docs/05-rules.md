@@ -26,13 +26,13 @@ Skills are also text that the AI reads, so they can't enforce anything either. T
 
 ## What to build
 
-<img src="images/kit.svg" alt="The workflow (research and GTR, review, build and test, commit to merge, fix the harness), with skills above and hooks below. Skills say how to do the work: how to write a GTR, read tickets and chat, ask another company's AI for consultations, cross-checks, and reviews, run the app and check the screens, open a PR, clean up worktrees, add a rule, and do the regular cleanup. Hooks block or warn. They send the AI back when it reaches a conclusion with sources left unchecked, asks a person without researching, or stops just to wait. They block calls while a usage limit is in effect, writing code with no GTR, dangerous deletes, commits in the wrong format, and test changes with no reason given. They warn before a rule is edited and say when a cleanup is due">
+<img src="images/kit.svg" alt="The workflow (research and GTR, review, build and test, commit to merge, fix the harness), with skills above and hooks below. Skills say how to do the work: how to write a GTR, read tickets and chat, ask another provider's AI for consultations, cross-checks, and reviews, run the app and check the screens, open a PR, clean up worktrees, add a rule, and do the regular cleanup. Hooks block or warn. They send the AI back when it reaches a conclusion with sources left unchecked, asks a person without researching, or stops just to wait. They block calls while a usage limit is in effect, writing code with no GTR, dangerous deletes, commits in the wrong format, and test changes with no reason given. They warn before a rule is edited and say when a cleanup is due">
 
-These are typical examples. Reviews also run after the build and before anything goes out ([chapter 3](03-xpr.md)). You don't need everything on day one. To start, three kinds of skills are enough: writing a GTR, reading the sources, and asking another company's AI for consultations, cross-checks, and reviews. For hooks, start with two: one that sends back conclusions reached with sources left unchecked, and one that blocks writing code until the task has a GTR (see [chapter 6](06-getting-started.md#build-the-foundation-first)). Add others where the same mistake has happened twice (see [Told twice? Build a safeguard](#told-twice-build-a-safeguard)). The exception is a mode that skips permission prompts: before using one, have the hooks that block dangerous actions in place (see [Don't make a person approve every action](#dont-make-a-person-approve-every-action)).
+These are typical examples. Reviews also run after the build and before anything goes out ([chapter 3](03-xpr.md)). You don't need everything on day one. To start, three kinds of skills are enough: writing a GTR, reading the sources, and asking another provider's AI for consultations, cross-checks, and reviews. For hooks, start with two: one that sends back conclusions reached with sources left unchecked, and one that blocks writing code until the task has a GTR (see [chapter 6](06-getting-started.md#build-the-foundation-first)). Add others where the same mistake has happened twice (see [Told twice? Build a safeguard](#told-twice-build-a-safeguard)). The exception is a mode that skips permission prompts: before using one, have the hooks that block dangerous actions in place (see [Don't make a person approve every action](#dont-make-a-person-approve-every-action)).
 
 ## One source of rules
 
-When you use AI from several companies, each wants its own instruction file (CLAUDE.md, AGENTS.md, GEMINI.md). Maintained separately, they soon drift apart, so the lead agent keeps the shared rules in a single source of truth (SSOT).
+When you use AI from several providers, each wants its own instruction file (CLAUDE.md, AGENTS.md, GEMINI.md). Maintained separately, they soon drift apart, so the lead agent keeps the shared rules in a single source of truth (SSOT).
 
 <img src="images/source.svg" alt="A script builds each AI's instruction file (for example, CLAUDE.md, AGENTS.md, GEMINI.md) from the shared rules plus that AI's own additions. Generated files are never edited directly. The lead agent (for example, Claude) and the reviewer agents (for example, GPT and Gemini) each read their own file. A test checks that the generated files match the source">
 
@@ -49,7 +49,7 @@ When you use AI from several companies, each wants its own instruction file (CLA
 
 ### Shared or per-AI?
 
-When in doubt, ask: "Would I want another company's AI to follow this rule too?"
+When in doubt, ask: "Would I want another provider's AI to follow this rule too?"
 
 | Who should follow it | Where it goes | Example |
 |---|---|---|
@@ -102,7 +102,7 @@ Whenever a rule is added, changed, or removed, have the lead agent do the follow
 3. Don't tack it on. Reread the section and rework it so nothing overlaps or conflicts.
 4. If there are duplicates (below), update all of them.
 5. Check that the guardrail's message and the terms it looks for still match the rule. If the guardrail changes, run its tests.
-6. Show it to another company's AI ([XPR](03-xpr.md)).
+6. Show it to another provider's AI ([XPR](03-xpr.md)).
 7. Commit it to git.
 
 ### Handling duplicates
@@ -114,7 +114,7 @@ The default is DRY: keep one original and refer to it from everywhere else. Dupl
 
 ### Clean up regularly
 
-Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and alerts the lead agent when either one passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, has AI from other companies review the result, and reports what changed. It doesn't ask for permission to start. It needs a person's approval only if a change would loosen the AI's permissions or a gate, or alter who has the authority to decide what.
+Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and alerts the lead agent when either one passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, has AI from other providers review the result, and reports what changed. It doesn't ask for permission to start. It needs a person's approval only if a change would loosen the AI's permissions or a gate, or alter who has the authority to decide what.
 
 ## Enforcing rules with guardrails
 

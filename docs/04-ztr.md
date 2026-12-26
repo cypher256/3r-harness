@@ -4,7 +4,7 @@
 
 **AI writes 100% of the code. It writes the tests, design docs, tickets, and PRs, too.** People don't write a single character, and they don't read the code, either.
 
-People never touch the artifacts, and no fix is too small to count. This doesn't mean giving up responsibility. People no longer write the artifacts themselves. They decide what to build, approve what goes to production, and answer for the result. The writing can be left to the AI because several safeguards back each other up: researched facts ([GTR](02-gtr.md)), review by AI from other companies ([XPR](03-xpr.md)), tests and static analysis, and approval before production.
+People never touch the artifacts, and no fix is too small to count. This doesn't mean giving up responsibility. People no longer write the artifacts themselves. They decide what to build, approve what goes to production, and answer for the result. The writing can be left to the AI because several safeguards back each other up: researched facts ([GTR](02-gtr.md)), review by AI from other providers ([XPR](03-xpr.md)), tests and static analysis, and approval before production.
 
 | Category | What it covers | Who handles it |
 |---|---|---|
@@ -33,7 +33,7 @@ People don't just stop writing code. They stop reading it. When someone asks, "W
 
 The one exception is the early days of a project, when there are few sources to research. The AI has little to base its decisions on, so a person may take a high-level look at the product to make sure the AI hasn't picked a bad structure or architecture. Even then, they don't go line by line, and they leave any fixes to the lead agent.
 
-After that, they stop looking. No person can read every change across many parallel tasks and check each one against all the related repositories and years of history. If the process depends on people reading it all, the faster the AI builds, the sooner they wear out, miss things, and hold up the work. Review by AI from other companies ([XPR](03-xpr.md)) and a mature [GTR](02-gtr.md), backed by a deep set of sources, do that checking on every task. Human judgment goes into the GTR before building, not into the code (see [Why people don't need to read the code](01-overview.md#why-people-dont-need-to-read-the-code)).
+After that, they stop looking. No person can read every change across many parallel tasks and check each one against all the related repositories and years of history. If the process depends on people reading it all, the faster the AI builds, the sooner they wear out, miss things, and hold up the work. Review by AI from other providers ([XPR](03-xpr.md)) and a mature [GTR](02-gtr.md), backed by a deep set of sources, do that checking on every task. Human judgment goes into the GTR before building, not into the code (see [Why people don't need to read the code](01-overview.md#why-people-dont-need-to-read-the-code)).
 
 ## Make everything people see quick to judge
 

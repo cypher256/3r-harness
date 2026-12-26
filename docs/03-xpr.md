@@ -1,28 +1,29 @@
 [README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. GTR](02-gtr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md)
 
-# 3. XPR (Cross-Provider Review): working with AI from other companies
+# 3. XPR (Cross-Provider Review): working with AI from other providers
 
-In XPR, AI from other companies finds what the lead agent missed. This way of working is called **cross-provider orchestration**: the lead agent builds the work itself and calls on other companies' AI for consultations, cross-checks, and reviews. That makes the lead agent a cross-provider orchestrator. The lead agent always reviews its own finished work and fixes it before showing it to them, then verifies each finding and decides whether to accept it. XPR is more than reviewing finished work. "Review" here covers every kind of second look by another company's AI, including consultations and cross-checks, and the AI that does it is called a reviewer agent throughout. The lead agent turns to reviewer agents before starting, before answering, when work is finished, and before anything is published or sent (see [When to ask](#when-to-ask)). The diagram shows the review loop.
+In XPR, AI from other providers finds what the lead agent missed. This way of working is called **cross-provider orchestration**: the lead agent builds the work itself and calls on other providers' AI for consultations, cross-checks, and reviews. That makes the lead agent a cross-provider orchestrator. The lead agent always reviews its own finished work and fixes it before showing it to them, then verifies each finding and decides whether to accept it. XPR is more than reviewing finished work. "Review" here covers every kind of second look by another provider's AI, including consultations and cross-checks, and the AI that does it is called a reviewer agent throughout. The lead agent turns to reviewer agents before starting, before answering, when work is finished, and before anything is published or sent (see [When to ask](#when-to-ask)). The diagram shows the review loop.
 
-<img src="images/xpr.svg" alt="The lead agent (for example, Claude) builds something and reviews it itself, then shows the same version to reviewer agents from other companies (for example, GPT and Gemini) in parallel. It verifies each finding, decides whether to accept it, and makes fixes. It also decides whether another round is needed, repeats until no further round is needed, and then pushes. No human takes part in this loop; only the lead agent and the reviewer agents do">
+<img src="images/xpr.svg" alt="The lead agent (for example, Claude) builds something and reviews it itself, then shows the same version to reviewer agents from other providers (for example, GPT and Gemini) in parallel. It verifies each finding, decides whether to accept it, and makes fixes. It also decides whether another round is needed, repeats until no further round is needed, and then pushes. No human takes part in this loop; only the lead agent and the reviewer agents do">
 
-## Why another company's AI
+## Why another provider's AI
 
-Self-review by the lead agent works. Unlike at the start of the task, it now has the facts it gathered and a finished piece of work in front of it. But a review in the same conversation tends to carry over the assumptions the work began with, and some misses are shared by every instance of the same company's AI. AI from another company often misses different things, so it can find what's left. That is why the lead agent fixes what its own review turns up first, then shows the result to another company's AI.
+Self-review by the lead agent works. Unlike at the start of the task, it now has the facts it gathered and a finished piece of work in front of it. But a review in the same conversation tends to carry over the assumptions the work began with, and some misses are shared by every instance of the same provider's AI. AI from another provider often misses different things, so it can find what's left. That is why the lead agent fixes what its own review turns up first, then shows the result to another provider's AI.
 
-In records from projects run this way, 100% of tasks that had been through self-review still had a finding from another company's AI that was accepted and fixed. Among tasks reviewed more than once, the share with a critical finding fell from 44% in the first round to 11% in the last (see [Results so far](../README.md#results-so-far) for the full table).
+In records from projects run this way, 100% of tasks that had been through self-review still had a finding from another provider's AI that was accepted and fixed. Among tasks reviewed more than once, the share with a critical finding fell from 44% in the first round to 11% in the last (see [Results so far](../README.md#results-so-far) for the full table).
 
-<img src="images/blind.svg" alt="Three instances of one company's AI have overlapping blind spots, so the misses they share remain. With two companies, only what both miss remains, and with three, even less. Different companies' AI can still miss the same thing, so the overlap never reaches zero">
+<img src="images/blind.svg" alt="Three instances of one provider's AI have overlapping blind spots, so the misses they share remain. With two providers, only what both miss remains, and with three, even less. AIs from different providers can still miss the same thing, so the overlap never reaches zero">
 
 - XPR replaces human code review; it doesn't assist it. Findings don't go to a person: the lead agent decides on them and makes the fixes. Hand them to people, and the more the AI does, the more people have to read (see [Why more checking doesn't wear people out](01-overview.md#why-more-checking-doesnt-wear-people-out)).
-- Use at least two companies. Even a single reviewer from another company helps. In the same records, in the first round after the self-review, each reviewer on its own produced an accepted finding in at least 95% of tasks. A second one is worth having, too: in 81% of the rounds with a critical finding, only one of the two raised one.
-- Plenty of tools already let one company's AI review another's work. XPR differs in making review part of the whole way of working: every AI gets the same rules (see [One source of rules](05-rules.md#one-source-of-rules)), fixes are finished before the push, and the GTR logs which findings were accepted and why the others were rejected ([chapter 2](02-gtr.md)).
+- The lead agent, not a reviewer, decides which findings to accept because it knows the task best. Even if you add another AI to judge the findings, someone still has to decide whether to accept its judgment.
+- Use at least two providers. Even a single reviewer from another provider helps. In the same records, in the first round after the self-review, each reviewer on its own produced an accepted finding in at least 95% of tasks. A second one is worth having, too: in 81% of the rounds with a critical finding, only one of the two raised one.
+- Plenty of tools already let one provider's AI review another's work. XPR differs in making review part of the whole way of working: every AI gets the same rules (see [One source of rules](05-rules.md#one-source-of-rules)), fixes are finished before the push, and the GTR logs which findings were accepted and why the others were rejected ([chapter 2](02-gtr.md)).
 
 ## When to ask
 
 Whenever one of these moments comes up, the lead agent asks. Every time. Making the request, acting on what comes back, and keeping the log are all the lead agent's work, not a person's.
 
-<img src="images/when.svg" alt="When building: after the request, consult before starting, review when the work is finished, and review again before anything is pushed, posted, or sent. When answering: cross-check before writing the answer to a question. The cross-check is sent in the background before the lead agent starts thinking. The text of an outgoing reply also gets the review before it is sent. Consultations, cross-checks, and reviews all go to AI from other companies (the reviewer agents). AI does everything except the request and the question">
+<img src="images/when.svg" alt="When building: after the request, consult before starting, review when the work is finished, and review again before anything is pushed, posted, or sent. When answering: cross-check before writing the answer to a question. The cross-check is sent in the background before the lead agent starts thinking. The text of an outgoing reply also gets the review before it is sent. Consultations, cross-checks, and reviews all go to AI from other providers (the reviewer agents). AI does everything except the request and the question">
 
 These are the typical moments.
 
@@ -70,7 +71,7 @@ Identify each AI by name, such as Claude or GPT. Log the lead agent's self-revie
 
 ## Sending data to another provider safely
 
-XPR means handing work, background material, questions, and images to another company's AI, and all of it goes to that company's servers. Before you adopt XPR, a person checks your contracts and company policy and decides what may be sent. Even within those limits, the lead agent takes out anything that must not leave before it sends the request.
+XPR means handing work, background material, questions, and images to another provider's AI, and all of it goes to that provider's servers. Before you adopt XPR, a person checks your contracts and company policy and decides what may be sent. Even within those limits, the lead agent takes out anything that must not leave before it sends the request.
 
 ### Name exactly what you send
 

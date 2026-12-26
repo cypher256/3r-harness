@@ -4,7 +4,7 @@
 
 ## Why people don't need to read the code
 
-Because three things work together: a record of researched facts ([GTR](02-gtr.md)), review by AI from other companies ([XPR](03-xpr.md)), and the rule that people stay hands-off ([ZTR](04-ztr.md)).
+Because three things work together: a record of researched facts ([GTR](02-gtr.md)), review by AI from other providers ([XPR](03-xpr.md)), and the rule that people stay hands-off ([ZTR](04-ztr.md)).
 
 ### Use human judgment before building, not at the merge
 
@@ -22,7 +22,7 @@ This isn't the same check moved earlier. What people look at changes from the co
 
 - People used to read code at the merge because there weren't enough other ways to stop bugs. While they were at it, they also had to work out from the code whatever the design docs left out.
 - Structure, performance, and security can erode through small changes, but there was rarely time to check them on each one. With a GTR, even a small task checks all three in detail every time, and if one doesn't apply, the GTR says why (see [Quality sections](02-gtr.md#quality-sections)).
-- Senior engineers weren't the problem. The difference is how much checking can go into each task. No one, however good, can go through every source on every task. AI can be added for each task, so it can go through everything each time and have another company's AI review the result.
+- Senior engineers weren't the problem. The difference is how much checking can go into each task. No one, however good, can go through every source on every task. AI can be added for each task, so it can go through everything each time and have another provider's AI review the result.
 - A diff shows only what was built. What nobody thought of isn't in it, so careful reading alone rarely reveals a gap. A GTR has a fixed set of items, so gaps are easier to notice.
 - Before there is any code, a system-level problem can be fixed by rewriting the GTR.
 
@@ -63,7 +63,7 @@ Rules in an instruction file aren't always followed. Enforce what must always ha
 
 ## Fix the harness every day
 
-<img src="images/loop.svg" alt="A daily loop of four steps: use, notice, fix, verify. The AI or a person notices a problem, and the AI fixes it, then verifies the fix with guardrail tests and a review by another company's AI. People only report problems">
+<img src="images/loop.svg" alt="A daily loop of four steps: use, notice, fix, verify. The AI or a person notices a problem, and the AI fixes it, then verifies the fix with guardrail tests and a review by another provider's AI. People only report problems">
 
 - A harness is never finished. Models, tools, and projects all change. Expect the details to go stale quickly, and when something feels off in daily use, fix it then rather than putting it off.
 - Problems show up only when a harness is used in real work every day. If it's just built and handed out, no one sees how it gets used, and it goes unfixed when the model changes.
@@ -82,7 +82,7 @@ In both cases, the lead agent investigates and fixes the harness the first time 
 
 When a person notices a problem, they describe it and just say "fix the harness." They must not say where or how to fix it, as in "put it in CLAUDE.md," "make it a skill," or "block it with a hook." Otherwise, the AI builds exactly that, even when another fix would work better.
 
-The lead agent looks into the current rules and why they were added, decides what to change and how, and writes it up in a [GTR](02-gtr.md). It then makes the change and has AI from other companies review it ([XPR](03-xpr.md)). For the detailed steps, see [Every time you add a rule](05-rules.md#every-time-you-add-a-rule).
+The lead agent looks into the current rules and why they were added, decides what to change and how, and writes it up in a [GTR](02-gtr.md). It then makes the change and has AI from other providers review it ([XPR](03-xpr.md)). For the detailed steps, see [Every time you add a rule](05-rules.md#every-time-you-add-a-rule).
 
 ## A harness has layers
 
@@ -92,7 +92,7 @@ Skills and guardrails (hooks) are split across the three layers, just like rules
 
 | Layer | What goes in it | Example |
 |---|---|---|
-| All projects | What stays the same on every project | Research before answering (rule), how to work with AI from other companies (skill), block dangerous deletes (guardrail) |
+| All projects | What stays the same on every project | Research before answering (rule), how to work with AI from other providers (skill), block dangerous deletes (guardrail) |
 | Some projects | How a family of related projects works | How to run a shared product and check its UI (skill) |
 | One project | Terminology, where the [sources](02-gtr.md#grounding-sources) are, who decides what on this project, and how you work with whoever decides the spec | Where the design docs are (rule), block commits in the wrong format (guardrail) |
 

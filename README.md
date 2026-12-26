@@ -1,23 +1,23 @@
 # Claude, GPT, Gemini: One Builds, the Others Review. Humans Don't Touch the Code.
 
-**3R Harness** is a methodology for handing development over to AI, with no human editing or even reading the code. The work runs on **cross-provider orchestration**: one AI, the lead agent, does the building and has AI from other companies advise on the approach, cross-check its answers, and review what it builds. The three Rs are Record (GTR), Review (XPR), and Rule (ZTR), and they are meant to be used together.
+**3R Harness** is a methodology for handing development over to AI, with no human editing or even reading the code. The work runs on **cross-provider orchestration**: one AI, the lead agent, does the building and has AI from other providers advise on the approach, cross-check its answers, and review what it builds. The three Rs are Record (GTR), Review (XPR), and Rule (ZTR), and they are meant to be used together.
 
 | Part | What it does | Without it |
 |---|---|---|
 | **GTR**<br>Grounded Task **Record** | Before building, the AI writes down the facts it found and the reasons behind each decision | More questions land on people. Reviewers have no evidence either, so guesses get checked against guesses |
-| **XPR**<br>Cross-Provider **Review** | AI from other companies is consulted before the approach is settled, cross-checks answers, and reviews both the GTR and the finished work | People have to hunt for what's left after the AI's self-review |
+| **XPR**<br>Cross-Provider **Review** | AI from other providers is consulted before the approach is settled, cross-checks answers, and reviews both the GTR and the finished work | People have to hunt for what's left after the AI's self-review |
 | **ZTR**<br>Zero-Touch **Rule** | Only AI writes and fixes the artifacts. People don't read the code; they only make decisions | People have more and more to review until they wear out and the work stalls. Unrecorded changes creep in, too |
 
 The three depend on each other. Take one away, and people end up back in the code. The lead agent at the center of the team is the **cross-provider orchestrator**. Claude, GPT, and Gemini are examples; any coding agent can take that role.
 
-<img src="docs/images/overview.svg" alt="Cross-provider orchestration. The human gives instructions and decisions only to the lead agent (for example, Anthropic's Claude), a cross-provider orchestrator, through chat, and reads the GTR, the task record the lead agent writes, only to check it against their intent and answer open questions. The lead agent consults reviewer agents from other companies (for example, OpenAI's GPT and Google's Gemini) before starting, cross-checks answers with them, and has them review finished work and anything about to be published or sent. It decides which findings to accept (XPR). The human never works directly with the reviewer agents or the tools (ZTR). The AI names are examples; substitute your own.">
+<img src="docs/images/overview.svg" alt="Cross-provider orchestration. The human gives instructions and decisions only to the lead agent (for example, Anthropic's Claude), a cross-provider orchestrator, through chat, and reads the GTR, the task record the lead agent writes, only to check it against their intent and answer open questions. The lead agent consults reviewer agents from other providers (for example, OpenAI's GPT and Google's Gemini) before starting, cross-checks answers with them, and has them review finished work and anything about to be published or sent. It decides which findings to accept (XPR). The human never works directly with the reviewer agents or the tools (ZTR). The AI names are examples; substitute your own.">
 
 ## Quick start: have your AI build your 3R harness
 
 A harness is the framework your AI runs inside: rules, skills, hooks, and so on. Your own agent reads these docs and builds a 3R harness that fits your environment and your project. Paste this into your coding agent:
 
 ```text
-Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md, and follow it in order to build the 3R Harness foundation in this environment. If there are sources you can't find on your own, ask me where they are and write the locations into the harness. Before sending anything to another company's AI, ask me what may be sent. Tell me only what I have to decide or do myself.
+Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md, and follow it in order to build the 3R Harness foundation in this environment. If there are sources you can't find on your own, ask me where they are and write the locations into the harness. Before sending anything to another provider's AI, ask me what may be sent. Tell me only what I have to decide or do myself.
 ```
 
 What you get first is a foundation to build on: the rules for running every task with GTR, XPR, and ZTR, and a list of where to find your sources (code, tickets, chat, documents, and so on). Once it's ready, describe what you want built in a sentence or two. The agent takes it from there. As you use the harness, keep improving it the same way, with GTR, XPR, and ZTR (see [Fix the harness every day](docs/01-overview.md#fix-the-harness-every-day)).
@@ -38,7 +38,7 @@ There's no ready-made harness here, on purpose. A harness grows around your envi
 
 ## Why people don't need to read the code
 
-Because with a GTR and XPR, AI can find and fix mistakes in the code without a person reading it. The GTR settles what to build before any code is written. Then AI from a different company than the one that wrote the code checks the code against the GTR through XPR, and the lead agent fixes whatever doesn't match before the merge.
+Because with a GTR and XPR, AI can find and fix mistakes in the code without a person reading it. The GTR settles what to build before any code is written. Then another provider's AI, not the one that wrote the code, checks the code against the GTR through XPR, and the lead agent fixes whatever doesn't match before the merge.
 
 In records from projects run this way, a bug where the code didn't match the GTR was found after the merge in **2%** of the tasks AI built (see [Results so far](#results-so-far)). 3R doesn't stop there. Each time such a bug is found, the lead agent adds a guardrail to your harness against the same mistake. Working toward 0% as you go is part of the methodology (see [Fix the harness every day](docs/01-overview.md#fix-the-harness-every-day)).
 
@@ -78,9 +78,9 @@ Long-time engineers know why the system looks the way it does. Much of that know
 
 XPR stands for Cross-Provider Review.
 
-<img src="docs/images/blind.svg" alt="Three instances of one company's AI have overlapping blind spots, so the misses they share remain. With two companies, only what both miss remains, and with three, even less. Different companies' AI can still miss the same thing, so the overlap never reaches zero">
+<img src="docs/images/blind.svg" alt="Three instances of one provider's AI have overlapping blind spots, so the misses they share remain. With two providers, only what both miss remains, and with three, even less. AIs from different providers can still miss the same thing, so the overlap never reaches zero">
 
-The lead agent reviews its own work first and fixes what it finds. AI from other companies then finds what it still missed (see [Results so far](#results-so-far)). XPR is more than review: the lead agent consults the other AIs before settling the approach, cross-checks with them before answering a question, and has them review what it built and any text about to go out. It verifies each finding, decides whether to accept it, fixes the ones that hold up, and records why it rejected the rest. Reviews repeat until no critical findings remain.
+The lead agent reviews its own work first and fixes what it finds. AI from other providers then finds what it still missed (see [Results so far](#results-so-far)). XPR is more than review: the lead agent consults the other AIs before settling the approach, cross-checks with them before answering a question, and has them review what it built and any text about to go out. It verifies each finding, decides whether to accept it, fixes the ones that hold up, and records why it rejected the rest. Reviews repeat until no critical findings remain.
 
 [When to ask, what to hand over, and when to stop →](docs/03-xpr.md)
 
@@ -108,13 +108,13 @@ These figures come from the records of development done with 3R. Yours will vary
 |---|---|---|
 | GTR | Tasks with no questions left that a person had to answer before implementation | 92% |
 | XPR | Tasks where the lead agent's self-review found something to fix | 80% |
-| XPR | Tasks where, after that self-review, a finding from another company's AI was accepted and fixed | 100% |
+| XPR | Tasks where, after that self-review, a finding from another provider's AI was accepted and fixed | 100% |
 | XPR | Rounds with a critical finding where only one of the two reviewers raised one | 81% |
 | XPR | Tasks with a critical finding, among those reviewed more than once (first round → last round) | 44% → 11% |
 | ZTR | Tasks where a bug from code not matching the GTR was found after the merge | 2% |
 | ZTR | PRs merged without another person's approval | 100% |
 
-[Why another company's AI reviews after the self-review →](docs/03-xpr.md#why-another-companys-ai) &nbsp;&nbsp;|&nbsp;&nbsp; [How to measure whether your rules work →](docs/05-rules.md#measuring-whether-rules-work)
+[Why another provider's AI reviews after the self-review →](docs/03-xpr.md#why-another-providers-ai) &nbsp;&nbsp;|&nbsp;&nbsp; [How to measure whether your rules work →](docs/05-rules.md#measuring-whether-rules-work)
 
 ## "But AI-written code isn't safe"
 
@@ -124,7 +124,7 @@ An AI actually told me this. More than once.
 
 If you've had AI write code, you've probably run into at least one of the doubts on the left of the diagram. If nobody reads the code, what protects quality? An AI that doesn't know what the product is tends to protect too little and build too much. So the lead agent starts every change by finding that out, then answers each doubt. If one doesn't apply, it writes down why. AI does all the work shown in the diagram.
 
-<img src="docs/images/doubts.svg" alt="Common doubts about AI-written code, and the answers. First, the AI learns what the product is: purpose, scale, servers, use cases, customers. Before building, the AI plans what fits in the GTR; afterward, it checks the work and records the result there. Won't listen. Completely ignores the rules: deliver the rules that apply at the start of the task, back them with hooks, and have the reviewers check against the same rules. Forgets everything you said: write instructions and decisions in the GTR instead of leaving them only in the chat, then reread it to check that nothing was missed. Misleads. Guesses stated as fact: check the sources, using official documentation for technical facts, then check that every conclusion gives its evidence and the scope of what was checked. Swayed by leading questions: check people's claims against the sources, too, and give the same answer as long as the evidence is the same. Invents bugs to fix: prove the bug with the spec or a reproduction, or leave the code alone, then check that tests weren't rewritten to match the code. Faked or too-easy tests: set the expected results from the spec first, failure cases included, then confirm the tests fail before the change, pass after it, and fail again when the code is broken on purpose. Swallowed exceptions: decide where errors are handled and reported, then force failures and check that the errors surface. Overbuilds. Excessive checks and layers: learn which values can actually occur, build by KISS and YAGNI, and cut what isn't needed, but keep validation of outside input. Ignores existing functions: search every related repository for one to reuse, then check that no near-duplicate was added (DRY). Falls short on quality. Bugs: study similar code and past failures, run all regression tests, and fix bugs with the same cause elsewhere. Security: threat-model each trust boundary, then use SAST, SCA, and tests that the safeguards hold. UX, for screens: identify the users and use cases, then the AI operates the screens end to end to check that they are easy to use. Speed: set a target, then measure and compare under the same conditions. Other companies' AI reviews both the plan and the result (XPR), and the work isn't done while a critical finding is open">
+<img src="docs/images/doubts.svg" alt="Common doubts about AI-written code, and the answers. First, the AI learns what the product is: purpose, scale, servers, use cases, customers. Before building, the AI plans what fits in the GTR; afterward, it checks the work and records the result there. Won't listen. Completely ignores the rules: deliver the rules that apply at the start of the task, back them with hooks, and have the reviewers check against the same rules. Forgets everything you said: write instructions and decisions in the GTR instead of leaving them only in the chat, then reread it to check that nothing was missed. Misleads. Guesses stated as fact: check the sources, using official documentation for technical facts, then check that every conclusion gives its evidence and the scope of what was checked. Swayed by leading questions: check people's claims against the sources, too, and give the same answer as long as the evidence is the same. Invents bugs to fix: prove the bug with the spec or a reproduction, or leave the code alone, then check that tests weren't rewritten to match the code. Faked or too-easy tests: set the expected results from the spec first, failure cases included, then confirm the tests fail before the change, pass after it, and fail again when the code is broken on purpose. Swallowed exceptions: decide where errors are handled and reported, then force failures and check that the errors surface. Overbuilds. Excessive checks and layers: learn which values can actually occur, build by KISS and YAGNI, and cut what isn't needed, but keep validation of outside input. Ignores existing functions: search every related repository for one to reuse, then check that no near-duplicate was added (DRY). Falls short on quality. Bugs: study similar code and past failures, run all regression tests, and fix bugs with the same cause elsewhere. Security: threat-model each trust boundary, then use SAST, SCA, and tests that the safeguards hold. UX, for screens: identify the users and use cases, then the AI operates the screens end to end to check that they are easy to use. Speed: set a target, then measure and compare under the same conditions. Other providers' AI reviews both the plan and the result (XPR), and the work isn't done while a critical finding is open">
 
 None of this guarantees zero problems. When one slips through, the fix includes something that stops the same cause from coming back.
 
@@ -161,12 +161,12 @@ For a new product whose spec you control, they often are. 3R itself is built on 
 |---|---|---|
 | The spec | The team building it can decide | Customers or other departments decide, and the team can't change it alone |
 | Why it is the way it is | Write what matters in the repository | The reasons are scattered across years of tickets, chat, and history, so trace them before building (GTR) |
-| Review | An AI from the same vendor, or a person | Always an AI from a different company, so that blind spots are less likely to overlap (XPR) |
+| Review | An AI from the same provider, or a person | Always an AI from a different provider, so that blind spots are less likely to overlap (XPR) |
 | People reading code | A person reads and approves it, or reads it when needed | The process doesn't count on it. Even if only 10% needed human eyes, you'd end up reading all of it if you couldn't tell which 10% (ZTR) |
 
 OpenAI has published a case where it [built a product of its own with no hand-written code](https://openai.com/index/harness-engineering/). Human code review was optional, almost all review moved to agents, and people set priorities and validated the results. But the project started from an empty repository, and the article warns against assuming the approach carries over without a similar investment. 3R describes what that investment looks like for teams that don't control the spec alone and have a long history behind them.
 
-Vendor docs naturally center on the vendor's own AI. How to combine AIs from different companies is up to you. Tools to connect them exist, such as [OpenAI's plugin for getting a Codex review from Claude Code](https://github.com/openai/codex-plugin-cc). 3R defines the process: when to ask, what to hand over, and when to stop.
+Vendor docs naturally center on the vendor's own AI. How to combine AIs from different providers is up to you. Tools to connect them exist, such as [OpenAI's plugin for getting a Codex review from Claude Code](https://github.com/openai/codex-plugin-cc). 3R defines the process: when to ask, what to hand over, and when to stop.
 
 [When the spec isn't yours to decide →](docs/01-overview.md#when-the-spec-isnt-yours-to-decide)
 
@@ -176,7 +176,7 @@ Vendor docs naturally center on the vendor's own AI. How to combine AIs from dif
 |---|---|
 | [1. Overview](docs/01-overview.md) | Why people don't need to read the code, what a PR is for, what a harness is, why you fix it every day, which design principles to name, which decisions stay with people, how to run many tasks without waiting, how lead agents coordinate, how to check delegated work, and what changes when the spec isn't yours to decide |
 | [2. GTR: the task record](docs/02-gtr.md) | Grounding sources, required sections, the review log, and the GTR View |
-| [3. XPR: working with AI from other companies](docs/03-xpr.md) | When to consult, cross-check, and review; what to hand over; when to stop; and what must never be sent to another provider |
+| [3. XPR: working with AI from other providers](docs/03-xpr.md) | When to consult, cross-check, and review; what to hand over; when to stop; and what must never be sent to another provider |
 | [4. ZTR: hands off](docs/04-ztr.md) | Why people don't touch the artifacts, the tools, or the reviewer agents, and why requests go only to the lead agent. How to make what people see quick to judge. How the AI runs a database from creation to disposal |
 | [5. Writing, enforcing, and measuring rules](docs/05-rules.md) | Why an instruction file alone isn't enough, a map of the skills and hooks to build, one source of rules for every AI, where each rule lives, enforcing rules with guardrails, and measuring whether they work |
 | [6. Getting started](docs/06-getting-started.md) | What to set up first, what to add later, and what each CLI offers |

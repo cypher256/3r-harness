@@ -11,13 +11,13 @@ You set up just one thing: your first AI, the lead agent. It sets up the rest. Y
 | What | Set up by | Examples and notes |
 |---|---|---|
 | A CLI for the lead agent | You | Claude Code, Codex CLI, or Gemini CLI / Antigravity CLI (pick one) |
-| CLIs for one or two reviewer agents from other companies | AI | If Claude leads: Codex CLI and Gemini CLI / Antigravity CLI |
+| CLIs for one or two reviewer agents from other providers | AI | If Claude leads: Codex CLI and Gemini CLI / Antigravity CLI |
 | A folder for GTRs (task records) | AI | By default, in the same repository as the code. For other choices, see [Key principles](02-gtr.md#key-principles) |
 | git | AI | To keep a history of the harness (rules, skills, guardrails) |
 
 The lead agent must be able to call the reviewer CLIs non-interactively: pass the request as an argument or a file, and get the answer back.
 
-During setup, you only make decisions and handle what the AI can't. Decide up front what may be sent to other companies' AI (see [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely)). The AI can't, for example, install something your organization's policy blocks or complete a sign-in that needs you to verify your identity. If something is blocked, the AI shouldn't work around it; have it tell you exactly what you need to do. Some agents can even complete a subscription sign-up once you've approved the terms and cost. How far the AI can go depends on the agent and your organization.
+During setup, you only make decisions and handle what the AI can't. Decide up front what may be sent to other providers' AI (see [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely)). The AI can't, for example, install something your organization's policy blocks or complete a sign-in that needs you to verify your identity. If something is blocked, the AI shouldn't work around it; have it tell you exactly what you need to do. Some agents can even complete a subscription sign-up once you've approved the terms and cost. How far the AI can go depends on the agent and your organization.
 
 ## Record where your sources are first
 
@@ -63,12 +63,12 @@ Start with a foundation you can build on. It doesn't have to be perfect, but it 
 
 | What the foundation needs | Where |
 |---|---|
-| How every task runs: write a GTR first ([chapter 2](02-gtr.md)), ask AI from other companies for a consultation before hard-to-reverse decisions, a cross-check before answering, and a review of the finished work ([chapter 3](03-xpr.md)), and keep people hands-off ([chapter 4](04-ztr.md)) | Instruction file |
+| How every task runs: write a GTR first ([chapter 2](02-gtr.md)), ask AI from other providers for a consultation before hard-to-reverse decisions, a cross-check before answering, and a review of the finished work ([chapter 3](03-xpr.md)), and keep people hands-off ([chapter 4](04-ztr.md)) | Instruction file |
 | The rule to check every source, and the list of sources (see [Record where your sources are first](#record-where-your-sources-are-first)) | Instruction file |
-| Who decides what, what may be sent to other companies' AI, and which actions need a person's approval | Instruction file |
+| Who decides what, what may be sent to other providers' AI, and which actions need a person's approval | Instruction file |
 | How to write a GTR (required sections and the review log) | Skill |
 | How to read the sources (those that need a command or a search) | Skill |
-| How to ask AI from other companies for consultations, cross-checks, and reviews (the command to call them, what to hand over, when to stop reviewing) | Skill |
+| How to ask AI from other providers for consultations, cross-checks, and reviews (the command to call them, what to hand over, when to stop reviewing) | Skill |
 | A safeguard that sends the AI back when it states a conclusion with sources left unchecked | Hook |
 | A safeguard that blocks writing code until the task has a GTR | Hook |
 
@@ -78,10 +78,10 @@ Have the lead agent decide up front how the hook knows which GTR belongs to the 
 
 If you run the agent without permission prompts, also have it build the hooks that block dangerous actions from the start (see [Don't make a person approve every action](05-rules.md#dont-make-a-person-approve-every-action)).
 
-Follow these steps in order. Building a harness is a task too, so it runs the way every later task will. There are no skills yet, so the lead agent follows chapters 2 and 3 directly for how to write the GTR and how to work with AI from other companies.
+Follow these steps in order. Building a harness is a task too, so it runs the way every later task will. There are no skills yet, so the lead agent follows chapters 2 and 3 directly for how to write the GTR and how to work with AI from other providers.
 
 1. Have the lead agent read chapters 2 to 5, then ask: "Build the foundation with the CLIs we have here."
-2. The lead agent sets up its share of [What you need](#what-you-need). You decide what may be sent to other companies' AI. Until you do, nothing goes to the reviewer agents.
+2. The lead agent sets up its share of [What you need](#what-you-need). You decide what may be sent to other providers' AI. Until you do, nothing goes to the reviewer agents.
 3. The lead agent gathers the locations of your sources and shows you the list (see the section above).
 4. It consults the reviewer agents on the approach, writes the plan for the foundation in a GTR, and revises it through review (XPR).
 5. If the GTR has open questions, answer them in chat, then let it build. You don't read the resulting rules (see [chapter 5](05-rules.md)). For every hook, have it also write tests for both what should be blocked (such as when the only GTRs belong to other tasks, both finished and still open) and what should pass. Writing them isn't enough: have it run them all and confirm that the hook blocks and passes as expected before you rely on it.
