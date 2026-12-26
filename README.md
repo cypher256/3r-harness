@@ -26,7 +26,7 @@ The goal of 3R is for one person to do the work of 100. Three things make that p
 
 You judge the plan, not the code. AI writes the plan first, with the facts it found and the reasons behind each decision. You decide whether it's right for the system as a whole. After that, AI from another provider checks the code and its tests against the plan, and the lead agent fixes whatever doesn't match before the merge.
 
-In records from projects run this way, **2%** of AI-built tasks had a bug that turned up after the merge because the code didn't match the plan. Each time, the lead agent adds a guardrail against the same mistake. Working toward zero such bugs is part of the methodology.
+In records from projects run this way, **2%** of AI-built tasks had a bug that turned up after the merge because the code didn't match the plan. Each time, the lead agent adds a safeguard against the same mistake to the harness, bringing the rate closer to 0%.
 
 What if the plan itself is wrong? That gets caught before anything is built: the lead agent checks every source, AI from other providers reviews the plan, and you judge it. Even so, building always turns up something the plan missed. When that happens, the lead agent goes back to the sources and updates the plan along with the code.
 
@@ -68,7 +68,7 @@ AI does all of this work. When a check doesn't apply to a change, it writes down
 
 3R covers your share of the work. Within your share, AI does the writing, the fixing, and the merging. Merging here means merging into the branch you work from, which is separate from releasing to production. How large your share is depends on the project.
 
-Normally, you step in when you ask and when you judge the plan. For a tool where a failure affects only you, asking can be enough. In between, the lead agent asks you only when the AIs can't settle something themselves. If a question could wait until after the merge, you answer it then.
+Normally, you step in when you ask and when you judge the plan. For a tool where a failure affects only you, asking can be enough. In between, the lead agent asks you only when the AIs can't settle something themselves, or when something you decided would have to change. If a question could wait until after the merge, you answer it then.
 
 If your share includes production, you also set the conditions for a release in advance, such as who approves it. Approving a release doesn't mean approving the code. The approver looks at the spec, such as features and screens, and at how the system actually behaves. In 3R, nobody reads the code, and that includes the approver.
 

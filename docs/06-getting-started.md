@@ -6,7 +6,7 @@ You don't have to build all of this at once. Some parts go in from the start, an
 
 ## What you need
 
-You set up just one thing: your first AI, the lead agent. It sets up the rest. You also tell it where to find any sources it can't locate on its own (see [Record where your sources are first](#record-where-your-sources-are-first)). Ask it to read this chapter and get everything ready. It handles the installs, the configuration, and any steps in the browser.
+You set up just one thing: your first AI, the lead agent. It sets up the rest. You also tell it where to find any sources it can't locate on its own (see [Record where your sources are first](#record-where-your-sources-are-first)). Paste the prompt from the [Quick start](../README.md#quick-start-have-your-ai-build-your-3r-harness) in the README, and the lead agent handles the installs, the configuration, and any steps in the browser.
 
 | What | Set up by | Examples and notes |
 |---|---|---|
@@ -17,7 +17,13 @@ You set up just one thing: your first AI, the lead agent. It sets up the rest. Y
 
 The lead agent must be able to call the reviewer CLIs non-interactively: pass the request as an argument or a file, and get the answer back.
 
-During setup, you only make decisions and handle what the AI can't. Decide up front what may be sent to other providers' AI (see [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely)). The AI can't, for example, install something your organization's policy blocks or complete a sign-in that needs you to verify your identity. If something is blocked, the AI shouldn't work around it; have it tell you exactly what you need to do. Some agents can even complete a subscription sign-up once you've approved the terms and cost. How far the AI can go depends on the agent and your organization.
+During setup, you only make decisions and handle what the AI can't.
+
+- **What to decide up front**: What may be sent to other providers' AI (see [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely)).
+- **What the AI can't do**: For example, install something your organization's policy blocks, or complete a sign-in that needs you to verify your identity. If something is blocked, the AI shouldn't work around it; have it tell you exactly what you need to do.
+- **Subscription sign-ups**: Some agents can complete one once you've approved the terms and cost.
+
+How far the AI can go depends on the agent and your organization.
 
 ## Record where your sources are first
 
@@ -35,7 +41,7 @@ The AI can't check a [source](02-gtr.md#grounding-sources) it doesn't know about
 | How to read each one (commands, how to search) | Skill | "How to search chat by keyword and date range" |
 | A safeguard against reaching a conclusion with sources left unchecked | Guardrail (hook) | "If a reply or GTR states a conclusion but is missing the result (checked, nothing found, or couldn't access) for any source on the list, send it back" |
 
-Have the lead agent build this hook from the start, because "check every source" is the rule AI breaks most easily. It tends to stop looking once an answer comes into view. The hook can only tell whether a result was written down, not whether the AI really looked. So keep the written rule too, and have XPR check it.
+Have the lead agent build this hook from the start, because "check every source" is the rule AI breaks most easily (see [Deliver rules at the moment of use](05-rules.md#deliver-rules-at-the-moment-of-use)). The hook can only tell whether a result was written down, not whether the AI really looked. So keep the written rule too, and have XPR check it.
 
 Locations go in the instruction file because it's loaded every session. In memory, the content might never be read (see [What goes where](05-rules.md#what-goes-where)). This table settles what goes where; leave file names and format to the AI, since they depend on the CLI.
 
@@ -43,7 +49,7 @@ Later, when a new source appears or a gap comes to light, the lead agent adds it
 
 ## The order
 
-<img src="images/steps.svg" alt="Start by having the AI record where your sources are and by adopting GTR, XPR, and ZTR, which you can begin just by asking in plain words. Once you're used to it, add one source of rules and decide where rules live. When you notice mistakes, enforce rules with guardrails. Once the rules pile up, measure whether they work. Keep adding as you go. You ask, and the AI builds it">
+<img src="images/steps.svg" alt="Start by having the AI record where your sources are and by adopting GTR, XPR, and ZTR, with two hooks to enforce them. Once you're used to it, add one source of rules and decide where rules live. When you notice mistakes, enforce rules with guardrails. Once the rules pile up, measure whether they work. Keep adding as you go. You ask, and the AI builds it">
 
 | What to add | Why |
 |---|---|
@@ -65,7 +71,7 @@ Start with a foundation you can build on. It doesn't have to be perfect, but it 
 |---|---|
 | How every task runs: write a GTR first and keep it up to date while building ([chapter 2](02-gtr.md)); consult reviewer agents from other providers before hard-to-reverse decisions, cross-check answers with them, and have them review the finished work ([chapter 3](03-xpr.md)); let only AI write and fix ([chapter 4](04-ztr.md)); and have lead agents coordinate when tasks run side by side (see [Lead agents coordinate with each other](01-overview.md#lead-agents-coordinate-with-each-other)) | Instruction file |
 | The rule to check every source, and the list of sources (see [Record where your sources are first](#record-where-your-sources-are-first)) | Instruction file |
-| Your share of the work, the conditions for a production release, who decides what, what may be sent to other providers' AI, and which actions need a person's approval | Instruction file |
+| Your share of the work (how far to go by default), the conditions for a production release, who decides what, what may be sent to other providers' AI, and which actions need a person's approval | Instruction file |
 | How to write a GTR (which sections to use, what to add and when, and the review log). Start from the examples in chapter 2 and adapt them as you go | Skill |
 | How to read the sources (those that need a command or a search) | Skill |
 | How to ask AI from other providers for consultations, cross-checks, and reviews (the command to call them, what to hand over, when to stop reviewing) | Skill |
@@ -81,11 +87,11 @@ If you run the agent without permission prompts, also have it build the hooks th
 
 Follow these steps in order. Building a harness is a task too, so it runs the way every later task will. There are no skills yet, so the lead agent follows chapters 2 and 3 directly for how to write the GTR and how to work with AI from other providers.
 
-1. Have the lead agent read chapters 1 to 5, then ask: "Build the foundation with the CLIs we have here."
+1. Use the prompt from the [Quick start](../README.md#quick-start-have-your-ai-build-your-3r-harness) in the README. After this chapter, the lead agent reads chapters 1 to 5 as well.
 2. The lead agent sets up its share of [What you need](#what-you-need). You decide what may be sent to other providers' AI. Until you do, nothing goes to the reviewer agents.
 3. The lead agent gathers the locations of your sources and shows you the list (see the section above).
 4. It consults the reviewer agents on the approach, writes the plan for the foundation in a GTR, and revises it through review (XPR).
-5. If the GTR has open questions, answer them in chat, then let it build. You don't read the resulting rules (see [chapter 5](05-rules.md)). For every hook, have it also write tests for both what should be blocked (such as when the only GTRs belong to other tasks, both finished and still open) and what should pass. Writing them isn't enough: have it run them all and confirm that the hook blocks and passes as expected before you rely on it.
+5. Check that the GTR matches your intent, and answer any open questions in chat. Once it does, tell the lead agent to build. You don't read the resulting rules (see [chapter 5](05-rules.md)). For every hook, have it also write tests for both what should be blocked (such as when the only GTRs belong to other tasks, both finished and still open) and what should pass. Writing them isn't enough: have it run them all and confirm that the hook blocks and passes as expected before you rely on it.
 6. Open a new session and test it with one small task. The session that built the foundation already knows what's in it, so it can't be the test. If the new one checks the list of sources, writes a GTR before any code, and shows it to the reviewers without being told how, the foundation works. If not, tell the lead agent and have it fix the harness.
 
 ### Add to it as you use it
@@ -105,7 +111,7 @@ These docs leave out CLI-specific syntax, such as hook event names, how to block
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | GEMINI.md (can be configured to read AGENTS.md as well) | Hooks, skills, subagents |
 
 - On the free tier and on Google AI Pro and Ultra, Google has [moved Gemini CLI users to Antigravity CLI](https://github.com/google-gemini/gemini-cli), so use [Antigravity CLI](https://antigravity.google/docs) there. Gemini CLI remains available for enterprise licenses and paid API keys. The entries for Gemini CLI in these docs come from its own documentation, so check the Antigravity documentation for the differences.
-- Claude Code, Codex CLI, and Gemini CLI all have hooks that run before and after tool use and at the end of a turn, skills that are read on demand, and subagents for delegating part of the work to an agent with its own context. Event names and ways to block differ between CLIs and change between versions, so have your agent read the current documentation before building.
+- Claude Code, Codex CLI, and Gemini CLI all have hooks that run before and after tool use and at the end of a turn, skills that are read on demand, and subagents for delegating part of the work to an agent with its own context.
 - Share the content of the rules, but have the lead agent build guardrails and skills separately with each CLI's own features. Don't expect them to behave the same everywhere.
 - Hooks are not a last line of defense. ([The Codex CLI hooks documentation](https://developers.openai.com/codex/hooks) also says that hooks are not a complete enforcement boundary.) That's why the written rules stay (see [Keep the written rule even with a guardrail](05-rules.md#keep-the-written-rule-even-with-a-guardrail)).
 

@@ -10,8 +10,8 @@ People never touch the artifacts, and no fix is too small to count. This doesn't
 |---|---|---|
 | Artifacts | Code, tests, configuration, design docs, the harness itself (rules, skills, guardrails), the [GTR](02-gtr.md) (task record) and GTR View (HTML diagrams), and the text and comments of tickets and PRs | Only the lead agent |
 | Instructions and decisions | Scope, direction, answers to open questions | A person tells the lead agent in chat. The lead agent writes them into the GTR, and the person reads it only to check it against their intent and answer open questions |
-| Approvals | Production releases (when the conditions call for a person's approval), any change that loosens the AI's permissions or a quality or approval gate, and any change to who decides what | A person, who only approves and doesn't edit the artifact. For a release, they look at the spec and the behavior, not the code |
-| Messages from stakeholders | Replies from customers or users, acceptance test results | The person who receives them passes them to the lead agent word for word. The lead agent copies them unedited into the ticket and the GTR, masking only personal data (names, contact details, ID numbers, and so on). It also writes the summary, the reply, and the design doc updates |
+| Approvals | Production releases (when the conditions call for a person's approval), any change that loosens the AI's permissions, a quality or approval gate, or the conditions for a production release, and any change to who decides what | A person, who only approves and doesn't edit the artifact. For a release, they look at the spec and the behavior, not the code |
+| Messages from stakeholders | Replies from customers or users, acceptance test results | The person who receives them passes them to the lead agent word for word. The lead agent copies them unedited into the ticket and the GTR, masking only personal data (names are replaced with roles, such as "the customer's contact"). It also writes the summary, the reply, and the design doc updates |
 
 <img src="images/ztr.svg" alt="The human gives instructions and decisions to the lead agent in chat, reads the GTR it writes only to check it against their intent and answer open questions, and never works directly with the reviewer agents or the tools. The lead agent (for example, Claude) calls the reviewer agents (for example, GPT and Gemini) and operates the editor, browser, git, database, tickets, and CI/CD">
 
@@ -52,7 +52,7 @@ Once people stop touching the work, what's left for them is judgment. Hand them 
 
 | What | What the AI does | Where the line is |
 |---|---|---|
-| GTR | Keeps it up to date: researched facts, instructions and decisions, reports, consultations and cross-checks that shaped the work, review results, problems and how they were solved, and the summary of results | People read it only to check it against their intent and answer open questions. If something needs changing, they tell the lead agent in chat |
+| GTR | Keeps it up to date: researched facts, instructions and decisions, reports, consultations and cross-checks that shaped the work, review results, problems and how they were solved, and the summary of results | People only read it. If something needs changing, they tell the lead agent in chat |
 | Reviewer agents | The lead agent calls them to consult, cross-check, and review ([XPR](03-xpr.md)) | People don't prompt them directly, and don't act on their findings themselves. The lead agent decides which answers and findings to accept. Only what it can't settle goes into the GTR for a person to decide |
 | Editor and terminal | Reads and writes files, starts the app, runs APIs and batch jobs to check them | — |
 | Browser | Opens the pages it built, uses them, and checks screenshots | — |
@@ -67,6 +67,8 @@ This isn't "the AI writes the SQL, and a person runs it and checks the results."
 
 <img src="images/db.svg" alt="In a local development database, on the machine where the AI runs and shared with nobody, the AI does four things. It builds the schemas, tables, indexes, and permissions from the DDL. It generates data, hundreds of millions of rows if needed. It measures the current design and each option under the same conditions, going back to the build step for the next option. When it is done, it throws everything away. The conditions, numbers, and chosen option go into the GTR. People never build or touch the database. Shared development databases, staging, and production are never used this way">
 
+The AI builds the database from the DDL, generates data (hundreds of millions of rows if needed), measures the current design and each option under the same conditions, and deletes the database when it's done. The conditions, the numbers, and the chosen option go into the GTR.
+
 - When a table or index definition changes, the AI updates the ER diagram and the DDL as well.
 - Performance is compared on generated data, at close to production volume. With too few rows, every option can look fast and the difference may not show.
 - Only a local database that nobody else uses can be built and thrown away freely. Rebuilding a shared one, even for development, stops other people's work. Before it builds anything, and again before it deletes anything, the AI confirms that it is connected to the local database. If it can't confirm that, it does nothing.
@@ -79,7 +81,6 @@ This isn't "the AI writes the SQL, and a person runs it and checks the results."
 | Reviewer agent | Returns opinions and findings when the lead agent consults it, cross-checks with it, or asks for a review. Never edits files | The lead agent |
 | Human | Sets scope and direction, and approves | — |
 
-- People talk only to the lead agent. The lead agent directs the reviewers and decides what to do with their answers and findings.
 - With several points of contact, a person has to direct each AI and reconcile their conflicting findings, and becomes the bottleneck. With one, all that is left for the person is direction and decisions.
 - "One" means one per task. When several tasks run at once, each has its own lead agent, and the lead agents handle the coordination (see [Lead agents coordinate with each other](01-overview.md#lead-agents-coordinate-with-each-other)).
 - Claude, GPT, or Gemini can be the lead agent; switch as the models change. The roles are fixed. Who fills them isn't.

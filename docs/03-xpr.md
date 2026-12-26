@@ -4,7 +4,13 @@
 
 <img src="images/overview.svg" alt="Cross-provider orchestration. The human gives instructions and decisions only to the lead agent (for example, Anthropic's Claude), a cross-provider orchestrator, through chat, and reads the GTR, the task record the lead agent writes, only to check it against their intent and answer open questions. The lead agent consults reviewer agents from other providers (for example, OpenAI's GPT and Google's Gemini) before starting, cross-checks answers with them, and has them review finished work and anything about to be published or sent. It decides which findings to accept (XPR). The human never works directly with the reviewer agents or the tools (ZTR). The AI names are examples; substitute your own.">
 
-In XPR, AI from other providers finds what the lead agent missed. This way of working is called **cross-provider orchestration**: the lead agent builds the work itself and calls on other providers' AI for consultations, cross-checks, and reviews. That makes the lead agent a cross-provider orchestrator. The lead agent always reviews its own finished work and fixes it before showing it to them, then verifies each finding and decides whether to accept it. XPR is more than reviewing finished work. "Review" here covers every kind of second look by another provider's AI, including consultations and cross-checks, and the AI that does it is called a reviewer agent throughout. The lead agent turns to reviewer agents before starting, before answering, when work is finished, and before anything is published or sent (see [When to ask](#when-to-ask)). The diagram shows the review loop.
+In XPR, AI from other providers finds what the lead agent missed. This way of working is called **cross-provider orchestration**: the lead agent builds the work itself and calls on other providers' AI for consultations, cross-checks, and reviews. That makes the lead agent a cross-provider orchestrator.
+
+- **What it asks for**: Consultations before starting, cross-checks before answering, and reviews when work is finished and before anything is published or sent (see [When to ask](#when-to-ask)). "Review" in the name covers all of these, and the AI that does them is always called a reviewer agent.
+- **Before showing its work**: The lead agent always reviews and fixes it first.
+- **Which findings to accept**: The lead agent verifies each finding and decides.
+
+The diagram shows the review loop.
 
 <img src="images/xpr.svg" alt="The lead agent (for example, Claude) builds something and reviews it itself, then shows the same version to reviewer agents from other providers (for example, GPT and Gemini) in parallel. It verifies each finding, decides whether to accept it, and makes fixes. It also decides whether another round is needed, repeats until no further round is needed, and then pushes. No human takes part in this loop; only the lead agent and the reviewer agents do">
 
@@ -25,7 +31,7 @@ In records from projects run this way, 100% of tasks that had been through self-
 
 Whenever one of these moments comes up, the lead agent asks. Every time. Making the request, acting on what comes back, and keeping the log are all the lead agent's work, not a person's.
 
-<img src="images/when.svg" alt="When building: after the request, consult before starting, review when the work is finished, and review again before anything is pushed, posted, or sent. When answering: cross-check before writing the answer to a question. The cross-check is sent in the background before the lead agent starts thinking. The text of an outgoing reply also gets the review before it is sent. Consultations, cross-checks, and reviews all go to AI from other providers (the reviewer agents). AI does everything except the request and the question">
+<img src="images/when.svg" alt="When building: after the request, consult before starting, review when the work is finished, and review outgoing text, such as PR descriptions and comments, before anything is pushed, posted, or sent. When answering: cross-check before writing the answer to a question. The cross-check is sent in the background before the lead agent starts thinking. The text of an outgoing reply also gets the review before it is sent. Consultations, cross-checks, and reviews all go to AI from other providers (the reviewer agents). AI does everything except the request and the question">
 
 These are the typical moments.
 
@@ -37,7 +43,9 @@ These are the typical moments.
 | Before posting or sending (ticket text, comments, PR descriptions, chat messages) | Review | The text itself, even if it's short and even if it's urgent. Never post first and review later |
 
 - "It's small" and "it's urgent" are not reasons to skip. If you skip the cross-check when rushed, a wrong assumption from a single AI goes straight to a person. Keep the check and remove the wait instead, using quick-answer mode.
-- Quick-answer mode is how to cross-check in a hurry. (1) The lead agent sends the same question in the background before it starts thinking. If your setup can run a reviewer in the background, the two think in parallel and you wait only as long as the slower one takes. (2) It lowers the reviewer's reasoning effort so the answer comes sooner. Which questions deserve this mode depends on you and how you work; treat the table as a starting point. Consultations and reviews for actual work use normal effort.
+- Quick-answer mode is how to cross-check in a hurry. Decide which questions deserve it based on how you work. Consultations and reviews for actual work use normal effort.
+  - The lead agent sends the same question in the background before it starts thinking. The two think in parallel, so you wait only as long as the slower one takes.
+  - It lowers the reviewer's reasoning effort so the answer comes sooner.
 - Consultations and cross-checks take one pass. The reviewer's answer is still a hypothesis: the lead agent checks it against primary sources before accepting it. If one of them shaped the work, note who was asked and what was accepted next to the decision in the GTR (for a change, in the approach section). This is separate from the log of review rounds.
 - The unit of review is a coherent piece of work, the same unit a [GTR](02-gtr.md) covers: building one feature or service, changing one feature, fixing one bug. Don't review file by file. Split it only where later work builds on a decision and a mistake would be expensive to undo.
 - The sections from "Running a round" to "The log" cover what happens inside each "Review" box in the diagram above.
@@ -46,21 +54,29 @@ These are the typical moments.
 
 <img src="images/round.svg" alt="What happens inside each Review box in the When to ask diagram. 1. Send the request (it asks for findings only, no edits, with the severity, evidence, and a fix for each, and lists what to look for and past rejections), the full diff (with the GTR, for an implementation), and the full text (usually a few representative files; everything after restructuring and in the last round). 2. The reviewer agents, GPT and Gemini, read in parallel in the background. 3. The lead agent verifies each finding and accepts or rejects it. 4. If there is a critical finding, or a major one affecting behavior or the spec was accepted, fix, self-review, and run another round. If such a major finding was rejected with evidence logged, or only small fixes were made, it is OK to stop. 5. Log every round at the end of the GTR">
 
-- The diagram shows two reviewers, but one, or three or more, works the same way.
+- Every reviewer reads the same version, in parallel and in the background, while the lead agent does other work. The diagram shows two reviewers, but one, or three or more, works the same way.
 - The lead agent always runs reviewers on the latest model, for consultations and cross-checks too. It updates the CLI before each call, and no model version is hard-coded in the instructions: it picks the provider's newest model in the tier in use, such as the fast one or the deep-reasoning one. If you pin a version, an outdated model keeps reviewing until someone notices that a newer one has been released.
-- Ask for a severity of critical, major, or minor. What to look for includes incorrect behavior, security holes, and over- or under-engineering (see [Quality sections](02-gtr.md#quality-sections)). Include findings rejected in earlier rounds so they don't come back.
+- The request asks for findings only, with no edits, and for each finding a severity (critical, major, or minor), the evidence, and a fix. What to look for includes incorrect behavior, security holes, and over- or under-engineering (see [Quality sections](02-gtr.md#quality-sections)). Include findings rejected in earlier rounds so they don't come back.
 - When the implementation is reviewed, send the GTR along with it and have the reviewers check that the code matches it. They also check that anything changed in the GTR during implementation is backed by evidence. When the GTR itself is reviewed, have them check that its facts and decisions are backed by evidence and that nothing was overlooked.
-- A diff alone hides contradictions between what changed and what didn't. Even in an ordinary round, add the full text of a few representative files. After restructuring, and in the last round, send the full text of every changed file. For what must not be sent, see [Sending data to another provider safely](#sending-data-to-another-provider-safely).
+- Send the full diff. But a diff alone hides contradictions between what changed and what didn't. Even in an ordinary round, add the full text of a few representative files. After restructuring, and in the last round, send the full text of every changed file. For what must not be sent, see [Sending data to another provider safely](#sending-data-to-another-provider-safely).
 - For a finding about behavior, the lead agent writes a test, sees whether it really fails, and decides with the spec in hand.
 - If accepting a finding would make this file differ from others that play the same role, the lead agent doesn't change just this one; it opens a separate task that changes them all.
 
 ## Stopping criteria
 
-Step 4 in the diagram above decides whether to go on or stop. A critical finding is one about incorrect behavior, a security hole, or data loss or corruption.
+The findings in a round decide whether to go on or stop. A critical finding is one about incorrect behavior, a security hole, or data loss or corruption.
+
+| Findings in the round | What to do next |
+|---|---|
+| There was a critical finding | Fix, self-review, and run another round |
+| A major finding about behavior or the spec was accepted | Fix, self-review, and run another round |
+| A major finding about behavior or the spec was rejected, and the evidence can be logged | OK to stop |
+| Only small fixes were made, or there were no findings | OK to stop |
 
 - The work isn't done while a critical finding is open. Rejecting a major finding about behavior or the spec takes evidence from a primary source; without it, accept the finding.
 - If the lead agent made fixes after that last full-text round, the same conditions apply.
-- Always review, but scale the number of rounds and the amount of testing to the risk. Data migrations and hard-to-reproduce bugs get more of both. For a small fix, decide up front where to stop (say, one run of the affected tests and one full run at the end), and don't rerun passing tests when neither code nor configuration has changed.
+- Always review, but scale the number of rounds and the amount of testing to the risk. Data migrations and hard-to-reproduce bugs get more of both.
+- For a small fix, decide up front where to stop (say, one run of the affected tests and one full run at the end), and don't rerun passing tests when neither code nor configuration has changed.
 - If critical findings persist round after round, or the reviewers disagree and the lead agent can't settle it, it writes the history and the evidence into the GTR and hands the decision to a person (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)).
 - To save usage: if none of a reviewer's findings were accepted in a round, the lead agent can run the next ones with the other reviewer only and bring the first one back for the last full-text round.
 - If a reviewer hits its usage limit, don't call it again until the limit resets, and use the other one in the meantime. If no reviewer is available, write "not reviewed" in the GTR and don't call the work done.

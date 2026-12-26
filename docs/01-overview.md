@@ -10,29 +10,34 @@ Because three things work together: a record of researched facts ([GTR](02-gtr.m
 
 ### Use human judgment before building, not at the merge
 
-<img src="images/shift.svg" alt="When human judgment is used, compared. When a person looks at the merge, the human asks, the AI plans, builds, and reviews, and then the human reads the code before it is merged. A gap in the plan surfaces after the code is built, so the work starts over from the plan. With 3R, the human asks, the AI writes the GTR, and the human judges the whole; if it is off, the GTR is rewritten. After that, the AI builds, AI finds and fixes code errors through XPR, and the merge is automatic">
+<img src="images/shift.svg" alt="When human judgment is used, compared. When a person looks at the merge, the human asks, the AI plans, builds, and reviews, and then the human reads the code before it is merged. A gap in the plan surfaces after the code is built, so the work starts over from the plan. With 3R, the human asks, the AI writes the GTR, and the human judges the whole; if it is off, the GTR is rewritten. After that, the AI builds while keeping the GTR up to date, AI finds and fixes code errors through XPR, and the merge is automatic">
 
-What happens between the merge and the production release, and who approves it, depends on the project (see [Keep human decisions to a minimum](#keep-human-decisions-to-a-minimum)). And none of this means that the AI writes code without mistakes. Once the GTR settles what to build, what's left afterward is mostly code that doesn't match the GTR. That can be found by checking the code against the GTR, so XPR catches it and the lead agent fixes it before the merge, without a person reading the code. AI writes the tests too, so XPR reviews them along with the code. In records from projects run this way, a bug where the code didn't match the GTR was found after the merge in 2% of the tasks AI built (see [Results so far](../README.md#results-so-far)).
+None of this means that the AI writes code without mistakes. People don't need to read the code because there is a way to catch each kind of mistake.
 
-A mistake in the GTR itself is a separate problem. Checking the code against the GTR won't reveal it, so the sources, XPR, and the person's check have to stop it before building. If the lead agent notices one while building, it goes back to the sources and corrects both the GTR and the code (see [Keep the GTR up to date while building](02-gtr.md#keep-the-gtr-up-to-date-while-building)). If one still gets through, fix the harness so it doesn't happen again (see [Fix the harness every day](05-rules.md#fix-the-harness-every-day)).
+| Mistake | How it's caught and fixed | If one gets through |
+|---|---|---|
+| The code doesn't match the GTR (mistakes in the tests included) | Checking the code against the GTR reveals it. XPR catches it, and the lead agent fixes it before the merge | It happened in 2% of the tasks done by AI (see [Results so far](../README.md#results-so-far)). Fix it, and fix the harness too (see [Fix the harness every day](05-rules.md#fix-the-harness-every-day)) |
+| The GTR itself is wrong | Checking the code won't reveal it. The sources, XPR, and the person's check stop it before building. If the lead agent notices it while building, it goes back to the sources and corrects both the GTR and the code (see [Keep the GTR up to date while building](02-gtr.md#keep-the-gtr-up-to-date-while-building)) | Fix the harness so it doesn't happen again (same as above) |
+
+What happens between the merge and the production release, and who approves it, depends on the project (see [Keep human decisions to a minimum](#keep-human-decisions-to-a-minimum)).
 
 ### What changes is not just when people look, but what they look at
 
 This isn't the same check moved earlier. What people look at changes from the code to decisions about the system as a whole.
 
-<img src="images/lens.svg" alt="What people look at, compared. Before: once the code is written, reviews for many tasks all land on one go-to senior engineer, who has no time left. How they search the sources, and how deep, varies. They work from the code diff and the design docs. Of what goes in design docs, the spec and scope are there, but structure and data, performance, and security are often covered system-wide at best, not per task. What senior engineers think about (who decided, when, and why; rejected options and why; impact on distant parts; the same cause elsewhere; past failures and prevention; product scale and usage) is only in their heads. People hunt for bugs, fill the gaps from memory, judge the whole, and fix the code by hand, so quality depends on who reviews and how busy they are. With 3R: before any code is written, each task has its own lead agent, which researches every source every time and writes a GTR that is reviewed through XPR. The lead agents coordinate with each other. Both groups of items are always there, for every task. People judge whether this is right for the system, and AI fixes the GTR to match their decisions. Then AI writes the code, tests, and design docs from the GTR. Last, AI judges the code against the GTR through XPR and fixes the code; people never touch the code (ZTR). Every task gets the same items, every time">
+<img src="images/lens.svg" alt="What people look at, compared. Before: once the code is written, reviews for many tasks all land on one go-to senior engineer, who has no time left. How they search the sources, and how deep, varies. They work from the code diff and the design docs. Of what goes in design docs, the spec and scope are there, but structure and data, performance, and security are often covered system-wide at best, not per task. What senior engineers think about (who decided, when, and why; rejected options and why; impact on distant parts; the same cause elsewhere; past failures and prevention; product scale and usage) is only in their heads. People hunt for bugs, fill the gaps from memory, judge the whole, and fix the code by hand, so quality depends on who reviews and how busy they are. With 3R: before any code is written, each task has its own lead agent, which researches every source every time and writes a GTR that is reviewed through XPR. The lead agents coordinate with each other. Both groups of items are always there, for every task. People judge whether this is right for the system, and AI fixes the GTR to match their decisions. Then AI writes the code, tests, and design docs from the GTR, and updates the GTR as gaps turn up. Last, AI judges the code against the GTR through XPR and fixes the code; people never touch the code (ZTR). Every task gets the same items, every time">
 
 - People used to read code at the merge because there weren't enough other ways to stop bugs. While they were at it, they also had to work out from the code whatever the design docs left out.
 - Structure, performance, and security can erode through small changes, but there was rarely time to check them on each one. With a GTR, even a small task checks all three in detail every time, and if one doesn't apply, the GTR says why (see [Quality sections](02-gtr.md#quality-sections)).
 - Senior engineers weren't the problem. The difference is how much checking can go into each task. No one, however good, can go through every source on every task. AI can be added for each task, so it can go through everything each time and have another provider's AI review the result.
-- A diff shows only what was built. What nobody thought of isn't in it, so careful reading alone rarely reveals a gap. A GTR has a fixed set of items, so gaps are easier to notice.
+- A diff shows only what was built. What nobody thought of isn't in it, so careful reading alone rarely reveals a gap. With a GTR, what to check is decided in advance, so gaps are easier to notice.
 - Before there is any code, a system-level problem can be fixed by rewriting the GTR.
 
 For how a GTR differs from design docs, see [Beyond design docs, SDD, and ADRs](02-gtr.md#beyond-design-docs-sdd-and-adrs).
 
 ### Why more checking doesn't wear people out
 
-If AI just does more, there is more to read, and people burn out on reviews. That doesn't happen here because the sources, XPR, and ZTR each take some of the load off people, and all of them are connected.
+If AI just does more, there is more to read, and people burn out on reviews. That doesn't happen here. Researching the sources means people are asked less often, XPR reduces what they have to look at, and with ZTR they stop reading code. Decisions and reasons build up in GTRs and become sources for the next task.
 
 <img src="images/chain.svg" alt="AI does far more, so more gets built and more gets checked. If people review it all, more output means more to read, people wear out, work stalls there, and they miss more. With 3R, AI settles what it can from the sources, so people get fewer questions. AI reviews and fixes through XPR, so people have less to read. People don't read or edit code; they only judge the big picture from the GTR (ZTR). Every decision and reason is kept as GTRs build up, and they become sources for the next task, so even fewer questions reach people">
 
@@ -51,7 +56,7 @@ If code is merged without a person reading it, the PR's job changes too. This is
 
 ## Keep human decisions to a minimum
 
-People become the bottleneck in any task they are part of, so the ideal is no human in the loop (see [One person, many tasks at once](../README.md#one-person-many-tasks-at-once)). People don't read the code. For now they step in only at the points below, where a human decision is needed, and the list is meant to shrink over time. This is one way to place the human in human-in-the-loop (HITL). Even when a question seems to need a person, the agent researches it first (see [Sorting open questions](02-gtr.md#sorting-open-questions)).
+People become the bottleneck in any task they are part of, so the ideal is no human in the loop. People don't read the code. For now they step in only at the points below, where a human decision is needed, and the list is meant to shrink over time. This is one way to place the human in human-in-the-loop (HITL). Even when a question seems to need a person, the agent researches it first (see [Sorting open questions](02-gtr.md#sorting-open-questions)). A few other decisions come up only when you build the harness, such as what may be sent to other providers' AI (see [chapter 6](06-getting-started.md)).
 
 | Decision | Why a person makes it |
 |---|---|
@@ -68,9 +73,11 @@ When people make a request, judge a plan, or approve a release, they are checkin
 
 3R covers your share of the work. However large that share is, you work the same way within it.
 
-- **Part of a large system**: Your share might end at the merge into the development branch. Integration testing, system testing, acceptance testing, and the release decision then follow your organization's process.
-- **A service you take all the way to production**: A person sets the conditions for a release first, and the lead agent follows them. Whoever approves a release looks at the spec, such as features and screens, and at how the system actually behaves, not at the code. If the rules call for approval by someone other than the person who requested the work, or for separation of duties, those are part of the conditions.
-- **A tool where a failure affects only you**: You can just ask, and let AI judge the plan and release to production, too. In that case, only the sources and XPR stand between a mistake in the plan and the result.
+| Example | Judging the plan | After the merge |
+|---|---|---|
+| A tool where a failure affects only you | AI can do it. In that case, only the sources and XPR can catch a mistake in the plan | AI can release to production, too |
+| A service you take all the way to production | A person does it | A person sets the conditions for a release first, and the lead agent follows them. Whoever approves a release looks at the spec, such as features and screens, and at how the system actually behaves, not at the code. If the rules call for approval by someone other than the person who requested the work, or for separation of duties, those are part of the conditions |
+| Part of a large system (for example, up to the merge into the development branch) | A person does it | Integration testing, system testing, acceptance testing, and the release decision follow your organization's process |
 
 In every case, loosening the AI's permissions, a gate, or the conditions for a release takes a person's approval. The AI can't do that on its own.
 
@@ -79,7 +86,7 @@ In every case, loosening the AI's permissions, a gate, or the conditions for a r
 Don't let the agent's loop revise the spec when externally visible behavior (UI, APIs, data) needs agreement from someone outside the team: the client in contract work, a product owner or another department for an in-house product, or the developers who depend on a public API.
 
 - What the agent may change on its own is the implementation, the tests, and the internal structure.
-- When a spec needs to change, the AI drafts the question and a person takes it to whoever decides. That person passes the answer to the lead agent word for word. The lead agent copies it unedited into the ticket and the GTR, then updates the code and design docs (see "Messages from stakeholders" in the first table of [chapter 4](04-ztr.md)).
+- When a spec needs to change, the AI drafts the question and a person takes it to whoever decides. That person passes the answer to the lead agent word for word. The lead agent copies it unedited into the ticket and the GTR, masking only personal data, then updates the code and design docs (see "Messages from stakeholders" in the first table of [chapter 4](04-ztr.md)).
 
 ## Never leave anyone waiting
 
@@ -104,7 +111,7 @@ Each lead agent runs in a separate session, so by default it knows nothing about
 
 <img src="images/worktree.svg" alt="Each task gets its own worktree in every repository it touches. The main checkouts of Repo 1 (web UI), Repo 2 (API), and Repo 3 (batch jobs) through Repo 10 (design docs) stay on the target branch, and nobody edits there. Lead A changes 10 repositories for one task, Lead B changes 2, and Lead C changes 1, each in worktrees on its own branch. The leads share what they are doing and decide who does what, in what order. Worktrees are created from the main checkout when a task starts and removed after the merge, when the main checkout is updated">
 
-- Workspaces are kept apart with git worktrees, which let you check out several branches of a repository at once, each in its own directory. In development repositories there are no exceptions: the lead agent uses a worktree even when only one task is running, for a one-line fix, or just to check someone else's PR.
+- Workspaces are kept apart with git worktrees, which let you check out several branches of a repository at once, each in its own directory. Each repository's main checkout stays on the target branch, and nobody edits there. A worktree is created when a task starts and removed after the merge, when the main checkout is updated. In development repositories there are no exceptions: the lead agent uses a worktree even when only one task is running, for a one-line fix, or just to check someone else's PR.
 - One task can span ten repositories. It still has one lead agent and one GTR. Each repository gets its own PR, and the ones other repositories depend on are merged first.
 - Other lead agents' changes land on the target branch while a task is in progress. Right before pushing and right before merging, the lead agent fetches the latest. If the target has moved, it merges those changes into its own branch and reruns all the tests.
 - When a lead agent finds changes it doesn't recognize, it finds out whose they are before doing anything else. It never deletes or overwrites them.

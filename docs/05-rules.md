@@ -24,7 +24,11 @@ It's easy to think that all you need is a good CLAUDE.md, AGENTS.md, or GEMINI.m
 
 **Enforce what must always happen with guardrails (hooks), and put how to do a job in skills. Keep the instruction file short, with only what every session needs.**
 
-An instruction file is text that the AI reads. On its own it enforces nothing; the AI decides whether to follow it. The longer it gets, the less reliably it's followed, and the less context is left for the work. A common complaint is that the AI "completely ignores" the file or "forgets everything." But even when the AI has read the file, it may not follow it. An AI may even tell you, "I read the rules, but I didn't follow them." Adding stronger wording only makes the file longer. In a long session, the CLI may also replace older messages with a summary, and rules the AI read along the way can get lost. Hooks run outside the conversation, so this doesn't affect them.
+An instruction file is text that the AI reads. On its own it enforces nothing.
+
+- **The AI decides whether to follow it.** A common complaint is that the AI "completely ignores" the file or "forgets everything." But even when the AI has read the file, it may not follow it. An AI may even tell you, "I read the rules, but I didn't follow them."
+- **The longer the file gets, the less reliably it's followed.** It also leaves less context for the work. Adding stronger wording only makes the file longer.
+- **Rules get lost in a long session.** The CLI may replace older messages with a summary, and rules the AI read along the way can disappear. Hooks run outside the conversation, so this doesn't affect them.
 
 The official documentation for each CLI describes a size target, a size limit, or the cost of sending the whole file every time, and offers other places to put things.
 
@@ -38,9 +42,15 @@ Skills are also text that the AI reads, so they can't enforce anything either. T
 
 ## What to build
 
-<img src="images/kit.svg" alt="The workflow (research and GTR, review, build and test, commit to merge, fix the harness), with skills above and hooks below. Skills say how to do the work: how to write a GTR, read tickets and chat, coordinate with other lead agents, ask another provider's AI for consultations, cross-checks, and reviews, run the app and check the screens, open a PR, clean up worktrees, add a rule, and do the regular cleanup. Hooks block or warn. They send the AI back when it reaches a conclusion with sources left unchecked, asks a person without researching, or stops just to wait. They block calls while a usage limit is in effect, writing code with no GTR, dangerous deletes, commits in the wrong format, and test changes with no reason given. They warn before a rule is edited and say when a cleanup is due">
+<img src="images/kit.svg" alt="The workflow (research and GTR, review, build and test, commit to merge, fix the harness), with skills above and hooks below. Skills say how to do the work: how to write and update GTRs, read tickets and chat, coordinate with other lead agents, ask another provider's AI for consultations, cross-checks, and reviews, run the app and check the screens, open a PR, clean up worktrees, add a rule, and do the regular cleanup. Hooks block or warn. They send the AI back when it reaches a conclusion with sources left unchecked, asks a person without researching, or stops just to wait. They block calls while a usage limit is in effect, writing code with no GTR, dangerous deletes, commits in the wrong format, and test changes with no reason given. They warn before a rule is edited and say when a cleanup is due">
 
-These are typical examples. Reviews also run after the build and before anything goes out ([chapter 3](03-xpr.md)). You don't need everything on day one. To start, three kinds of skills are enough: writing a GTR, reading the sources, and asking another provider's AI for consultations, cross-checks, and reviews. For hooks, start with two: one that sends back conclusions reached with sources left unchecked, and one that blocks writing code until the task has a GTR (see [chapter 6](06-getting-started.md#build-the-foundation-first)). Add others where the same mistake has happened twice (see [Told twice? Build a safeguard](#told-twice-build-a-safeguard)). The exception is a mode that skips permission prompts: before using one, have the hooks that block dangerous actions in place (see [Don't make a person approve every action](#dont-make-a-person-approve-every-action)).
+These are typical examples. Reviews also run after the build and before anything goes out ([chapter 3](03-xpr.md)). You don't need everything on day one. Add things in this order.
+
+| When | What to build |
+|---|---|
+| At the start (see [chapter 6](06-getting-started.md#build-the-foundation-first)) | Skills: writing a GTR, reading the sources, and asking another provider's AI for consultations, cross-checks, and reviews. Hooks: one that sends back conclusions reached with sources left unchecked, and one that blocks writing code until the task has a GTR. If you run tasks side by side, also a skill for reaching the other lead agents |
+| Before using a mode that skips permission prompts | Hooks that block dangerous actions (see [Don't make a person approve every action](#dont-make-a-person-approve-every-action)) |
+| When the same mistake has happened twice | Something that stops that mistake (see [Told twice? Build a safeguard](#told-twice-build-a-safeguard)). For example, send the AI back when it asks a person without researching or stops just to wait, and block test changes with no reason given and commits in the wrong format |
 
 ## One source of rules
 
@@ -57,7 +67,7 @@ When you use AI from several providers, each wants its own instruction file (CLA
 
 - If an AI's instruction file supports imports, with syntax like `@filename`, use that to load the shared rules. Use a script to assemble a single file only for those that don't.
 - Put "This file is generated. Edit the source instead." at the top of each generated file, so an AI doesn't try to edit it directly.
-- Changing the source and regenerating the files count as one task.
+- Changing the source and regenerating the files count as one task. A test checks that the generated files match the source.
 
 ### Shared or per-AI?
 
@@ -81,7 +91,13 @@ Decide where something goes by how it gets read. Put it in the wrong place and i
 
 ### What goes where
 
-<img src="images/place.svg" alt="Where each kind of content goes and how it gets read. Rules that change how the AI behaves, who decides what, and where the sources are go in the instruction file and are loaded at the start of every session. Rules that must always be followed go in the instruction file plus a guardrail (a hook or a deny rule), which runs on the actions you set it for. Procedures and exact commands go in skills, read only for that kind of job. Changing facts, project history, and details of past incidents go in memory (the AI's memory feature or a set folder); only the index is loaded, and the content is read when needed. Choices that change per task (who reviews, whether to merge, who to tell) stay out of the harness; a person puts them in the request">
+| What | Where | How it gets read |
+|---|---|---|
+| Rules that change how the AI behaves, who decides what, where the sources are | Instruction file | Loaded at the start of every session |
+| Rules that must always be followed | Instruction file, plus a guardrail (a hook or a deny rule) | Runs on the actions you set it for |
+| Procedures and exact commands | Skill | Read only for that kind of job |
+| Changing facts, project history, details of past incidents | Memory (the AI's memory feature or a set folder) | Only the index is loaded; the content is read when needed |
+| Choices that change per task (who reviews, whether to merge, who to tell) | Not in the harness. A person puts them in the request | That task only |
 
 - A rule that changes behavior must go in the instruction file. Assume the AI won't read the body of a memory file.
 - Next to a rule, keep any example to one line: when it happened, and what went wrong. Move longer stories to memory.
@@ -95,17 +111,18 @@ Saying the same thing every time isn't wasteful. Pasting the same text by hand e
 | Part | Examples | How it gets delivered |
 |---|---|---|
 | What never changes | The sources that must be checked, the principles to follow, consulting and cross-checking with the reviewer agents, self-review, and review by the reviewer agents | Put it in a skill for each kind of task (write a record, review, build) that a person starts with a short command. The full text then reaches the lead agent on the spot |
-| What changes per task | The per-task choices in the diagram above | The person adds it to the command |
+| What changes per task | Who reviews, whether to merge, who to tell | The person adds it to the command |
 
 - If you put the changing part in the harness, people stop seeing it, old choices linger, and both the person and the AI work from wrong assumptions.
-- When a task-specific choice in the request differs from a default in the harness, the request wins. Rules that protect secrets and personal data are never waived, even on request. To loosen a gate, the lead agent first says what would get through, and a person approves it. Have the lead agent state in one line which choices it is going with before it acts, so the person can catch a misunderstanding.
+- When a task-specific choice in the request differs from a default in the harness, the request wins. But rules that protect secrets and personal data are never waived, even on request. To loosen a gate, the lead agent first says what would get through, and a person approves it.
+- Have the lead agent state in one line which choices it is going with before it acts, so the person can catch a misunderstanding.
 - These rules now live in both the skill and the instruction file, so follow [Handling duplicates](#handling-duplicates).
 
 ### A harness has layers
 
 <img src="images/layers.svg" alt="Each role (development, requirements, operations) has its own set of three layers: shared by all projects, shared by some projects, and per project. Every layer can hold rules, skills, and guardrails. These docs cover the development harness">
 
-Skills and guardrails (hooks) are split across the three layers, just like rules.
+Each role, such as development, requirements, or operations, has its own harness. Within it, rules, skills, and guardrails (hooks) are all split across three layers.
 
 | Layer | What goes in it | Example |
 |---|---|---|
@@ -146,7 +163,7 @@ When principles conflict, let the scale of the product and the existing code dec
 |---|---|---|
 | Business rules and features | Not written down. The harness only says where to look | Records of decisions made by whoever has the authority to decide ([GTR](02-gtr.md)), and design docs that person approved. For how the system behaves today, check the code (see [When sources disagree](02-gtr.md#when-sources-disagree)) |
 | Code and documentation style | Not written down. The harness only says "match what's already there, or failing that, the conventions chosen in the first GTR and the official style guides" | Existing code and design docs. On a new project, the conventions chosen in the first GTR and the official style guides for your language and framework |
-| How to write a GTR | Only the headings of the sections you've decided to use | Each individual GTR |
+| How to write a GTR | The instruction file lists only the headings of the sections you've decided to use. How to write them goes in a skill | Each individual GTR |
 
 Copy a spec into the harness and that copy goes stale while the code and design docs move on. For specs and conventions, the harness should only say where to look and what to match. How to present things to people (when to use a diagram, how long a text may be) is different: it stays the same from task to task, so it does belong in the harness (see [Make everything people see quick to judge](04-ztr.md#make-everything-people-see-quick-to-judge)).
 
@@ -164,6 +181,9 @@ Enforce the rules that get broken most with guardrails: hooks that run before or
 ### Block or warn
 
 <img src="images/guard.svg" alt="A guardrail (hook) runs before or after an AI action such as a file write or a command. If the guardrail can determine automatically whether the rule was followed, it blocks any action that breaks the rule and says what's wrong and how to fix it. The AI reads the reason, fixes the problem, and tries again. If it can't tell, it warns, and the AI reads the content and decides">
+
+- **If an automatic check can tell whether the rule was followed**: Block any action that breaks the rule, and say what's wrong and how to fix it. The AI reads the reason, fixes the problem, and tries again.
+- **If it can't**: Only warn, and let the AI read the content and decide.
 
 ### Don't make a person approve every action
 
@@ -225,6 +245,11 @@ The lead agent tallies and reviews the counts on a regular schedule, such as onc
 
 To find out whether a rule can be shortened, the lead agent runs an A/B test.
 
+1. From past tasks, pick situations where the rule blocked something or someone pointed out a violation.
+2. Run the same request in the same repository under the old rules (A) and the new rules (B).
+3. Have another AI, not told which is A, judge whether the rule was followed and whether the output is right (LLM-as-a-judge).
+4. If the rule is still followed under B, shorten it. If not, don't.
+
 <img src="images/ab.svg" alt="From past tasks, pick situations where the rule should matter: ones where it blocked something or someone pointed out a violation. Give the AI the same request in the same repository under the old rules (A) and the new rules (B). Another AI, not told which is A, judges whether the rule was followed and whether the output is right (LLM-as-a-judge). If the rule is still followed under B, shorten it; if not, don't">
 
 - A single run is subject to the model's non-determinism. Run each situation several times.
@@ -246,9 +271,9 @@ To find out whether a rule can be shortened, the lead agent runs an A/B test.
 | The AI couldn't settle something and asked a person | Find out what would have let it settle the question, and add the missing source or research step to the harness. Record the person's answer too, so it can be looked up next time |
 | The AI got something wrong | Don't stop at fixing the work itself. Find out whether it missed a source or misread one, then fix the harness so the same mistake doesn't happen again. Don't try to prevent it by asking people more often |
 
-In both cases, the lead agent investigates and fixes the harness the first time this happens, without waiting to be told. It needs a person's approval only to loosen the AI's permissions or a gate, or to change who has the authority to decide what, including adding someone new (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)).
+In both cases, the lead agent investigates and fixes the harness the first time this happens, without waiting to be told. It needs a person's approval only to loosen the AI's permissions, a gate, or the conditions for a production release, or to change who has the authority to decide what, including adding someone new (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)).
 
-**Update the harness the same way you build the product.** People neither write nor read the rules or the hook code ([ZTR](04-ztr.md)). The AI wrote them and keeps a record of why, so it knows the harness better than any person does.
+**Update the harness the same way you build the product.** The AI wrote the rules and the hook code and keeps a record of why, so it knows the harness better than any person does.
 
 When a person notices a problem, they describe it and just say "fix the harness." They must not say where or how to fix it, as in "put it in CLAUDE.md," "make it a skill," or "block it with a hook." Otherwise, the AI builds exactly that, even when another fix would work better.
 
@@ -268,11 +293,11 @@ Whenever a rule is added, changed, or removed, have the lead agent do the follow
 
 ### Told twice? Build a safeguard
 
-When a person has pointed out problems with the same root cause twice, the lead agent doesn't just add another written rule. The AI in the next session won't remember being corrected in the last one. "I'll be more careful next time" fixes nothing.
+The first time, the lead agent fixes the rule or the research step (see the two events above). When a person has pointed out problems with the same root cause twice, the lead agent doesn't just add another written rule. The AI in the next session won't remember being corrected in the last one. "I'll be more careful next time" fixes nothing.
 
 <img src="images/root.svg" alt="Where to stop a repeated mistake, closest to the source first: design (make the mistake impossible), types (a mistake won't build), static analysis (found before it runs), tests (found by running it), and guardrails (block the AI's action). A written rule alone is the last resort">
 
-1. Work through the diagram from the left and find the first place that can prevent it.
+1. Find the place closest to the source that can prevent it, in this order: design (make the mistake impossible), types (a mistake won't build), static analysis (found before it runs), tests, and guardrails. A written rule alone is the last resort.
 2. For a new check or guardrail, prefer what costs no context, meaning check scripts (and their tests) that run without the AI reading them. First see whether adding a case to an existing guardrail or check is enough.
 3. Add a test case that proves it really catches the problem.
 4. For what can't be detected automatically, such as paraphrases and misread meaning, write down why, and what will catch it instead: a step written into a skill, or something for reviewers to look for.
