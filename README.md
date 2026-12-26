@@ -82,7 +82,7 @@ Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-star
 
 You need one coding agent to start with. It sets up the rest.
 
-What you get first is a foundation to build on: the rules for running every task with GTR, XPR, and ZTR, and a list of where to find your sources (code, tickets, chat, documents, and so on). Once it's ready, describe what you want built in a sentence or two. The agent takes it from there. As you use the harness, keep improving it the same way, with GTR, XPR, and ZTR (see [Fix the harness every day](docs/01-overview.md#fix-the-harness-every-day)).
+What you get first is a foundation to build on: the rules for running every task with GTR, XPR, and ZTR, and a list of where to find your sources (code, tickets, chat, documents, and so on). Once it's ready, describe what you want built in a sentence or two. The agent takes it from there. As you use the harness, keep improving it the same way, with GTR, XPR, and ZTR (see [Fix the harness every day](docs/05-rules.md#fix-the-harness-every-day)).
 
 There's no ready-made harness here, on purpose: a harness grows around your environment and the mistakes your AI makes, and the syntax for hooks and skills changes from one CLI release to the next. Instead, these docs describe what to check, when to check it, what to block, and why.
 
@@ -133,11 +133,11 @@ These figures come from the records of development done with 3R. Yours will vary
 
 | Chapter | What it covers |
 |---|---|
-| [1. Overview](docs/01-overview.md) | Why people don't need to read the code, what a PR is for, what a harness is, why you fix it every day, which design principles to name, which decisions stay with people, how to run many tasks without waiting, how lead agents coordinate, how to check delegated work, and what changes when the spec isn't yours to decide |
+| [1. Roles and workflow](docs/01-overview.md) | Why people don't need to read the code, what they look at instead, what a PR is for, which decisions stay with people, what changes when the spec isn't yours to decide, how to run many tasks without waiting, how lead agents coordinate, how to check delegated work, and what counts as done |
 | [2. GTR: the task record](docs/02-gtr.md) | Grounding sources, required sections, the review log, and the GTR View |
 | [3. XPR: working with AI from other providers](docs/03-xpr.md) | When to consult, cross-check, and review; what to hand over; when to stop; and what must never be sent to another provider |
 | [4. ZTR: hands off](docs/04-ztr.md) | Why people don't touch the artifacts, the tools, or the reviewer agents, and why requests go only to the lead agent. How to make what people see quick to judge. How the AI handles a database, from creation to teardown |
-| [5. Writing, enforcing, and measuring rules](docs/05-rules.md) | Why an instruction file alone isn't enough, a map of the skills and hooks to build, one source of rules for every AI, where each rule lives, enforcing rules with guardrails, and measuring whether they work |
+| [5. The harness](docs/05-rules.md) | What a harness is, why an instruction file alone isn't enough, a map of the skills and hooks to build, one source of rules for every AI, where each rule lives, how to write design principles as rules, enforcing rules with guardrails, measuring whether they work, and fixing the harness every day |
 | [6. Getting started](docs/06-getting-started.md) | What to set up first, what to add later, and what each CLI offers |
 
 ## Before you read
@@ -153,4 +153,4 @@ The text and diagrams are © 2026 cypher256, licensed under [CC BY 4.0](https://
 
 ---
 
-[1. Overview →](docs/01-overview.md)
+[1. Roles and workflow →](docs/01-overview.md)

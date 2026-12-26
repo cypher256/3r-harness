@@ -1,4 +1,4 @@
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 1. Overview](01-overview.md) &nbsp;&nbsp;|&nbsp;&nbsp; [3. XPR →](03-xpr.md)
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 1. Roles and workflow](01-overview.md) &nbsp;&nbsp;|&nbsp;&nbsp; [3. XPR →](03-xpr.md)
 
 # 2. GTR (Grounded Task Record): the task record
 
@@ -85,7 +85,7 @@ There is no fixed order of priority. The weight depends on what you want to know
 | How should it behave? | An explicit decision on record by someone with the authority to decide, or a spec that person approved | Code. That the code does it doesn't make it the spec |
 | Why is it like this? | The original record of the decision (ticket, chat), and git history | Copies or summaries. Go back to the original |
 
-To tell who has the authority to decide, use the roles written in the harness (see [Write down who decides what](01-overview.md#write-down-who-decides-what)). If someone isn't listed, the lead agent checks sources such as the org chart and, once a person approves, adds them to the harness.
+To tell who has the authority to decide, use the roles written in the harness (see [Write down who decides what](05-rules.md#write-down-who-decides-what)). If someone isn't listed, the lead agent checks sources such as the org chart and, once a person approves, adds them to the harness.
 
 When weighing a record, ask: Who decided? Was it approved? Does it cover the same scope? Is it the original or a copy? Is it a decision or just discussion? Being newer isn't enough to override an approved decision.
 
@@ -115,7 +115,7 @@ Scale may change how far defense in depth goes or how detailed the audit log is.
 |---|---|---|
 | Quality gate | For each check (tests, static analysis, build): the passing criterion, the value before, and the value after (for something built from scratch, just the value after). Use measured values only, never estimates. Derive tests from the spec, covering failures and boundary values, not just the happy path. Decide where errors are handled and who is told, then force failures to confirm that the errors surface. For a fix or new behavior, also show that its test failed before the change and passed after. Never get to green by deleting or skipping tests, mocking the very thing under test, or changing the expected values to match the code | Always required in a change record. If no automated check applies, as with a documentation-only change, say so in one line and note how you verified it instead. Not used in investigations |
 | Security | The threat model: the trust boundaries and assets this change touches (outside input, authentication and permissions, where personal data ends up, secrets and settings, outbound traffic), the threats and safeguards for each one, and the results of checking them with SAST (static code analysis), SCA (known vulnerabilities in dependencies), and tests that the safeguards hold | Only if the change touches none of these, one line: "Not applicable: reason" |
-| Structure | Whether it follows the existing code and the design principles, such as KISS, YAGNI, and DRY (see [Name your design principles](01-overview.md#name-your-design-principles)), and what was cut as a result. If the existing code is what's excessive, don't change just this spot; make it a separate task that fixes it everywhere | One line: "Not applicable: reason" |
+| Structure | Whether it follows the existing code and the design principles, such as KISS, YAGNI, and DRY (see [Name your design principles](05-rules.md#name-your-design-principles)), and what was cut as a result. If the existing code is what's excessive, don't change just this spot; make it a separate task that fixes it everywhere | One line: "Not applicable: reason" |
 | UX | Only for work that adds or changes screens: the users and use cases, and what the lead agent saw when it actually operated them (is the next step clear, what appears on failure, how it looks on a narrow screen). When user feedback arrives in tickets or chat, the AI researches it for the next GTR | Leave it out if the work involves no screens |
 | Performance | If the change affects processing time or load, measurements before and after under the same conditions. For something new, the target and the measured result. When the task is to improve performance, the AI tries and measures several options while writing the GTR, and picks one based on the numbers (for how it uses a database, see [The AI runs the whole database](04-ztr.md#the-ai-runs-the-whole-database)) | One line: "Not applicable: reason" |
 | Diagnosis | The steps that reproduced the bug and the actual values seen (how they differed from what was expected, and the logs). How the cause was narrowed down by changing one condition at a time: input, time, environment, version. Don't blame another change or the environment before looking at the values. If the bug can't be reproduced, don't write "fixed"; keep what was confirmed apart from what is still unknown | Leave it out unless this is a bug fix. An investigation puts the same details under its researched facts |
@@ -144,7 +144,7 @@ Not every changed line needs this. The lead agent starts where a mistake would h
 
 ## Sorting open questions
 
-**Settling questions is the AI's job. The ideal is that nothing is left to ask a person.** When a question does remain, or when the AI gets one wrong, fix the harness (see [Fix the harness every day](01-overview.md#fix-the-harness-every-day)).
+**Settling questions is the AI's job. The ideal is that nothing is left to ask a person.** When a question does remain, or when the AI gets one wrong, fix the harness (see [Fix the harness every day](05-rules.md#fix-the-harness-every-day)).
 
 The open questions section goes in change and investigation records. Asking a person stops the AI's work until the answer comes. Unless you insist on the sorting below, the AI will skip the research and drift toward asking. People answer the lead agent in chat, and the lead agent writes the answer into the record.
 
@@ -224,4 +224,4 @@ A GTR View shows a GTR as HTML diagrams. The GTR is the source of truth and the 
 
 ---
 
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 1. Overview](01-overview.md) &nbsp;&nbsp;|&nbsp;&nbsp; [3. XPR →](03-xpr.md)
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 1. Roles and workflow](01-overview.md) &nbsp;&nbsp;|&nbsp;&nbsp; [3. XPR →](03-xpr.md)

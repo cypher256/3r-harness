@@ -1,6 +1,8 @@
 [README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [2. GTR →](02-gtr.md)
 
-# 1. Overview
+# 1. Roles and workflow
+
+This chapter covers what people look at and decide, and how AI keeps many tasks moving at once. For how to build and maintain the harness (the rules, skills, and hooks), see [chapter 5](05-rules.md).
 
 ## Why people don't need to read the code
 
@@ -12,7 +14,7 @@ Because three things work together: a record of researched facts ([GTR](02-gtr.m
 
 Approving a production release is separate and stays with a person. Nor does this mean the AI writes code without mistakes. Once the GTR settles what to build, what's left afterward is mostly code that doesn't match the GTR. That can be found by checking the code against the GTR, so XPR catches it and the lead agent fixes it before the merge, without a person reading the code. AI writes the tests too, so XPR reviews them along with the code. In records from projects run this way, a bug where the code didn't match the GTR was found after the merge in 2% of the tasks AI built (see [Results so far](../README.md#results-so-far)).
 
-A mistake in the GTR itself is a separate problem. Checking the code against the GTR won't reveal it, so the sources, XPR, and the person's check have to stop it before building. If one still gets through, fix the harness so it doesn't happen again (see [Fix the harness every day](#fix-the-harness-every-day)).
+A mistake in the GTR itself is a separate problem. Checking the code against the GTR won't reveal it, so the sources, XPR, and the person's check have to stop it before building. If one still gets through, fix the harness so it doesn't happen again (see [Fix the harness every day](05-rules.md#fix-the-harness-every-day)).
 
 ### What changes is not just when people look, but what they look at
 
@@ -47,90 +49,6 @@ If code is merged without a person reading it, the PR's job changes too. This is
 | Unit of integration | Lets parallel changes land one at a time, and lets a single change be reverted if it causes trouble |
 | Approval | A person approves only where merging deploys straight to production, or where policy requires it |
 
-## What a harness is
-
-A harness is the framework that an AI agent runs inside. Here it means three things.
-
-| Part | What it is | When it applies |
-|---|---|---|
-| Rules | What the agent must always follow (instruction files such as CLAUDE.md, AGENTS.md, and GEMINI.md) | Loaded at the start of every session |
-| Skills | Reusable workflows for recurring jobs | Read only when needed |
-| Guardrails | Hooks that run before or after the agent acts, and block or flag anything that breaks a rule | Run every time the agent takes an action they are set for |
-
-An agent works in a loop: research, build, check, fix. The harness wraps that loop from the outside so the agent doesn't keep making the same mistakes.
-
-Rules in an instruction file aren't always followed. Enforce what must always happen with guardrails, and put how to do a job in skills (see [Putting everything in the instruction file doesn't work](05-rules.md#putting-everything-in-the-instruction-file-doesnt-work)). The diagram in [What to build](05-rules.md#what-to-build) shows which ones act at each step.
-
-## Fix the harness every day
-
-<img src="images/loop.svg" alt="A daily loop of four steps: use, notice, fix, verify. The AI or a person notices a problem, and the AI fixes it, then verifies the fix with guardrail tests and a review by another provider's AI. People only report problems">
-
-- A harness is never finished. Models, tools, and projects all change. Expect the details to go stale quickly, and when something feels off in daily use, fix it then rather than putting it off.
-- Problems show up only when a harness is used in real work every day. If it's just built and handed out, no one sees how it gets used, and it goes unfixed when the model changes.
-- The lead agent keeps the harness in git. If a change breaks something, the harness can be compared with the last good version and rolled back. The lead agent also sets up automatic backups somewhere outside the work machine. If the whole folder is deleted and there is no other copy, the git history is gone too.
-
-**Two events matter most as reasons to fix the harness.** The aim is for the AI to settle every question without asking a person.
-
-| What happened | What to fix |
-|---|---|
-| The AI couldn't settle something and asked a person | Find out what would have let it settle the question, and add the missing source or research step to the harness. Record the person's answer too, so it can be looked up next time |
-| The AI got something wrong | Don't stop at fixing the work itself. Find out whether it missed a source or misread one, then fix the harness so the same mistake doesn't happen again. Don't try to prevent it by asking people more often |
-
-In both cases, the lead agent investigates and fixes the harness the first time this happens, without waiting to be told. It needs a person's approval only to loosen the AI's permissions or a gate, or to change who has the authority to decide what, including adding someone new (see [Keep human decisions to a minimum](#keep-human-decisions-to-a-minimum)).
-
-**Update the harness the same way you build the product.** People neither write nor read the rules or the hook code ([ZTR](04-ztr.md)). The AI wrote them and keeps a record of why, so it knows the harness better than any person does.
-
-When a person notices a problem, they describe it and just say "fix the harness." They must not say where or how to fix it, as in "put it in CLAUDE.md," "make it a skill," or "block it with a hook." Otherwise, the AI builds exactly that, even when another fix would work better.
-
-The lead agent looks into the current rules and why they were added, decides what to change and how, and writes it up in a [GTR](02-gtr.md). It then makes the change and has AI from other providers review it ([XPR](03-xpr.md)). For the detailed steps, see [Every time you add a rule](05-rules.md#every-time-you-add-a-rule).
-
-## A harness has layers
-
-<img src="images/layers.svg" alt="Each role (development, requirements, operations) has its own set of three layers: shared by all projects, shared by some projects, and per project. Every layer can hold rules, skills, and guardrails. These docs cover the development harness">
-
-Skills and guardrails (hooks) are split across the three layers, just like rules.
-
-| Layer | What goes in it | Example |
-|---|---|---|
-| All projects | What stays the same on every project | Research before answering (rule), how to work with AI from other providers (skill), block dangerous deletes (guardrail) |
-| Some projects | How a family of related projects works | How to run a shared product and check its UI (skill) |
-| One project | Terminology, where the [sources](02-gtr.md#grounding-sources) are, who decides what on this project, and how you work with whoever decides the spec | Where the design docs are (rule), block commits in the wrong format (guardrail) |
-
-[Choosing a layer](05-rules.md#choosing-a-layer) explains how to decide which one something belongs in. "Development" in the figure covers planning, design, implementation, testing, and review.
-
-### Write down who decides what
-
-The lead agent records people's roles in the harness: who has the authority to decide what. A [GTR](02-gtr.md) traces who decided and who said what, and the same statement carries more weight from someone with the authority to decide than from someone without it. An org chart may exist somewhere, but the AI won't look it up every time. In an instruction file that is read every session, the roles are there whenever the AI weighs a statement.
-
-- Tell the AI who has decision rights over what. For each person, write the name, the role, and what they decide. For example: "A: PM. Decides specs and scope." "B: Release manager. Decides branching and release rules."
-- Split them by layer. People whose authority is the same on every project, such as a department head, go in a shared layer. People whose role depends on the project go in that project's layer. The same person may have different authority on another project.
-- When a role changes, update it right away and note the date. Weigh an old decision by the role the person had when they made it.
-
-## Name your design principles
-
-The AI already knows the established principles, so naming one is enough. That keeps the rules short. The only thing to add is how the AI tends to break it.
-
-| Principle | How the AI tends to break it |
-|---|---|
-| KISS, YAGNI | Adds branches, settings, abstractions, and design patterns nobody asked for. Checks for values that can never occur (validating outside input is different) |
-| DRY | Writes a second copy without looking for the existing function or component, or merges things that only happen to look alike |
-| Consistency (principle of least astonishment) | Handles the same job differently in different places |
-| Separation of concerns | Packs several roles into one place, so the intent is lost on the next reader |
-| Fail fast | Swallows exceptions so everything looks fine |
-| Fix the root cause (no new technical debt) | Adds a branch that hides the symptom, or stops at "it works for now" |
-
-When principles conflict, let the scale of the product and the existing code decide. The results go in the Structure section of the GTR (see [Quality sections](02-gtr.md#quality-sections)).
-
-## Keep specs and conventions out of the harness
-
-| What | How the harness treats it | Source of truth |
-|---|---|---|
-| Business rules and features | Not written down. The harness only says where to look | Records of decisions made by whoever has the authority to decide ([GTR](02-gtr.md)), and design docs that person approved. For how the system behaves today, check the code (see [When sources disagree](02-gtr.md#when-sources-disagree)) |
-| Code and documentation style | Not written down. The harness only says "match what's already there, or failing that, the conventions chosen in the first GTR and the official style guides" | Existing code and design docs. On a new project, the conventions chosen in the first GTR and the official style guides for your language and framework |
-| How to write a GTR | Only the headings of the required sections | Each individual GTR |
-
-Copy a spec into the harness and that copy goes stale while the code and design docs move on. For specs and conventions, the harness should only say where to look and what to match. How to present things to people (when to use a diagram, how long a text may be) is different: it stays the same from task to task, so it does belong in the harness (see [Make everything people see quick to judge](04-ztr.md#make-everything-people-see-quick-to-judge)).
-
 ## Keep human decisions to a minimum
 
 People become the bottleneck in any task they are part of, so the ideal is no human in the loop (see [One person, many tasks at once](../README.md#one-person-many-tasks-at-once)). People don't read the code. For now they step in only at the points below, where a human decision is needed, and the list is meant to shrink over time. This is one way to place the human in human-in-the-loop (HITL). Even when a question seems to need a person, the agent researches it first (see [Sorting open questions](02-gtr.md#sorting-open-questions)).
@@ -144,6 +62,13 @@ People become the bottleneck in any task they are part of, so the ideal is no hu
 | Changing who decides what in the harness, including adding someone new | It determines whose statements carry weight |
 | Changing production | It affects users directly |
 
+## When the spec isn't yours to decide
+
+Don't let the agent's loop revise the spec when externally visible behavior (UI, APIs, data) needs agreement from someone outside the team: the client in contract work, a product owner or another department for an in-house product, or the developers who depend on a public API.
+
+- What the agent may change on its own is the implementation, the tests, and the internal structure.
+- When a spec needs to change, the AI drafts the question and a person takes it to whoever decides. That person passes the answer to the lead agent word for word. The lead agent copies it unedited into the ticket and the GTR, then updates the code and design docs (see "Messages from stakeholders" in the first table of [chapter 4](04-ztr.md)).
+
 ## Never leave anyone waiting
 
 Neither people nor AI should sit idle.
@@ -152,7 +77,7 @@ Neither people nor AI should sit idle.
 
 - Run reviews, tests, and builds in the background, and have the lead agent notified when they finish. Until then, it does work that doesn't depend on the result: another part of the same task, or the next task.
 - Split open questions into blockers and those that can wait until after the merge (see [Sorting open questions](02-gtr.md#sorting-open-questions)). The lead agent goes ahead with whatever doesn't need the answer.
-- Don't make a person approve every command or file edit. Let guardrails stop the dangerous ones (see [Don't make a person approve every action](05-rules.md#dont-make-a-person-approve-every-action)).
+- Don't make a person approve every command or file edit. Let guardrails (hooks) stop the dangerous ones (see [Don't make a person approve every action](05-rules.md#dont-make-a-person-approve-every-action)).
 - If the lead agent tries to end its turn just to wait, have a hook send it back to work (see [chapter 5](05-rules.md)).
 
 ### Lead agents coordinate with each other
@@ -181,13 +106,6 @@ A lead agent sometimes hands part of a large investigation or task to subagents,
 ## Don't take the agent's word for "done"
 
 The definition of done is that the tests and builds pass and the reviewer agents have no critical findings left (see [Stopping criteria](03-xpr.md#stopping-criteria)), not that the agent says "done." AI can be confidently wrong.
-
-## When the spec isn't yours to decide
-
-Don't let the agent's loop revise the spec when externally visible behavior (UI, APIs, data) needs agreement from someone outside the team: the client in contract work, a product owner or another department for an in-house product, or the developers who depend on a public API.
-
-- What the agent may change on its own is the implementation, the tests, and the internal structure.
-- When a spec needs to change, the AI drafts the question and a person takes it to whoever decides. That person passes the answer to the lead agent word for word. The lead agent copies it unedited into the ticket and the GTR, then updates the code and design docs (see "Messages from stakeholders" in the first table of [chapter 4](04-ztr.md)).
 
 ---
 

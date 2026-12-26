@@ -1,12 +1,24 @@
 [README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 4. ZTR](04-ztr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [6. Getting started →](06-getting-started.md)
 
-# 5. Writing, enforcing, and measuring rules
+# 5. The harness: building it, enforcing its rules, and keeping it up to date
 
-Every AI gets its rules from one source. Where a rule lives depends on how it gets read, guardrails enforce the ones that keep getting broken, and measuring the effect shows which ones can go.
+Every AI gets its rules from one source. Where a rule lives depends on how it gets read, guardrails enforce the ones that keep getting broken, and measuring the effect shows which ones can go. And you keep fixing the harness as you use it.
 
 The lead agent does all the work in this chapter. A person only points out in chat what the AI hasn't noticed, and approves the few changes that need it (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)). Rules, hook code, and hook tests are treated like product code: people neither write them nor read them ([ZTR](04-ztr.md)).
 
-## Putting everything in the instruction file doesn't work
+## What a harness is
+
+A harness is the framework that an AI agent runs inside. Here it means three things.
+
+| Part | What it is | When it applies |
+|---|---|---|
+| Rules | What the agent must always follow (instruction files such as CLAUDE.md, AGENTS.md, and GEMINI.md) | Loaded at the start of every session |
+| Skills | Reusable workflows for recurring jobs | Read only when needed |
+| Guardrails | Hooks that run before or after the agent acts, and block or flag anything that breaks a rule | Run every time the agent takes an action they are set for |
+
+An agent works in a loop: research, build, check, fix. The harness wraps that loop from the outside so the agent doesn't keep making the same mistakes.
+
+### Putting everything in the instruction file doesn't work
 
 It's easy to think that all you need is a good CLAUDE.md, AGENTS.md, or GEMINI.md (called instruction files here). You do need one, but it is only one part of a harness.
 
@@ -89,21 +101,54 @@ Saying the same thing every time isn't wasteful. Pasting the same text by hand e
 - When a task-specific choice in the request differs from a default in the harness, the request wins. Rules that protect secrets and personal data are never waived, even on request. To loosen a gate, the lead agent first says what would get through, and a person approves it. Have the lead agent state in one line which choices it is going with before it acts, so the person can catch a misunderstanding.
 - These rules now live in both the skill and the instruction file, so follow [Handling duplicates](#handling-duplicates).
 
-### Choosing a layer
+### A harness has layers
 
-[A harness has layers](01-overview.md#a-harness-has-layers) covers the three layers (all projects, some projects, one project) and why each role has its own set. To choose a layer for a rule, a skill, or a guardrail, ask: "Would this be the same on other projects?" The method described in [One source of rules](#one-source-of-rules) is for the all-projects layer. If rules in another layer also need to apply to more than one AI, use the same method there.
+<img src="images/layers.svg" alt="Each role (development, requirements, operations) has its own set of three layers: shared by all projects, shared by some projects, and per project. Every layer can hold rules, skills, and guardrails. These docs cover the development harness">
 
-### Every time you add a rule
+Skills and guardrails (hooks) are split across the three layers, just like rules.
 
-Whenever a rule is added, changed, or removed, have the lead agent do the following. Make this a skill too.
+| Layer | What goes in it | Example |
+|---|---|---|
+| All projects | What stays the same on every project | Research before answering (rule), how to work with AI from other providers (skill), block dangerous deletes (guardrail) |
+| Some projects | How a family of related projects works | How to run a shared product and check its UI (skill) |
+| One project | Terminology, where the [sources](02-gtr.md#grounding-sources) are, who decides what on this project, and how you work with whoever decides the spec | Where the design docs are (rule), block commits in the wrong format (guardrail) |
 
-1. Before writing, search every layer for a rule that already says the same thing, including in different words. If there is one, change it instead of adding another.
-2. Decide where it goes (see [What goes where](#what-goes-where)).
-3. Don't tack it on. Reread the section and rework it so nothing overlaps or conflicts.
-4. If there are duplicates (below), update all of them.
-5. Check that the guardrail's message and the terms it looks for still match the rule. If the guardrail changes, run its tests.
-6. Show it to another provider's AI ([XPR](03-xpr.md)).
-7. Commit it to git.
+"Development" in the figure covers planning, design, implementation, testing, and review.
+
+To choose a layer for a rule, a skill, or a guardrail, ask: "Would this be the same on other projects?" The method described in [One source of rules](#one-source-of-rules) is for the all-projects layer. If rules in another layer also need to apply to more than one AI, use the same method there.
+
+### Write down who decides what
+
+The lead agent records people's roles in the harness: who has the authority to decide what. A [GTR](02-gtr.md) traces who decided and who said what, and the same statement carries more weight from someone with the authority to decide than from someone without it. An org chart may exist somewhere, but the AI won't look it up every time. In an instruction file that is read every session, the roles are there whenever the AI weighs a statement.
+
+- Tell the AI who has decision rights over what. For each person, write the name, the role, and what they decide. For example: "A: PM. Decides specs and scope." "B: Release manager. Decides branching and release rules."
+- Split them by layer. People whose authority is the same on every project, such as a department head, go in a shared layer. People whose role depends on the project go in that project's layer. The same person may have different authority on another project.
+- When a role changes, update it right away and note the date. Weigh an old decision by the role the person had when they made it.
+
+### Name your design principles
+
+The AI already knows the established principles, so naming one is enough. That keeps the rules short. The only thing to add is how the AI tends to break it.
+
+| Principle | How the AI tends to break it |
+|---|---|
+| KISS, YAGNI | Adds branches, settings, abstractions, and design patterns nobody asked for. Checks for values that can never occur (validating outside input is different) |
+| DRY | Writes a second copy without looking for the existing function or component, or merges things that only happen to look alike |
+| Consistency (principle of least astonishment) | Handles the same job differently in different places |
+| Separation of concerns | Packs several roles into one place, so the intent is lost on the next reader |
+| Fail fast | Swallows exceptions so everything looks fine |
+| Fix the root cause (no new technical debt) | Adds a branch that hides the symptom, or stops at "it works for now" |
+
+When principles conflict, let the scale of the product and the existing code decide. The results go in the Structure section of the GTR (see [Quality sections](02-gtr.md#quality-sections)).
+
+### Keep specs and conventions out of the harness
+
+| What | How the harness treats it | Source of truth |
+|---|---|---|
+| Business rules and features | Not written down. The harness only says where to look | Records of decisions made by whoever has the authority to decide ([GTR](02-gtr.md)), and design docs that person approved. For how the system behaves today, check the code (see [When sources disagree](02-gtr.md#when-sources-disagree)) |
+| Code and documentation style | Not written down. The harness only says "match what's already there, or failing that, the conventions chosen in the first GTR and the official style guides" | Existing code and design docs. On a new project, the conventions chosen in the first GTR and the official style guides for your language and framework |
+| How to write a GTR | Only the headings of the required sections | Each individual GTR |
+
+Copy a spec into the harness and that copy goes stale while the code and design docs move on. For specs and conventions, the harness should only say where to look and what to match. How to present things to people (when to use a diagram, how long a text may be) is different: it stays the same from task to task, so it does belong in the harness (see [Make everything people see quick to judge](04-ztr.md#make-everything-people-see-quick-to-judge)).
 
 ### Handling duplicates
 
@@ -111,10 +156,6 @@ The default is DRY: keep one original and refer to it from everywhere else. Dupl
 
 - When something is duplicated, the lead agent writes next to the original: "Also in X. Change both."
 - When in doubt, choose whichever makes the AI fail less often.
-
-### Clean up regularly
-
-Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and alerts the lead agent when either one passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, has AI from other providers review the result, and reports what changed. It doesn't ask for permission to start. It needs a person's approval only if a change would loosen the AI's permissions or a gate, or alter who has the authority to decide what.
 
 ## Enforcing rules with guardrails
 
@@ -160,19 +201,6 @@ Things get past guardrails, depending on how they are built.
 
 So for every guardrail, the lead agent keeps at least one line in the instruction file saying what it protects. If any row above applies, it also keeps the full rule, with its conditions, exceptions, and reasons, and adds: "The X guardrail blocks this. Follow the rule even when the guardrail stays silent."
 
-### Told twice? Build a safeguard
-
-When a person has pointed out problems with the same root cause twice, the lead agent doesn't just add another written rule. The AI in the next session won't remember being corrected in the last one. "I'll be more careful next time" fixes nothing.
-
-<img src="images/root.svg" alt="Where to stop a repeated mistake, closest to the source first: design (make the mistake impossible), types (a mistake won't build), static analysis (found before it runs), tests (found by running it), and guardrails (block the AI's action). A written rule alone is the last resort">
-
-1. Work through the diagram from the left and find the first place that can prevent it.
-2. For a new check or guardrail, prefer what costs no context, meaning check scripts (and their tests) that run without the AI reading them. First see whether adding a case to an existing guardrail or check is enough.
-3. Add a test case that proves it really catches the problem.
-4. For what can't be detected automatically, such as paraphrases and misread meaning, write down why, and what will catch it instead: a step written into a skill, or something for reviewers to look for.
-
-Use guardrails that warn by adding text sparingly. Everything they add takes up context.
-
 ### Test the guardrails too
 
 The lead agent uses examples to check that each guardrail blocks what it should and lets correct actions through. After changing a guardrail, it runs every example before putting it to use. When something is blocked by mistake, it adds that case to the tests before fixing the guardrail. As with product code, it breaks the guardrail's checks on purpose and sees whether an example fails (see mutation testing in [chapter 2](02-gtr.md#test-the-tests)). If none does, it adds one that covers that check.
@@ -202,6 +230,58 @@ To find out whether a rule can be shortened, the lead agent runs an A/B test.
 - A single run is subject to the model's non-determinism. Run each situation several times.
 - Use the same model and reasoning effort for A and B, and record both. When the lead agent moves to a new model, don't carry over old results; measure again. The same effort level can behave differently from model to model, so choose the level again for the new model before measuring.
 - If the test has the lead agent swap out the real instruction files, run it when no other AI is working, and confirm afterward that the originals are back.
+
+## Fix the harness every day
+
+<img src="images/loop.svg" alt="A daily loop of four steps: use, notice, fix, verify. The AI or a person notices a problem, and the AI fixes it, then verifies the fix with guardrail tests and a review by another provider's AI. People only report problems">
+
+- A harness is never finished. Models, tools, and projects all change. Expect the details to go stale quickly, and when something feels off in daily use, fix it then rather than putting it off.
+- Problems show up only when a harness is used in real work every day. If it's just built and handed out, no one sees how it gets used, and it goes unfixed when the model changes.
+- The lead agent keeps the harness in git. If a change breaks something, the harness can be compared with the last good version and rolled back. The lead agent also sets up automatic backups somewhere outside the work machine. If the whole folder is deleted and there is no other copy, the git history is gone too.
+
+**Two events matter most as reasons to fix the harness.** The aim is for the AI to settle every question without asking a person.
+
+| What happened | What to fix |
+|---|---|
+| The AI couldn't settle something and asked a person | Find out what would have let it settle the question, and add the missing source or research step to the harness. Record the person's answer too, so it can be looked up next time |
+| The AI got something wrong | Don't stop at fixing the work itself. Find out whether it missed a source or misread one, then fix the harness so the same mistake doesn't happen again. Don't try to prevent it by asking people more often |
+
+In both cases, the lead agent investigates and fixes the harness the first time this happens, without waiting to be told. It needs a person's approval only to loosen the AI's permissions or a gate, or to change who has the authority to decide what, including adding someone new (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)).
+
+**Update the harness the same way you build the product.** People neither write nor read the rules or the hook code ([ZTR](04-ztr.md)). The AI wrote them and keeps a record of why, so it knows the harness better than any person does.
+
+When a person notices a problem, they describe it and just say "fix the harness." They must not say where or how to fix it, as in "put it in CLAUDE.md," "make it a skill," or "block it with a hook." Otherwise, the AI builds exactly that, even when another fix would work better.
+
+The lead agent looks into the current rules and why they were added, decides what to change and how, and writes it up in a [GTR](02-gtr.md). It then makes the change and has AI from other providers review it ([XPR](03-xpr.md)). For the detailed steps, see [Every time you add a rule](#every-time-you-add-a-rule).
+
+### Every time you add a rule
+
+Whenever a rule is added, changed, or removed, have the lead agent do the following. Make this a skill too.
+
+1. Before writing, search every layer for a rule that already says the same thing, including in different words. If there is one, change it instead of adding another.
+2. Decide where it goes (see [What goes where](#what-goes-where)).
+3. Don't tack it on. Reread the section and rework it so nothing overlaps or conflicts.
+4. If there are duplicates (see [Handling duplicates](#handling-duplicates)), update all of them.
+5. Check that the guardrail's message and the terms it looks for still match the rule. If the guardrail changes, run its tests.
+6. Show it to another provider's AI ([XPR](03-xpr.md)).
+7. Commit it to git.
+
+### Told twice? Build a safeguard
+
+When a person has pointed out problems with the same root cause twice, the lead agent doesn't just add another written rule. The AI in the next session won't remember being corrected in the last one. "I'll be more careful next time" fixes nothing.
+
+<img src="images/root.svg" alt="Where to stop a repeated mistake, closest to the source first: design (make the mistake impossible), types (a mistake won't build), static analysis (found before it runs), tests (found by running it), and guardrails (block the AI's action). A written rule alone is the last resort">
+
+1. Work through the diagram from the left and find the first place that can prevent it.
+2. For a new check or guardrail, prefer what costs no context, meaning check scripts (and their tests) that run without the AI reading them. First see whether adding a case to an existing guardrail or check is enough.
+3. Add a test case that proves it really catches the problem.
+4. For what can't be detected automatically, such as paraphrases and misread meaning, write down why, and what will catch it instead: a step written into a skill, or something for reviewers to look for.
+
+Use guardrails that warn by adding text sparingly. Everything they add takes up context.
+
+### Clean up regularly
+
+Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and alerts the lead agent when either one passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, has AI from other providers review the result, and reports what changed. It doesn't ask for permission to start. It needs a person's approval only in the same cases as any other fix.
 
 ---
 

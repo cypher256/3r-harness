@@ -1,4 +1,4 @@
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 3. XPR](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [5. Rules →](05-rules.md)
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 3. XPR](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [5. The harness →](05-rules.md)
 
 # 4. ZTR (Zero-Touch Rule): hands off
 
@@ -94,4 +94,4 @@ This isn't "the AI writes the SQL, and a person runs it and checks the results."
 
 ---
 
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 3. XPR](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [5. Rules →](05-rules.md)
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 3. XPR](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [5. The harness →](05-rules.md)

@@ -1,4 +1,4 @@
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 5. Rules](05-rules.md)
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 5. The harness](05-rules.md)
 
 # 6. Getting started
 
@@ -39,7 +39,7 @@ Have the lead agent build this hook from the start, because "check every source"
 
 Locations go in the instruction file because it's loaded every session. In memory, the content might never be read (see [What goes where](05-rules.md#what-goes-where)). This table settles what goes where; leave file names and format to the AI, since they depend on the CLI.
 
-Later, when a new source appears or a gap comes to light, the lead agent adds it right away (see [Fix the harness every day](01-overview.md#fix-the-harness-every-day)).
+Later, when a new source appears or a gap comes to light, the lead agent adds it right away (see [Fix the harness every day](05-rules.md#fix-the-harness-every-day)).
 
 ## The order
 
@@ -89,7 +89,7 @@ Follow these steps in order. Building a harness is a task too, so it runs the wa
 
 ### Add to it as you use it
 
-Use it every day and add what's missing. Have the lead agent fix the mistakes it notices on its own, writing a GTR first. When you notice something it hasn't, report it in chat (see [Fix the harness every day](01-overview.md#fix-the-harness-every-day)).
+Use it every day and add what's missing. Have the lead agent fix the mistakes it notices on its own, writing a GTR first. When you notice something it hasn't, report it in chat (see [Fix the harness every day](05-rules.md#fix-the-harness-every-day)).
 
 For what you can add later, see the diagram in [What to build](05-rules.md#what-to-build). Have the lead agent build only what you need, following the same steps as the foundation.
 
@@ -110,4 +110,4 @@ These docs leave out CLI-specific syntax, such as hook event names, how to block
 
 ---
 
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 5. Rules](05-rules.md)
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 5. The harness](05-rules.md)

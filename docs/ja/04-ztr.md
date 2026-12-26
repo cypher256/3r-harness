@@ -1,6 +1,6 @@
 <p align="right"><a href="../04-ztr.md">English</a></p>
 
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 3. XPR](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [5. 規則を作り、守らせ、測る →](05-rules.md)
+[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 3. XPR](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [5. ハーネス →](05-rules.md)
 
 # 4. ZTR（Zero-Touch Rule）：人は触らない
 
@@ -96,4 +96,4 @@
 
 ---
 
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 3. XPR](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [5. 規則を作り、守らせ、測る →](05-rules.md)
+[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 3. XPR](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [5. ハーネス →](05-rules.md)
