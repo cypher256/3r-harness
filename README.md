@@ -1,6 +1,6 @@
 # Claude, GPT, Gemini: One Builds, the Others Review. Humans Don't Touch the Code.
 
-<img src="docs/images/hero.svg" alt="You say what you want in one or two sentences, AI sends back a plan, and you judge it before any code is written. From there to the merge, AI does everything, and you never touch the code. One AI (for example, Claude) gathers the facts, plans, codes, tests, and fixes. AIs from other providers (for example, GPT and Gemini) each review the work and send back what the first one missed. This repeats until no critical findings remain, and then the first AI merges">
+<img src="docs/images/hero.svg" alt="You say what you want in one or two sentences, AI sends back a plan, and you judge it before any code is written. From there to the merge, AI does everything, and you never touch the code. The lead agent (for example, Claude) gathers the facts, plans, codes, tests, and fixes. The reviewer agents, AIs from other providers (for example, GPT and Gemini), each review the work and send back what the lead agent missed. This repeats until no critical findings remain, and then the lead agent merges">
 
 **3R Harness** is a methodology for handing development over to AI. It runs on **cross-provider orchestration**: one AI, the lead agent (the **cross-provider orchestrator**), does the building, and it calls on AI from other providers for advice on the approach, a second answer to compare with its own, and reviews of what it builds. You no longer have to read all the code, so one person can run many tasks at once.
 
@@ -10,7 +10,7 @@ There's no ready-made harness (the rules, skills, and hooks that your AI runs in
 
 ## One person, many tasks at once
 
-<img src="docs/images/team.svg" alt="One person gives AI several tasks at once and makes the decisions. In every task, one AI (for example, Claude) builds, and AIs from other providers (for example, GPT and Gemini) review. The AIs also coordinate with each other across tasks">
+<img src="docs/images/team.svg" alt="One person gives AI several tasks at once and makes the decisions. In every task, a lead agent (for example, Claude) builds, and reviewer agents from other providers (for example, GPT and Gemini) review. The lead agents decide together who does what and in what order, and they read each other's GTRs to stay aligned. Because they coordinate on their own, you can add as many more tasks as you like">
 
 The goal of 3R is for one person to do the work of 100. Three things make that possible.
 
@@ -22,7 +22,7 @@ The goal of 3R is for one person to do the work of 100. Three things make that p
 
 ## Why people don't need to read the code
 
-<img src="docs/images/why.svg" alt="In the usual approach, a person reads all the code after AI builds it, so the more AI writes, the more there is to read. With 3R, AI researches the facts and writes a plan, other AIs review the plan, you judge whether it is right, AI builds from the plan, other AIs check the code against the plan, and then the code is merged. GTR is the record of the facts and the plan, XPR is the review of both the plan and the code by other providers' AIs, and ZTR means that only AI writes and fixes, from start to finish">
+<img src="docs/images/why.svg" alt="In the usual approach, a person reads all the code after AI builds it, so the more AI writes, the more there is to read. With 3R, the lead agent researches the facts and writes a plan, the reviewer agents review the plan, you judge whether it is right, the lead agent builds from the plan, the reviewer agents check the code against the plan, the lead agent fixes whatever doesn't match, and then the code is merged. GTR is the record of the facts and the plan, XPR is the review of both the plan and the code by other providers' AIs, and ZTR means that only AI writes and fixes, from start to finish">
 
 You judge the plan, not the code. AI writes the plan first, with the facts it found and the reasons behind each decision. You decide whether it's right for the system as a whole. After that, AI from another provider checks the code and its tests against the plan, and the lead agent fixes whatever doesn't match before the merge.
 

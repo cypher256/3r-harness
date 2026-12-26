@@ -63,12 +63,13 @@ Start with a foundation you can build on. It doesn't have to be perfect, but it 
 
 | What the foundation needs | Where |
 |---|---|
-| How every task runs: write a GTR first ([chapter 2](02-gtr.md)), ask AI from other providers for a consultation before hard-to-reverse decisions, a cross-check before answering, and a review of the finished work ([chapter 3](03-xpr.md)), and keep people hands-off ([chapter 4](04-ztr.md)) | Instruction file |
+| How every task runs: write a GTR first ([chapter 2](02-gtr.md)); consult reviewer agents from other providers before hard-to-reverse decisions, cross-check answers with them, and have them review the finished work ([chapter 3](03-xpr.md)); let only AI write and fix ([chapter 4](04-ztr.md)); and have lead agents coordinate when tasks run side by side (see [Lead agents coordinate with each other](01-overview.md#lead-agents-coordinate-with-each-other)) | Instruction file |
 | The rule to check every source, and the list of sources (see [Record where your sources are first](#record-where-your-sources-are-first)) | Instruction file |
 | Who decides what, what may be sent to other providers' AI, and which actions need a person's approval | Instruction file |
 | How to write a GTR (required sections and the review log) | Skill |
 | How to read the sources (those that need a command or a search) | Skill |
 | How to ask AI from other providers for consultations, cross-checks, and reviews (the command to call them, what to hand over, when to stop reviewing) | Skill |
+| If you run tasks side by side: how to find the other lead agents and reach them | Skill |
 | A safeguard that sends the AI back when it states a conclusion with sources left unchecked | Hook |
 | A safeguard that blocks writing code until the task has a GTR | Hook |
 
@@ -80,7 +81,7 @@ If you run the agent without permission prompts, also have it build the hooks th
 
 Follow these steps in order. Building a harness is a task too, so it runs the way every later task will. There are no skills yet, so the lead agent follows chapters 2 and 3 directly for how to write the GTR and how to work with AI from other providers.
 
-1. Have the lead agent read chapters 2 to 5, then ask: "Build the foundation with the CLIs we have here."
+1. Have the lead agent read chapters 1 to 5, then ask: "Build the foundation with the CLIs we have here."
 2. The lead agent sets up its share of [What you need](#what-you-need). You decide what may be sent to other providers' AI. Until you do, nothing goes to the reviewer agents.
 3. The lead agent gathers the locations of your sources and shows you the list (see the section above).
 4. It consults the reviewer agents on the approach, writes the plan for the foundation in a GTR, and revises it through review (XPR).
