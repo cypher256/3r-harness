@@ -55,7 +55,7 @@ A harness is the framework that an AI agent runs inside. Here it means three thi
 |---|---|---|
 | Rules | What the agent must always follow (instruction files such as CLAUDE.md, AGENTS.md, and GEMINI.md) | Loaded at the start of every session |
 | Skills | Reusable workflows for recurring jobs | Read only when needed |
-| Guardrails | Hooks that run before or after the agent acts, and block or flag anything that breaks a rule | Run on every action |
+| Guardrails | Hooks that run before or after the agent acts, and block or flag anything that breaks a rule | Run every time the agent takes an action they are set for |
 
 An agent works in a loop: research, build, check, fix. The harness wraps that loop from the outside so the agent doesn't keep making the same mistakes.
 
@@ -133,7 +133,7 @@ Copy a spec into the harness and that copy goes stale while the code and design 
 
 ## Keep human decisions to a minimum
 
-People become the bottleneck in any task they are part of, so the ideal is no human in the loop (see [Goals](../README.md#goals)). People don't read the code. For now they step in only at the points below, where a human decision is needed, and the list is meant to shrink over time. This is one way to place the human in human-in-the-loop (HITL). Even when a question seems to need a person, the agent researches it first (see [Sorting open questions](02-gtr.md#sorting-open-questions)).
+People become the bottleneck in any task they are part of, so the ideal is no human in the loop (see [One person, many tasks at once](../README.md#one-person-many-tasks-at-once)). People don't read the code. For now they step in only at the points below, where a human decision is needed, and the list is meant to shrink over time. This is one way to place the human in human-in-the-loop (HITL). Even when a question seems to need a person, the agent researches it first (see [Sorting open questions](02-gtr.md#sorting-open-questions)).
 
 | Decision | Why a person makes it |
 |---|---|
