@@ -150,6 +150,13 @@ if (sky) {
   addEventListener('resize', () => { measure(); resize(); placeTags(); dirty = true; });
   document.fonts?.ready.then(() => { measure(); dirty = true; });
   $('#sky').addEventListener('webglcontextlost', () => { root.classList.remove('live'); root.classList.add('plain'); });
+  // A link to one scene opens where its picture is complete, not where it starts to move
+  const arrive = () => {
+    const k = scenes.findIndex(s => s.id && '#' + s.id === location.hash);
+    if (k > 0) { stop(); measure(); scrollTo({ top: tops[k][0] + (k < last ? (tops[k][1] - innerHeight) * .8 : 0), behavior: 'instant' }); }
+  };
+  addEventListener('hashchange', arrive);
+  if (document.readyState === 'complete') arrive(); else addEventListener('load', () => requestAnimationFrame(arrive));
   window.__sky = { play, picture, stats: () => ({ dpr, slow }) };
   requestAnimationFrame(tick);
 }
