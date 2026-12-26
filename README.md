@@ -4,7 +4,7 @@
 
 **3R Harness** is a methodology for handing development over to AI. It runs on **cross-provider orchestration**: one AI, the lead agent (the **cross-provider orchestrator**), does the building, and it calls on AI from other providers for advice on the approach, a second answer to compare with its own, and reviews of what it builds. You no longer have to read all the code, so one person can run many tasks at once.
 
-There's no ready-made harness (the rules, skills, and hooks that your AI runs inside) to download. You paste one prompt, and your own AI builds a harness that fits your project.
+All you need to start is one coding agent. Paste the [quick start prompt](#quick-start-have-your-ai-build-your-3r-harness) into it, and it builds a harness (the rules, skills, and hooks that your AI runs inside) that fits your project.
 
 **[Try it](#quick-start-have-your-ai-build-your-3r-harness)** &nbsp;|&nbsp; **[Is AI-written code safe?](#but-ai-written-code-isnt-safe)** &nbsp;|&nbsp; **[Results so far](#results-so-far)**
 
@@ -18,7 +18,23 @@ The goal of 3R is for one person to do the work of 100. Three things make that p
 - **You can let go of the code.** Research, review, and automated checks (tests, static analysis) do the checking you would otherwise do by reading.
 - **The more you use it, the better it gets.** Every decision is recorded with its reason, and every failure leads to a safeguard against it. The AI on the next task starts with all of that, so it asks you less and repeats fewer mistakes.
 
-[How to keep work moving, and how lead agents coordinate →](docs/01-overview.md#never-leave-anyone-waiting)
+[How to keep work moving, and how lead agents coordinate →](docs/04-ztr.md#never-leave-anyone-waiting)
+
+## Quick start: have your AI build your 3R harness
+
+A harness is the framework your AI runs inside: rules, skills, hooks, and so on. Your own agent reads these docs and builds a 3R harness that fits your environment and your project. Paste this into your coding agent:
+
+```text
+Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md, and follow it in order to build the 3R Harness foundation in this environment. If there are sources you can't find on your own, ask me where they are and write the locations into the harness. Before sending anything to another provider's AI, ask me what may be sent. Tell me only what I have to decide or do myself.
+```
+
+The agent you paste this into sets up the rest, including the reviewer agents.
+
+What you get first is a foundation to build on: the rules for running every task with GTR, XPR, and ZTR ([explained below](#why-people-dont-need-to-read-the-code)), and a list of where to find your sources (code, tickets, chat, documents, and so on). Once it's ready, describe what you want built in a sentence or two. The agent takes it from there. As you use the harness, keep improving it the same way, with GTR, XPR, and ZTR (see [Fix the harness every day](docs/05-rules.md#fix-the-harness-every-day)).
+
+There's no ready-made harness here, on purpose: a harness grows around your environment and the mistakes your AI makes, and the syntax for hooks and skills changes from one CLI release to the next. There's no fixed format for the task record (GTR), either, because what fits depends on your role, your organization, and the size of the project. Instead, these docs describe what to check, when to check it, what to block, and why.
+
+[What to set up first, and what to add later →](docs/06-getting-started.md)
 
 ## Why people don't need to read the code
 
@@ -36,11 +52,11 @@ Three Rs make this work: Record, Review, and Rule. Take one away, and people end
 
 | Part | What it does |
 |---|---|
-| **GTR**<br>Grounded Task **Record** | This is the plan described above. It goes beyond a design doc: it also records who decided what and why, which options were rejected, what went wrong along the way and how it was solved, and the results. [Chapter 2 →](docs/02-gtr.md) |
+| **GTR**<br>Grounded Task **Record** | This is the plan described above. It goes beyond a design doc: it also records who decided what and why, which options were rejected, what went wrong along the way and how it was solved, and the results. [Chapter 1 →](docs/01-gtr.md) |
 | **XPR**<br>Cross-Provider **Review** | AI from other providers (the reviewer agents) advises, cross-checks, and reviews both the plan and the code. The lead agent decides which findings to accept, because it knows the task best. [Chapter 3 →](docs/03-xpr.md) |
 | **ZTR**<br>Zero-Touch **Rule** | Only AI writes and fixes. People make the decisions. [Chapter 4 →](docs/04-ztr.md) |
 
-[What people used to look at, what they look at now, and what a PR is for →](docs/01-overview.md#why-people-dont-need-to-read-the-code)
+[What people used to look at, what they look at now, and what a PR is for →](docs/04-ztr.md#why-people-dont-need-to-read-the-code)
 
 ## Why the reviewers come from other providers
 
@@ -49,6 +65,20 @@ Three Rs make this work: Record, Review, and Rule. Take one away, and people end
 The lead agent's own review does catch mistakes. But if every reviewer comes from the same provider, the misses they share tend to remain. AI from another provider often misses different things. So the lead agent reviews and fixes its own work first, and then AI from other providers looks for what's left.
 
 [Why another provider's AI, and when to ask →](docs/03-xpr.md#why-another-providers-ai)
+
+## What you do, and what you never do
+
+<img src="docs/images/you.svg" alt="Three examples of how large your share of the work is and when you step in. With a tool just for you (if it breaks, only you are affected), you ask, and AI does everything from the plan to production. With a team's service, you ask, AI researches and plans, you judge the plan, AI builds, merges, and tests, and a designated approver signs off on the release after checking the spec and the behavior, not the code. With part of a large system, your share ends when AI merges into the development branch, and testing, release meetings, and so on follow your organization's process. However large your share is, you work the same way, and nobody reads the code">
+
+3R covers your share of the work. Within your share, AI does the writing, the fixing, and the merging. How large your share is depends on the project.
+
+- **Normally, you step in when you ask and when you judge the plan.** For a tool where a failure affects only you, asking can be enough. In between, the lead agent asks you only when the AIs can't settle something themselves, or when something you decided would have to change. If a question can wait until after the merge, you answer it then.
+- **Merging is separate from releasing to production.** Here, merging means merging into the branch that holds your share of the work, such as the development branch. If your share includes production, you also set the conditions for a release in advance, such as who approves it.
+- **Approving a release doesn't mean approving the code.** The approver looks at the spec, such as features and screens, and at how the system actually behaves. In 3R, nobody reads the code, and that includes the approver.
+- **AI writes 100% of the code, and the tests, design docs, tickets, and PRs, too.** You don't even fix a typo yourself. Ask the AI, and it also looks for the same typo everywhere else and leaves a record. When a person edits by hand, the AI doesn't know about the change.
+- **Taking your hands off the code doesn't take you off the hook.** You still decide what gets built and answer for the result. So the AI gives you diagrams, annotated screenshots, and short text so you can decide quickly.
+
+[Why hands off, and where the lines are →](docs/04-ztr.md)
 
 ## "But AI-written code isn't safe"
 
@@ -60,39 +90,7 @@ An AI actually told me this. More than once. If you've had AI write code, you've
 
 AI does all of this work. When a check doesn't apply to a change, it writes down why. The lead agent checks that the tests aren't too easy to pass, and AI from other providers reviews them along with the code. None of this guarantees zero problems, but when one slips through, the fix includes something that stops the same cause from coming back.
 
-[All 13 doubts, and what AI does about each one →](docs/02-gtr.md#quality-sections) &nbsp;&nbsp;|&nbsp;&nbsp; [How to get rules followed →](docs/05-rules.md#putting-everything-in-the-instruction-file-doesnt-work)
-
-## What you do, and what you never do
-
-<img src="docs/images/you.svg" alt="Three examples of how large your share of the work is and when you step in. With a tool just for you (if it breaks, only you are affected), you ask, and AI does everything from the plan to production. With a team's service, you ask, AI researches and plans, you judge the plan, AI builds, merges, and tests, and a designated approver signs off on the release after checking the spec and the behavior, not the code. With part of a large system, your share ends when AI merges into the development branch, and testing, release meetings, and so on follow your organization's process. However large your share is, you work the same way, and nobody reads the code">
-
-3R covers your share of the work. Within your share, AI does the writing, the fixing, and the merging. Merging here means merging into the branch you work from, which is separate from releasing to production. How large your share is depends on the project.
-
-Normally, you step in when you ask and when you judge the plan. For a tool where a failure affects only you, asking can be enough. In between, the lead agent asks you only when the AIs can't settle something themselves, or when something you decided would have to change. If a question could wait until after the merge, you answer it then.
-
-If your share includes production, you also set the conditions for a release in advance, such as who approves it. Approving a release doesn't mean approving the code. The approver looks at the spec, such as features and screens, and at how the system actually behaves. In 3R, nobody reads the code, and that includes the approver.
-
-**AI writes 100% of the code, and the tests, design docs, tickets, and PRs, too.** You don't even fix a typo yourself. Ask the AI, and it also looks for the same typo everywhere else and leaves a record. When a person edits by hand, the AI doesn't know about the change.
-
-Taking your hands off the code doesn't take you off the hook. You still decide what gets built and answer for the result. So the AI gives you diagrams, annotated screenshots, and short text so you can decide quickly.
-
-[Why hands off, and where the lines are →](docs/04-ztr.md)
-
-## Quick start: have your AI build your 3R harness
-
-A harness is the framework your AI runs inside: rules, skills, hooks, and so on. Your own agent reads these docs and builds a 3R harness that fits your environment and your project. Paste this into your coding agent:
-
-```text
-Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md, and follow it in order to build the 3R Harness foundation in this environment. If there are sources you can't find on your own, ask me where they are and write the locations into the harness. Before sending anything to another provider's AI, ask me what may be sent. Tell me only what I have to decide or do myself.
-```
-
-You need one coding agent to start with. It sets up the rest.
-
-What you get first is a foundation to build on: the rules for running every task with GTR, XPR, and ZTR, and a list of where to find your sources (code, tickets, chat, documents, and so on). Once it's ready, describe what you want built in a sentence or two. The agent takes it from there. As you use the harness, keep improving it the same way, with GTR, XPR, and ZTR (see [Fix the harness every day](docs/05-rules.md#fix-the-harness-every-day)).
-
-There's no ready-made harness here, on purpose: a harness grows around your environment and the mistakes your AI makes, and the syntax for hooks and skills changes from one CLI release to the next. There's no fixed GTR format, either, because what fits depends on your role, your organization, and the size of the project. Instead, these docs describe what to check, when to check it, what to block, and why.
-
-[What to set up first, and what to add later →](docs/06-getting-started.md)
+[All 13 doubts, and what AI does about each one →](docs/02-sources-and-quality.md#quality-sections) &nbsp;&nbsp;|&nbsp;&nbsp; [How to get rules followed →](docs/05-rules.md#putting-everything-in-the-instruction-file-doesnt-work)
 
 ## "But AI can't handle large or existing codebases"
 
@@ -103,7 +101,7 @@ Critics say the demos that wow people on social media are mostly one person's ne
 
 A single new repository is enough to start. The day after its first release, it counts as existing code too, so work the same way from the very first task.
 
-[What to research, and how far back →](docs/02-gtr.md)
+[What to research, and how far back →](docs/02-sources-and-quality.md#grounding-sources)
 
 ## "Aren't the AI vendors' own methods enough?"
 
@@ -117,7 +115,7 @@ OpenAI has published a case where it [built a product of its own with no hand-wr
 
 Vendor docs naturally center on the vendor's own AI. 3R defines how to combine AIs from different providers: when to ask, what to hand over, and when to stop.
 
-[When the spec isn't yours to decide →](docs/01-overview.md#when-the-spec-isnt-yours-to-decide)
+[When the spec isn't yours to decide →](docs/04-ztr.md#when-the-spec-isnt-yours-to-decide)
 
 ## Results so far
 
@@ -139,14 +137,14 @@ These figures come from the records of development done with 3R. Yours will vary
 
 | Chapter | What it covers |
 |---|---|
-| [1. Roles and workflow](docs/01-overview.md) | Why people don't need to read the code, what they look at instead, what a PR is for, which decisions stay with people, what changes when the spec isn't yours to decide, how to run many tasks without waiting, how lead agents coordinate, how to check delegated work, and what counts as done |
-| [2. GTR: the task record](docs/02-gtr.md) | Growing your own format, grounding sources, what to record, keeping the GTR up to date while building, the review log, and the GTR View |
-| [3. XPR: working with AI from other providers](docs/03-xpr.md) | When to consult, cross-check, and review; what to hand over; when to stop; and what must never be sent to another provider |
-| [4. ZTR: hands off](docs/04-ztr.md) | Why people don't touch the artifacts, the tools, or the reviewer agents, and why requests go only to the lead agent. How to make what people see quick to judge. How the AI handles a database, from creation to teardown |
-| [5. The harness](docs/05-rules.md) | What a harness is, why an instruction file alone isn't enough, a map of the skills and hooks to build, one source of rules for every AI, where each rule lives, how to write design principles as rules, enforcing rules with guardrails, measuring whether they work, and fixing the harness every day |
+| [1. GTR: the task record](docs/01-gtr.md) | What to record for each task, and how to keep it up to date while building |
+| [2. Sources and quality](docs/02-sources-and-quality.md) | What to research before building, and how quality is built in and checked |
+| [3. XPR: working with AI from other providers](docs/03-xpr.md) | When to consult, cross-check, and review; what to hand over; and when to stop |
+| [4. ZTR: roles and workflow](docs/04-ztr.md) | Why people don't need to read the code, what they decide, and how to run many tasks at once |
+| [5. The harness](docs/05-rules.md) | How to build the rules, skills, and hooks, make sure the AI follows them, and keep fixing them |
 | [6. Getting started](docs/06-getting-started.md) | What to set up first, what to add later, and what each CLI offers |
 
-## Before you read
+## What to know as you read
 
 - The text uses role names (lead agent, reviewer agent). Where the title and examples say Claude, GPT, or Gemini, substitute whichever AI you use.
 - These docs stick to ideas and mechanisms so that they work for any country, company, language, or product, at any scale. Substitute your own CLI syntax, ticket system, and chat tool. If you don't have one of the sources, record in the GTR that you looked and found nothing, and carry on.
@@ -159,4 +157,4 @@ The text and diagrams are © 2026 cypher256, licensed under [CC BY 4.0](https://
 
 ---
 
-[1. Roles and workflow →](docs/01-overview.md)
+[1. GTR →](docs/01-gtr.md)

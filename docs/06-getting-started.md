@@ -12,7 +12,7 @@ You set up just one thing: your first AI, the lead agent. It sets up the rest. Y
 |---|---|---|
 | A CLI for the lead agent | You | Claude Code, Codex CLI, or Gemini CLI / Antigravity CLI (pick one) |
 | CLIs for one or two reviewer agents from other providers | AI | If Claude leads: Codex CLI and Gemini CLI / Antigravity CLI |
-| A folder for GTRs (task records) | AI | By default, in the same repository as the code. For other choices, see [Key principles](02-gtr.md#key-principles) |
+| A folder for GTRs (task records) | AI | By default, in the same repository as the code. For other choices, see [Key principles](01-gtr.md#key-principles) |
 | git | AI | To keep a history of the harness (rules, skills, guardrails) |
 
 The lead agent must be able to call the reviewer CLIs non-interactively: pass the request as an argument or a file, and get the answer back.
@@ -27,9 +27,9 @@ How far the AI can go depends on the agent and your organization.
 
 ## Record where your sources are first
 
-The AI can't check a [source](02-gtr.md#grounding-sources) it doesn't know about or can't find. And if you only mention one in chat, the AI in the next session won't know about it. So before you start, gather every location known at that point and have the lead agent write them all into the harness. Miss one, and on every task the AI will reach its conclusions without looking there.
+The AI can't check a [source](02-sources-and-quality.md#grounding-sources) it doesn't know about or can't find. And if you only mention one in chat, the AI in the next session won't know about it. So before you start, gather every location known at that point and have the lead agent write them all into the harness. Miss one, and on every task the AI will reach its conclusions without looking there.
 
-1. The lead agent goes down the table of sources in [chapter 2](02-gtr.md#grounding-sources) and finds what it can in your environment: repositories, git history, CI, and so on.
+1. The lead agent goes down the table of sources in [chapter 2](02-sources-and-quality.md#grounding-sources) and finds what it can in your environment: repositories, git history, CI, and so on.
 2. It asks you, all at once and without putting it off, about the ones it couldn't find. You tell it where the chat, tickets, shared drives, wiki, legacy system, and so on are, and arrange any access it's missing. Also tell it which documents are out of date and can't be relied on.
 3. It checks that it can actually read each one, then sorts what it will record as follows. It writes this into the harness when it [builds the foundation](#build-the-foundation-first).
 4. It shows you a list covering every row of the chapter 2 table, each marked "location found," "doesn't exist in this project," or "can't access (why)." Development doesn't start until every row has one of these three. If some sources still can't be accessed, you decide whether to start anyway.
@@ -54,7 +54,7 @@ Later, when a new source appears or a gap comes to light, the lead agent adds it
 | What to add | Why |
 |---|---|
 | Where your sources are ([above](#record-where-your-sources-are-first)) | A GTR is written by checking every source |
-| [GTR](02-gtr.md), [XPR](03-xpr.md), [ZTR](04-ztr.md) | They depend on each other, so put all three in from the start (see [Why people don't need to read the code](01-overview.md#why-people-dont-need-to-read-the-code)). Leave one out, and people end up back in the code |
+| [GTR](01-gtr.md), [XPR](03-xpr.md), [ZTR](04-ztr.md) | They depend on each other, so put all three in from the start (see [Why people don't need to read the code](04-ztr.md#why-people-dont-need-to-read-the-code)). Leave one out, and people end up back in the code |
 | [One source of rules](05-rules.md#one-source-of-rules), [where rules live](05-rules.md#where-rules-live) | Files maintained separately for each AI drift apart |
 | [Enforcing rules with guardrails](05-rules.md#enforcing-rules-with-guardrails) | Beyond the hooks in the foundation, add one wherever you've pointed out the same thing twice. Another written rule would just be broken again |
 | [Measuring whether rules work](05-rules.md#measuring-whether-rules-work) | When you want fewer rules, this tells you which ones can go |
@@ -69,10 +69,10 @@ Start with a foundation you can build on. It doesn't have to be perfect, but it 
 
 | What the foundation needs | Where |
 |---|---|
-| How every task runs: write a GTR first and keep it up to date while building ([chapter 2](02-gtr.md)); consult reviewer agents from other providers before hard-to-reverse decisions, cross-check answers with them, and have them review the finished work ([chapter 3](03-xpr.md)); let only AI write and fix ([chapter 4](04-ztr.md)); and have lead agents coordinate when tasks run side by side (see [Lead agents coordinate with each other](01-overview.md#lead-agents-coordinate-with-each-other)) | Instruction file |
+| How every task runs: write a GTR first and keep it up to date while building ([chapter 1](01-gtr.md)); consult reviewer agents from other providers before hard-to-reverse decisions, cross-check answers with them, and have them review the finished work ([chapter 3](03-xpr.md)); let only AI write and fix ([chapter 4](04-ztr.md)); and have lead agents coordinate when tasks run side by side (see [Lead agents coordinate with each other](04-ztr.md#lead-agents-coordinate-with-each-other)) | Instruction file |
 | The rule to check every source, and the list of sources (see [Record where your sources are first](#record-where-your-sources-are-first)) | Instruction file |
 | Your share of the work (how far to go by default), the conditions for a production release, who decides what, what may be sent to other providers' AI, and which actions need a person's approval | Instruction file |
-| How to write a GTR (which sections to use, what to add and when, and the review log). Start from the examples in chapter 2 and adapt them as you go | Skill |
+| How to write a GTR (which sections to use, what to add and when, and the review log). Start from the examples in chapter 1 and adapt them as you go | Skill |
 | How to read the sources (those that need a command or a search) | Skill |
 | How to ask AI from other providers for consultations, cross-checks, and reviews (the command to call them, what to hand over, when to stop reviewing) | Skill |
 | If you run tasks side by side: how to find the other lead agents and reach them | Skill |
@@ -85,7 +85,7 @@ Have the lead agent decide up front how the hook knows which GTR belongs to the 
 
 If you run the agent without permission prompts, also have it build the hooks that block dangerous actions from the start (see [Don't make a person approve every action](05-rules.md#dont-make-a-person-approve-every-action)).
 
-Follow these steps in order. Building a harness is a task too, so it runs the way every later task will. There are no skills yet, so the lead agent follows chapters 2 and 3 directly for how to write the GTR and how to work with AI from other providers.
+Follow these steps in order. Building a harness is a task too, so it runs the way every later task will. There are no skills yet, so the lead agent works directly from chapters 1 to 3 when it writes the GTR and works with AI from other providers.
 
 1. Use the prompt from the [Quick start](../README.md#quick-start-have-your-ai-build-your-3r-harness) in the README. After this chapter, the lead agent reads chapters 1 to 5 as well.
 2. The lead agent sets up its share of [What you need](#what-you-need). You decide what may be sent to other providers' AI. Until you do, nothing goes to the reviewer agents.

@@ -4,7 +4,7 @@
 
 Every AI gets its rules from one source. Where a rule lives depends on how it gets read, guardrails enforce the ones that keep getting broken, and measuring the effect shows which ones can go. And you keep fixing the harness as you use it.
 
-The lead agent does all the work in this chapter. A person only points out in chat what the AI hasn't noticed, and approves the few changes that need it (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)). Rules, hook code, and hook tests are treated like product code: people neither write them nor read them ([ZTR](04-ztr.md)).
+The lead agent does all the work in this chapter. A person only points out in chat what the AI hasn't noticed, and approves the few changes that need it (see [Keep human decisions to a minimum](04-ztr.md#keep-human-decisions-to-a-minimum)). Rules, hook code, and hook tests are treated like product code: people neither write them nor read them ([ZTR](04-ztr.md)).
 
 ## What a harness is
 
@@ -128,7 +128,7 @@ Each role, such as development, requirements, or operations, has its own harness
 |---|---|---|
 | All projects | What stays the same on every project | Research before answering (rule), how to work with AI from other providers (skill), block dangerous deletes (guardrail) |
 | Some projects | How a family of related projects works | How to run a shared product and check its UI (skill) |
-| One project | Terminology, where the [sources](02-gtr.md#grounding-sources) are, who decides what on this project, and how you work with whoever decides the spec | Where the design docs are (rule), block commits in the wrong format (guardrail) |
+| One project | Terminology, where the [sources](02-sources-and-quality.md#grounding-sources) are, who decides what on this project, and how you work with whoever decides the spec | Where the design docs are (rule), block commits in the wrong format (guardrail) |
 
 "Development" in the figure covers planning, design, implementation, testing, and review.
 
@@ -136,7 +136,7 @@ To choose a layer for a rule, a skill, or a guardrail, ask: "Would this be the s
 
 ### Write down who decides what
 
-The lead agent records people's roles in the harness: who has the authority to decide what. A [GTR](02-gtr.md) traces who decided and who said what, and the same statement carries more weight from someone with the authority to decide than from someone without it. An org chart may exist somewhere, but the AI won't look it up every time. In an instruction file that is read every session, the roles are there whenever the AI weighs a statement.
+The lead agent records people's roles in the harness: who has the authority to decide what. A [GTR](01-gtr.md) traces who decided and who said what, and the same statement carries more weight from someone with the authority to decide than from someone without it. An org chart may exist somewhere, but the AI won't look it up every time. In an instruction file that is read every session, the roles are there whenever the AI weighs a statement.
 
 - Tell the AI who has decision rights over what. For each person, write the name, the role, and what they decide. For example: "A: PM. Decides specs and scope." "B: Release manager. Decides branching and release rules."
 - Split them by layer. People whose authority is the same on every project, such as a department head, go in a shared layer. People whose role depends on the project go in that project's layer. The same person may have different authority on another project.
@@ -155,13 +155,13 @@ The AI already knows the established principles, so naming one is enough. That k
 | Fail fast | Swallows exceptions so everything looks fine |
 | Fix the root cause (no new technical debt) | Adds a branch that hides the symptom, or stops at "it works for now" |
 
-When principles conflict, let the scale of the product and the existing code decide. The results go in the Structure section of the GTR (see [Quality sections](02-gtr.md#quality-sections)).
+When principles conflict, let the scale of the product and the existing code decide. The results go in the Structure section of the GTR (see [Quality sections](02-sources-and-quality.md#quality-sections)).
 
 ### Keep specs and conventions out of the harness
 
 | What | How the harness treats it | Source of truth |
 |---|---|---|
-| Business rules and features | Not written down. The harness only says where to look | Records of decisions made by whoever has the authority to decide ([GTR](02-gtr.md)), and design docs that person approved. For how the system behaves today, check the code (see [When sources disagree](02-gtr.md#when-sources-disagree)) |
+| Business rules and features | Not written down. The harness only says where to look | Records of decisions made by whoever has the authority to decide ([GTR](01-gtr.md)), and design docs that person approved. For how the system behaves today, check the code (see [When sources disagree](02-sources-and-quality.md#when-sources-disagree)) |
 | Code and documentation style | Not written down. The harness only says "match what's already there, or failing that, the conventions chosen in the first GTR and the official style guides" | Existing code and design docs. On a new project, the conventions chosen in the first GTR and the official style guides for your language and framework |
 | How to write a GTR | The instruction file lists only the headings of the sections you've decided to use. How to write them goes in a skill | Each individual GTR |
 
@@ -223,7 +223,7 @@ So for every guardrail, the lead agent keeps at least one line in the instructio
 
 ### Test the guardrails too
 
-The lead agent uses examples to check that each guardrail blocks what it should and lets correct actions through. After changing a guardrail, it runs every example before putting it to use. When something is blocked by mistake, it adds that case to the tests before fixing the guardrail. As with product code, it breaks the guardrail's checks on purpose and sees whether an example fails (see mutation testing in [chapter 2](02-gtr.md#test-the-tests)). If none does, it adds one that covers that check.
+The lead agent uses examples to check that each guardrail blocks what it should and lets correct actions through. After changing a guardrail, it runs every example before putting it to use. When something is blocked by mistake, it adds that case to the tests before fixing the guardrail. As with product code, it breaks the guardrail's checks on purpose and sees whether an example fails (see mutation testing in [chapter 2](02-sources-and-quality.md#test-the-tests)). If none does, it adds one that covers that check.
 
 ## Measuring whether rules work
 
@@ -271,13 +271,13 @@ To find out whether a rule can be shortened, the lead agent runs an A/B test.
 | The AI couldn't settle something and asked a person | Find out what would have let it settle the question, and add the missing source or research step to the harness. Record the person's answer too, so it can be looked up next time |
 | The AI got something wrong | Don't stop at fixing the work itself. Find out whether it missed a source or misread one, then fix the harness so the same mistake doesn't happen again. Don't try to prevent it by asking people more often |
 
-In both cases, the lead agent investigates and fixes the harness the first time this happens, without waiting to be told. It needs a person's approval only to loosen the AI's permissions, a gate, or the conditions for a production release, or to change who has the authority to decide what, including adding someone new (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)).
+In both cases, the lead agent investigates and fixes the harness the first time this happens, without waiting to be told. It needs a person's approval only to loosen the AI's permissions, a gate, or the conditions for a production release, or to change who has the authority to decide what, including adding someone new (see [Keep human decisions to a minimum](04-ztr.md#keep-human-decisions-to-a-minimum)).
 
 **Update the harness the same way you build the product.** The AI wrote the rules and the hook code and keeps a record of why, so it knows the harness better than any person does.
 
 When a person notices a problem, they describe it and just say "fix the harness." They must not say where or how to fix it, as in "put it in CLAUDE.md," "make it a skill," or "block it with a hook." Otherwise, the AI builds exactly that, even when another fix would work better.
 
-The lead agent looks into the current rules and why they were added, decides what to change and how, and writes it up in a [GTR](02-gtr.md). It then makes the change and has AI from other providers review it ([XPR](03-xpr.md)). For the detailed steps, see [Every time you add a rule](#every-time-you-add-a-rule).
+The lead agent looks into the current rules and why they were added, decides what to change and how, and writes it up in a [GTR](01-gtr.md). It then makes the change and has AI from other providers review it ([XPR](03-xpr.md)). For the detailed steps, see [Every time you add a rule](#every-time-you-add-a-rule).
 
 ### Every time you add a rule
 

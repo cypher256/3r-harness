@@ -1,4 +1,4 @@
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. GTR](02-gtr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md)
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. Sources and quality](02-sources-and-quality.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md)
 
 # 3. XPR (Cross-Provider Review): working with AI from other providers
 
@@ -22,10 +22,10 @@ In records from projects run this way, 100% of tasks that had been through self-
 
 <img src="images/blind.svg" alt="Three instances of one provider's AI have overlapping blind spots, so the misses they share remain. With two providers, only what both miss remains, and with three, even less. AIs from different providers can still miss the same thing, so the overlap never reaches zero">
 
-- XPR replaces human code review; it doesn't assist it. Findings don't go to a person: the lead agent decides on them and makes the fixes. Hand them to people, and the more the AI does, the more people have to read (see [Why more checking doesn't wear people out](01-overview.md#why-more-checking-doesnt-wear-people-out)).
+- XPR replaces human code review; it doesn't assist it. Findings don't go to a person: the lead agent decides on them and makes the fixes. Hand them to people, and the more the AI does, the more people have to read (see [Why more checking doesn't wear people out](04-ztr.md#why-more-checking-doesnt-wear-people-out)).
 - The lead agent, not a reviewer, decides which findings to accept because it knows the task best. Even if you add another AI to judge the findings, someone still has to decide whether to accept its judgment.
 - Use at least two providers. Even a single reviewer from another provider helps. In the same records, in the first round after the self-review, each reviewer on its own produced an accepted finding in at least 95% of tasks. A second one is worth having, too: in 81% of the rounds with a critical finding, only one of the two raised one.
-- Plenty of tools already let one provider's AI review another's work. XPR differs in making review part of the whole way of working: every AI gets the same rules (see [One source of rules](05-rules.md#one-source-of-rules)), fixes are finished before the push, and the GTR logs which findings were accepted and why the others were rejected ([chapter 2](02-gtr.md)).
+- Plenty of tools already let one provider's AI review another's work. XPR differs in making review part of the whole way of working: every AI gets the same rules (see [One source of rules](05-rules.md#one-source-of-rules)), fixes are finished before the push, and the GTR logs which findings were accepted and why the others were rejected ([chapter 1](01-gtr.md)).
 
 ## When to ask
 
@@ -47,7 +47,7 @@ These are the typical moments.
   - The lead agent sends the same question in the background before it starts thinking. The two think in parallel, so you wait only as long as the slower one takes.
   - It lowers the reviewer's reasoning effort so the answer comes sooner.
 - Consultations and cross-checks take one pass. The reviewer's answer is still a hypothesis: the lead agent checks it against primary sources before accepting it. If one of them shaped the work, note who was asked and what was accepted next to the decision in the GTR (for a change, in the approach section). This is separate from the log of review rounds.
-- The unit of review is a coherent piece of work, the same unit a [GTR](02-gtr.md) covers: building one feature or service, changing one feature, fixing one bug. Don't review file by file. Split it only where later work builds on a decision and a mistake would be expensive to undo.
+- The unit of review is a coherent piece of work, the same unit a [GTR](01-gtr.md) covers: building one feature or service, changing one feature, fixing one bug. Don't review file by file. Split it only where later work builds on a decision and a mistake would be expensive to undo.
 - The sections from "Running a round" to "The log" cover what happens inside each "Review" box in the diagram above.
 
 ## Running a round
@@ -56,7 +56,7 @@ These are the typical moments.
 
 - Every reviewer reads the same version, in parallel and in the background, while the lead agent does other work. The diagram shows two reviewers, but one, or three or more, works the same way.
 - The lead agent always runs reviewers on the latest model, for consultations and cross-checks too. It updates the CLI before each call, and no model version is hard-coded in the instructions: it picks the provider's newest model in the tier in use, such as the fast one or the deep-reasoning one. If you pin a version, an outdated model keeps reviewing until someone notices that a newer one has been released.
-- The request asks for findings only, with no edits, and for each finding a severity (critical, major, or minor), the evidence, and a fix. What to look for includes incorrect behavior, security holes, and over- or under-engineering (see [Quality sections](02-gtr.md#quality-sections)). Include findings rejected in earlier rounds so they don't come back.
+- The request asks for findings only, with no edits, and for each finding a severity (critical, major, or minor), the evidence, and a fix. What to look for includes incorrect behavior, security holes, and over- or under-engineering (see [Quality sections](02-sources-and-quality.md#quality-sections)). Include findings rejected in earlier rounds so they don't come back.
 - When the implementation is reviewed, send the GTR along with it and have the reviewers check that the code matches it. They also check that anything changed in the GTR during implementation is backed by evidence. When the GTR itself is reviewed, have them check that its facts and decisions are backed by evidence and that nothing was overlooked.
 - Send the full diff. But a diff alone hides contradictions between what changed and what didn't. Even in an ordinary round, add the full text of a few representative files. After restructuring, and in the last round, send the full text of every changed file. For what must not be sent, see [Sending data to another provider safely](#sending-data-to-another-provider-safely).
 - For a finding about behavior, the lead agent writes a test, sees whether it really fails, and decides with the spec in hand.
@@ -77,13 +77,13 @@ The findings in a round decide whether to go on or stop. A critical finding is o
 - If the lead agent made fixes after that last full-text round, the same conditions apply.
 - Always review, but scale the number of rounds and the amount of testing to the risk. Data migrations and hard-to-reproduce bugs get more of both.
 - For a small fix, decide up front where to stop (say, one run of the affected tests and one full run at the end), and don't rerun passing tests when neither code nor configuration has changed.
-- If critical findings persist round after round, or the reviewers disagree and the lead agent can't settle it, it writes the history and the evidence into the GTR and hands the decision to a person (see [Keep human decisions to a minimum](01-overview.md#keep-human-decisions-to-a-minimum)).
+- If critical findings persist round after round, or the reviewers disagree and the lead agent can't settle it, it writes the history and the evidence into the GTR and hands the decision to a person (see [Keep human decisions to a minimum](04-ztr.md#keep-human-decisions-to-a-minimum)).
 - To save usage: if none of a reviewer's findings were accepted in a round, the lead agent can run the next ones with the other reviewer only and bring the first one back for the last full-text round.
 - If a reviewer hits its usage limit, don't call it again until the limit resets, and use the other one in the meantime. If no reviewer is available, write "not reviewed" in the GTR and don't call the work done.
 
 ## The log
 
-Whatever was reviewed (code, design docs, outgoing text, the harness, the GTR itself), the lead agent logs each round in a consistent format at the end of that task's GTR ([chapter 2](02-gtr.md#the-review-log) shows an example). When the GTR itself was reviewed, its findings go in the same place. The review covers the body as it stood then, so adding to the log doesn't call for another round.
+Whatever was reviewed (code, design docs, outgoing text, the harness, the GTR itself), the lead agent logs each round in a consistent format at the end of that task's GTR ([chapter 1](01-gtr.md#the-review-log) shows an example). When the GTR itself was reviewed, its findings go in the same place. The review covers the body as it stood then, so adding to the log doesn't call for another round.
 
 Identify each AI by name, such as Claude or GPT. Log the lead agent's self-review and human decisions as well.
 
@@ -121,4 +121,4 @@ Use the permission settings of the lead agent's CLI to block reads of secret fil
 
 ---
 
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. GTR](02-gtr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md)
+[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. Sources and quality](02-sources-and-quality.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md)
