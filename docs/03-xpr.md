@@ -49,7 +49,7 @@ These are the typical moments.
 - The diagram shows two reviewers, but one, or three or more, works the same way.
 - The lead agent always runs reviewers on the latest model, for consultations and cross-checks too. It updates the CLI before each call, and no model version is hard-coded in the instructions: it picks the provider's newest model in the tier in use, such as the fast one or the deep-reasoning one. If you pin a version, an outdated model keeps reviewing until someone notices that a newer one has been released.
 - Ask for a severity of critical, major, or minor. What to look for includes incorrect behavior, security holes, and over- or under-engineering (see [Quality sections](02-gtr.md#quality-sections)). Include findings rejected in earlier rounds so they don't come back.
-- When the implementation is reviewed, send the GTR along with it and have the reviewers check that the code matches it. When the GTR itself is reviewed, have them check that its facts and decisions are backed by evidence and that nothing was overlooked.
+- When the implementation is reviewed, send the GTR along with it and have the reviewers check that the code matches it. They also check that anything changed in the GTR during implementation is backed by evidence. When the GTR itself is reviewed, have them check that its facts and decisions are backed by evidence and that nothing was overlooked.
 - A diff alone hides contradictions between what changed and what didn't. Even in an ordinary round, add the full text of a few representative files. After restructuring, and in the last round, send the full text of every changed file. For what must not be sent, see [Sending data to another provider safely](#sending-data-to-another-provider-safely).
 - For a finding about behavior, the lead agent writes a test, sees whether it really fails, and decides with the spec in hand.
 - If accepting a finding would make this file differ from others that play the same role, the lead agent doesn't change just this one; it opens a separate task that changes them all.
@@ -67,7 +67,7 @@ Step 4 in the diagram above decides whether to go on or stop. A critical finding
 
 ## The log
 
-Whatever was reviewed (code, design docs, outgoing text, the harness, the GTR itself), the lead agent logs each round in the same format at the end of that task's GTR ([chapter 2](02-gtr.md#the-review-log) shows the format). When the GTR itself was reviewed, its findings go in the same place. The review covers the body as it stood then, so adding to the log doesn't call for another round.
+Whatever was reviewed (code, design docs, outgoing text, the harness, the GTR itself), the lead agent logs each round in a consistent format at the end of that task's GTR ([chapter 2](02-gtr.md#the-review-log) shows an example). When the GTR itself was reviewed, its findings go in the same place. The review covers the body as it stood then, so adding to the log doesn't call for another round.
 
 Identify each AI by name, such as Claude or GPT. Log the lead agent's self-review and human decisions as well.
 

@@ -10,7 +10,13 @@ A GTR combines two kinds of knowledge. One is the domain knowledge and experienc
 
 A new project with no existing system and no past records uses GTRs the same way. The source groups below are the same. Research what exists so far (requirements, conversations where things were decided, official documentation, the wider web), and for what doesn't exist yet (a legacy system, git history) write "looked, found nothing." Then write a GTR from the very first task, so decisions and their background are kept. Years later, that first GTR is where someone will recover this knowledge from.
 
-<img src="images/gtr.svg" alt="The lead agent researches the grounding sources (everything a person would have looked at, within their access rights) in five groups: code and changes, running environments, decisions and conversations, documents, and outside knowledge. The sources include the human's own instructions, typed or dictated, which start the task. The lead agent writes the GTR, and code, tests, and design docs are built from it. The AI on the next task reads it and carries on, and you read it when you check it against what you had in mind or answer an open question. When it helps, the GTR is turned into HTML diagrams (the GTR View, a supplement) so that you and your stakeholders, such as the PM, customers, and other developers, can see the whole picture">
+<img src="images/gtr.svg" alt="The lead agent researches the grounding sources (everything a person would have looked at, within their access rights) in five groups: code and changes, running environments, decisions and conversations, documents, and outside knowledge. The sources include the human's own instructions, typed or dictated, which start the task. The lead agent writes the GTR, and code, tests, and design docs are built from it. If a gap turns up while building, the GTR is updated too. The GTR also holds the current status, the summary of results, and problems and how they were solved. The AI on the next task reads it and carries on, and you read it when you check it against what you had in mind or answer an open question. When it helps, the GTR is turned into HTML diagrams (the GTR View, a supplement) so that you and your stakeholders, such as the PM, customers, and other developers, can see the whole picture">
+
+### Grow your own format
+
+What 3R defines is how a GTR is used, not how it's formatted. You build on researched facts, record decisions and the reasons behind them, and keep the GTR up to date as the work goes on. The section names, their order, and the tables in this chapter are all just examples.
+
+The right format depends on your role, your organization, and the size of the project. Don't try to settle on a perfect one from the start. As you use it, tell the lead agent what you want your GTRs to be like, and have it improve them. That's also why there's no ready-made harness or GTR template here: everyone's will be different, and each one has to grow with use.
 
 ## Key principles
 
@@ -21,12 +27,12 @@ A new project with no existing system and no past records uses GTRs the same way
 | Consult before settling an approach that is hard to reverse | The lead agent sends the facts and options to AI from another provider, hears its opinion, then writes the approach. (What a person decides, such as the overall structure, is still theirs to decide.) A wrong approach found in review after the GTR is written means a rewrite; a consultation can catch it before anything is written (see [When to ask](03-xpr.md#when-to-ask)) |
 | One Markdown file per task, written only by the lead agent | The lead agent records the instructions and decisions people give in chat (including rejected options and why), reports, and any consultations and cross-checks that shaped the work. Conversations disappear when the session ends. The AI on the next task reads this file and carries on, and people read it when they check it against what they had in mind or answer an open question |
 | Keep it where the history is preserved and others can search it | By default, that's the same repository as the code. If the work spans several repositories, use a suitable repository or a shared folder. If GTRs stay only on your own machine, other people and their AI can't look up past decisions |
-| The finished GTR is the source of truth for what gets built | XPR checks the code and its tests against the GTR. That's why people can judge the whole from the GTR without reading the code (see [Why people don't need to read the code](01-overview.md#why-people-dont-need-to-read-the-code)) |
-| Work that builds something always has quality sections | Beyond tests, each change record keeps what was checked before building and before pushing (see [Quality sections](#quality-sections)) |
+| The finished GTR is the source of truth for what gets built | XPR checks the code and its tests against the GTR. That's why people can judge the whole from the GTR without reading the code (see [Why people don't need to read the code](01-overview.md#why-people-dont-need-to-read-the-code)). If the work turns out to need a different approach, the GTR is corrected too, so it never stays out of step with the code (see [Keep the GTR up to date while building](#keep-the-gtr-up-to-date-while-building)) |
+| When you build something, always record how its quality was checked | Beyond tests, each change record keeps what was checked before building and before pushing (see [Quality sections](#quality-sections)) |
 
 ## The life of a GTR, and when people read it
 
-<img src="images/life.svg" alt="The first request is just a sentence or two on what to build; everything else, including the detailed spec, is left to the AI. The lead agent researches every source and writes the GTR. The person checks whether it matches what they had in mind, says so in conversation if not, and answers any blockers (open questions that need an answer before building). The lead agent rewrites the GTR, and once it matches the intent and no blockers remain, it is complete, and everything runs automatically as the GTR says: implementation, all tests including performance tests, lint, commit, PR, and merge, with the lead agent fixing review findings itself. If any questions that could wait remain after the merge, the person answers them then, and otherwise stays out of it. The lead agent consults the reviewer agents before settling the approach. Reviewer agents review at three points: when the GTR is written and each time it changes in conversation, after all tests and before the commit, and before any outgoing text is posted">
+<img src="images/life.svg" alt="The first request is just a sentence or two on what to build; everything else, including the detailed spec, is left to the AI. The lead agent researches every source and writes the GTR. The person checks whether it matches what they had in mind, says so in conversation if not, and answers any blockers (open questions that need an answer before building). The lead agent rewrites the GTR, and once it matches the intent and no blockers remain, it is complete, and everything runs automatically from the GTR: implementation, all tests including performance tests, lint, commit, PR, and merge, with the lead agent fixing review findings itself. When the lead agent finds a gap while building, it goes back to the sources and fixes the GTR. Throughout the work, it keeps the GTR up to date with facts, plan, decisions, new findings, problems and solutions, the summary of results, what's done, and what's left, including after the merge. If any questions that could wait remain after the merge, the person answers them then, and otherwise stays out of it. The lead agent consults the reviewer agents before settling the approach. Reviewer agents review at three points: when the GTR is written and each time it changes in conversation, after all tests and before the commit, and before any outgoing text is posted">
 
 The lead agent's first GTR is already thorough and consistent as a whole. Even so, a short request doesn't always get the intent across, and the GTR as a whole can miss it. So the person doesn't check the details. They check whether it matches their intent and whether it's right for the system as a whole. If it's off, they say so in conversation, and the lead agent does any further research needed and rewrites the GTR. Sometimes the scope or the approach changes entirely. Once it matches their intent and no blockers (open questions that need an answer before building) remain, the GTR is complete and building starts.
 
@@ -38,7 +44,29 @@ In practice, few tasks are held up by an unanswered question, thanks to the GTR 
 
 The request about what to build is short because the detailed spec and the implementation approach are all left to the lead agent. In 3R, a person doesn't spell out the details up front. The AI does the research and the thinking. AI vendors also recommend stating the goal and leaving the thinking to the model, rather than scripting each step ([Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [OpenAI](https://developers.openai.com/api/docs/guides/reasoning-best-practices)). How to research and how to proceed are delivered to the lead agent at the start of every task, even though they stay the same (see [Deliver rules at the moment of use](05-rules.md#deliver-rules-at-the-moment-of-use)). Anything that changes from task to task, such as who reviews, whether to go as far as merging, and who to tell at the end, belongs in the person's first request.
 
-Releasing to production is separate from merging. A person sets the conditions for a release first, including who approves it, and the lead agent follows them (see [When people step in depends on your share of the work](01-overview.md#when-people-step-in-depends-on-your-share-of-the-work)). If merging deploys straight to production, the same conditions apply to the merge. If a decision comes up during execution that the agents can't settle between them, the lead agent stops and treats it as a blocker: it asks a person, writes the answer into the GTR, and then continues.
+Releasing to production is separate from merging. A person sets the conditions for a release first, including who approves it, and the lead agent follows them (see [When people step in depends on your share of the work](01-overview.md#when-people-step-in-depends-on-your-share-of-the-work)). If merging deploys straight to production, the same conditions apply to the merge.
+
+### Keep the GTR up to date while building
+
+The lead agent completes the GTR with the aim of settling every problem in advance. Even so, once building starts, gaps and questions always turn up. When one does, the lead agent doesn't guess, and it doesn't change only the code. It researches the sources more closely and uses what it learns to correct both the GTR and the code. The lead agent decides the order: it can correct the GTR and then build, or build, confirm that it works, and then write it into the GTR. Either way, the two match by the time the work goes to review.
+
+Closer research settles most of the gaps and questions. The lead agent asks a person only when the AIs still can't settle something after researching it, or when the answer would change something a person decided, such as the scope or the overall structure. In those cases it stops and treats the question as a blocker: it asks, writes the answer into the GTR, and then continues.
+
+A "complete" GTR is one that's ready to build from, not one that's finished. The lead agent keeps adding the following as it happens, rather than all at once at the end.
+
+| When | What goes into the GTR |
+|---|---|
+| The work moves forward | What's done and what's left |
+| A gap or question turns up | Which sources were checked again and what they showed, plus any change to the approach and why |
+| A problem occurs | What happened, what caused it, and how it was solved |
+| After each review | Which findings were accepted or rejected, and what was fixed (see [The review log](#the-review-log)) |
+| Implementation is finished | The summary of results: what changed, what the checks showed, where the work departed from the original plan, and what remains |
+
+This way, the AI on the next task starts from what actually happened, not just the original plan. If it runs into the same problem, the solution is already on record.
+
+You can leave the format to the lead agent. An AI may, for example, start keeping a list of steps and checking them off without being told to. The way it's written gets better with use.
+
+The record doesn't have to stop at the merge, either. As your harness grows, the AI may start writing down what comes next on its own: what to check in integration testing, who needs to do what to the database, or who will contact the team behind another system.
 
 ## Grounding sources
 
@@ -91,7 +119,7 @@ When weighing a record, ask: Who decided? Was it approved? Does it cover the sam
 
 ## Types
 
-| Type | When | Required sections |
+| Type | When | What to record (example sections) |
 |---|---|---|
 | Change | Building or fixing something. One file covers all of it, from research through approach, implementation, testing, and review | Status line, summary of results, researched facts, approach (with rejected options and why), quality sections, open questions, time spent, review log |
 | Investigation | Finding a cause or establishing facts, without changing code | Conclusion, researched facts, proposed approach, open questions, review log |
@@ -154,7 +182,7 @@ A question can wait until after the merge only if anything the answer changes ca
 
 ## The review log
 
-For what "critical" and a round mean, see [Stopping criteria](03-xpr.md#stopping-criteria).
+The log below is one example. For what "critical" and a round mean, see [Stopping criteria](03-xpr.md#stopping-criteria).
 
 ```markdown
 ## Review log

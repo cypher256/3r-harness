@@ -146,7 +146,7 @@ When principles conflict, let the scale of the product and the existing code dec
 |---|---|---|
 | Business rules and features | Not written down. The harness only says where to look | Records of decisions made by whoever has the authority to decide ([GTR](02-gtr.md)), and design docs that person approved. For how the system behaves today, check the code (see [When sources disagree](02-gtr.md#when-sources-disagree)) |
 | Code and documentation style | Not written down. The harness only says "match what's already there, or failing that, the conventions chosen in the first GTR and the official style guides" | Existing code and design docs. On a new project, the conventions chosen in the first GTR and the official style guides for your language and framework |
-| How to write a GTR | Only the headings of the required sections | Each individual GTR |
+| How to write a GTR | Only the headings of the sections you've decided to use | Each individual GTR |
 
 Copy a spec into the harness and that copy goes stale while the code and design docs move on. For specs and conventions, the harness should only say where to look and what to match. How to present things to people (when to use a diagram, how long a text may be) is different: it stays the same from task to task, so it does belong in the harness (see [Make everything people see quick to judge](04-ztr.md#make-everything-people-see-quick-to-judge)).
 
