@@ -4,6 +4,8 @@
 
 You don't have to build all of this at once. Some parts go in from the start, and others can wait until you're used to it. The order is the same for a new project and for one already under way.
 
+<img src="images/steps.svg" alt="Start by having the AI record where your sources are and by adopting GTR, XPR, and ZTR, with two hooks to enforce them. Once you're used to it, add one source of rules and decide where rules live. When you notice mistakes, enforce rules with guardrails. Once the rules pile up, measure whether they work. Keep adding as you go. You ask, and the AI builds it">
+
 ## What you need
 
 You set up just one thing: your first AI, the lead agent. It sets up the rest. You also tell it where to find any sources it can't locate on its own (see [Record where your sources are first](#record-where-your-sources-are-first)). Paste the prompt from the [Quick start](../README.md#quick-start-have-your-ai-build-your-3r-harness) in the README, and the lead agent handles the installs, the configuration, and any steps in the browser.
@@ -47,9 +49,9 @@ Locations go in the instruction file because it's loaded every session. In memor
 
 Later, when a new source appears or a gap comes to light, the lead agent adds it right away (see [Fix the harness every day](05-rules.md#fix-the-harness-every-day)).
 
-## The order
+## What to add, and in what order
 
-<img src="images/steps.svg" alt="Start by having the AI record where your sources are and by adopting GTR, XPR, and ZTR, with two hooks to enforce them. Once you're used to it, add one source of rules and decide where rules live. When you notice mistakes, enforce rules with guardrails. Once the rules pile up, measure whether they work. Keep adding as you go. You ask, and the AI builds it">
+Add things in the order shown in the diagram at the top of this chapter. Here is why each one goes in.
 
 | What to add | Why |
 |---|---|

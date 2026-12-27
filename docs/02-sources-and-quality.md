@@ -4,6 +4,8 @@
 
 This chapter covers two parts of what goes into a [GTR](01-gtr.md): what to research before building (the sources), and how quality is built in and checked.
 
+<img src="images/research.svg" alt="The whole of this chapter, from research to quality. First, check every source: code, history, tickets, chat, documents, official documentation, and the web. If reading alone can't settle something, prototype it; if reading settles it, write it down. The facts go into the GTR, with one of three results for each source: checked, nothing found, or no access. Then build in quality: plan it before building, and check it afterward">
+
 ## Grounding sources
 
 The grounding sources are everything a person would have looked at, not only official documents. Skip something a person would have checked, and the AI's judgment suffers for it. The table lists typical sources in five groups.
@@ -29,7 +31,7 @@ The grounding sources are everything a person would have looked at, not only off
 | | Shared drives | Documents received from others, and agreed rules |
 | | Notes and wikis | What people wrote down for themselves or the team. Unofficial, but they may explain why |
 | **Outside knowledge** | Official sources | Specifications, pricing, defaults, and version changes for libraries, products, and cloud services, plus laws and industry standards. Check documentation, release notes, and official machine-readable data. Don't settle for memory or another AI's answer |
-| | The wider web | What official sources don't cover, such as known bugs and other people's experience. Verify before relying on it |
+| | The wider web | What official sources don't cover, such as known bugs, other people's experience, and industry trends. Verify before relying on it |
 
 - At the start, gather every location and have the lead agent write them into the harness (see [Record where your sources are first](06-getting-started.md#record-where-your-sources-are-first)).
 - For each source, record one of three things: "checked (what was covered)," "looked, found nothing relevant" (including things that don't exist yet), or "couldn't access (why)." Don't write a conclusion while any source is still blank.

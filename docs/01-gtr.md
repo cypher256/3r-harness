@@ -2,17 +2,29 @@
 
 # 1. GTR (Grounded Task Record): the task record
 
-A GTR is a Markdown record, one per task. It's not just a spec. The lead agent researches the sources down to who said what and when, builds on those facts, and keeps the record up to date after building starts.
+A GTR is a Markdown record, one per task. It's **humanity's collective wisdom, brought to bear on one task**.
+
+<img src="images/fusion.svg" alt="A GTR is humanity's collective wisdom, brought to bear on one task. It draws on three kinds of knowledge. What your people know (why it was built this way, who decided what, past failures and how they were fixed; it sits in people's heads, history, and records) is what the harness makes AI dig up. With what AI has learned (what humanity has written, across many fields; which options exist, and what can go wrong; it can be out of date or wrong, so it gets checked), AI connects the dots. What's current in the world (technology: security, quality, performance, methods; industry: standards, laws, trends; found in official sources and on the web) is what the harness makes AI look up. What research can settle is settled as fact before building, and the record is updated with what is learned along the way. It sees further than any one senior engineer could, so you can hand the work over">
+
+On every task, the lead agent combines three kinds of knowledge.
+
+- **What your people know**: Why the system was built this way, who decided what, and past failures and how they were fixed. This domain knowledge and experience used to belong only to senior engineers who had been with the system for years. On an existing project, the lead agent recovers it by combing through the project's history and records to find out who said what and when.
+- **What AI has learned**: Knowledge drawn from what humanity has written, across many fields. With it, the AI sees which options exist and what can go wrong, and links what your people know to what's current in the world. This knowledge can be out of date or wrong, so it never counts as evidence on its own and gets checked first (see [Grounding sources](02-sources-and-quality.md#grounding-sources)).
+- **What's current in the world**: Technology (security, quality, performance, methods) and the industry (standards, laws, trends). The lead agent researches it in official sources and on the web.
+
+Left to itself, AI tends to make do with what it has learned. The harness is what makes it look up what your people know and what's current in the world on every task (see [Record where your sources are first](06-getting-started.md#record-where-your-sources-are-first)).
+
+Together, the three reach further than any one senior engineer could, so you can hand the work over to AI. Only what was never recorded, and can't be settled from any other source, becomes an open question for a person (see [Sorting open questions](#sorting-open-questions)).
+
+A new project with no existing system and no past records uses GTRs the same way. The [source groups](02-sources-and-quality.md#grounding-sources) are the same. Research what exists so far (requirements, conversations where things were decided, official documentation, the wider web), and for what doesn't exist yet (a legacy system, git history) write "looked, found nothing." Then write a GTR from the very first task, so decisions and their background are kept. Years later, that first GTR is where someone will recover this knowledge from.
+
+### How a GTR is made, who writes it, and who reads it
+
+A GTR is not just a spec. The lead agent goes through the sources to find out who said what and when, and bases the work on those facts. It keeps the record up to date as the work goes on.
 
 - **What counts as a task**: Anything self-contained, such as building a feature or service, changing a feature, fixing a bug, investigating a question, reviewing a change, or changing the harness itself.
 - **Who writes it**: Only the lead agent, including the instructions and decisions people give in chat.
 - **Who reads it**: Mostly AI. The lead agent on this task rereads it as it works. The reviewer agents review it and check the code against it. Lead agents on other tasks read it to stay aligned and to look up past decisions and the reasons for them. People read it only to check it against their intent and answer open questions.
-
-A GTR combines two kinds of knowledge. One is the domain knowledge and experience that used to belong only to engineers with deep institutional knowledge of the system. The other is up-to-date technical knowledge, including security, quality, and performance, which the lead agent researches in official documentation and on the web. On an existing project, the lead agent recovers the first kind by combing through history and records for who said what and when. Only what was never recorded, and can't be settled from any other source, becomes an open question for a person (see [Sorting open questions](#sorting-open-questions)).
-
-<img src="images/fusion.svg" alt="Institutional knowledge (why it was built this way, who decided what, past failures and how they were fixed) is held by people who have been with the system for a long time. Whatever part of it survives in git history, past records, tickets, and chat is recovered from the sources by the AI, combined with up-to-date technical knowledge the AI researches in official documentation and on the web (security, quality, performance, languages, libraries, techniques), written into the GTR, and settled as fact before building. The GTR is updated with what is learned while building">
-
-A new project with no existing system and no past records uses GTRs the same way. The [source groups](02-sources-and-quality.md#grounding-sources) are the same. Research what exists so far (requirements, conversations where things were decided, official documentation, the wider web), and for what doesn't exist yet (a legacy system, git history) write "looked, found nothing." Then write a GTR from the very first task, so decisions and their background are kept. Years later, that first GTR is where someone will recover this knowledge from.
 
 <img src="images/gtr.svg" alt="The lead agent researches the grounding sources (everything a person would have looked at, within their access rights) in five groups: code and changes, running environments, decisions and conversations, documents, and outside knowledge. The sources include the human's own instructions, typed or dictated, which start the task. The lead agent writes the GTR, and code, tests, and design docs are built from it. When a gap turns up while building, the lead agent researches the sources again and updates the GTR, as often as needed. The GTR also holds the current status, the summary of results, and problems and how they were solved. The lead agent rereads it as it works, and the reviewer agents review it. On later tasks, AI reads it to look up past decisions and reasons. You read it when you check it against what you had in mind or answer an open question. When it helps, the GTR is turned into HTML diagrams (the GTR View, a supplement) so that you and your stakeholders, such as the PM, customers, and other developers, can see the whole picture">
 

@@ -52,7 +52,7 @@ Three Rs make this work: Record, Review, and Rule. Take one away, and people end
 
 | Part | What it does |
 |---|---|
-| **GTR**<br>Grounded Task **Record** | This is the plan described above. It goes beyond a design doc: it also records who decided what and why, which options were rejected, what went wrong along the way and how it was solved, and the results. [Chapter 1 →](docs/01-gtr.md) |
+| **GTR**<br>Grounded Task **Record** | The plan described above. It's **humanity's collective wisdom, brought to bear on one task** (what your people know, what AI has learned, and what's current in the world). It goes beyond a design doc: it also records who decided what and why, which options were rejected, what went wrong along the way and how it was solved, and the results. [Chapter 1 →](docs/01-gtr.md) |
 | **XPR**<br>Cross-Provider **Review** | AI from other providers (the reviewer agents) advises, cross-checks, and reviews both the plan and the code. The lead agent decides which findings to accept, because it knows the task best. [Chapter 3 →](docs/03-xpr.md) |
 | **ZTR**<br>Zero-Touch **Rule** | Only AI writes and fixes. People make the decisions. [Chapter 4 →](docs/04-ztr.md) |
 

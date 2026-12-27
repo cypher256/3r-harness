@@ -2,13 +2,17 @@
 
 # 5. The harness: building it, enforcing its rules, and keeping it up to date
 
-Every AI gets its rules from one source. Where a rule lives depends on how it gets read, guardrails enforce the ones that keep getting broken, and measuring the effect shows which ones can go. And you keep fixing the harness as you use it.
+A harness is the framework that an AI agent runs inside. It consists of rules, skills, and guardrails.
+
+<img src="images/harness.svg" alt="The harness, the framework AI runs inside. Three things surround what AI does, a loop of research, build, check, and fix: rules (what to follow every time, loaded at the start), skills (how to do a job, read only when needed), and guardrails (hooks that block or flag actions that break a rule and run every time a set action occurs). It keeps AI from repeating the same mistakes, and the lead agent improves it every day">
+
+This chapter covers how to build the harness, enforce its rules, and keep it up to date. Every AI gets its rules from one source. Where a rule lives depends on how it gets read, guardrails enforce the ones that keep getting broken, and measuring the effect shows which ones can go. And you keep fixing the harness as you use it.
 
 The lead agent does all the work in this chapter. A person only points out in chat what the AI hasn't noticed, and approves the few changes that need it (see [Keep human decisions to a minimum](04-ztr.md#keep-human-decisions-to-a-minimum)). Rules, hook code, and hook tests are treated like product code: people neither write them nor read them ([ZTR](04-ztr.md)).
 
 ## What a harness is
 
-A harness is the framework that an AI agent runs inside. Here it means three things.
+In these docs, a harness has three parts.
 
 | Part | What it is | When it applies |
 |---|---|---|
