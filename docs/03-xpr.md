@@ -89,7 +89,7 @@ Identify each AI by name, such as Claude or GPT. Log the lead agent's self-revie
 
 ## Sending data to another provider safely
 
-XPR means handing work, background material, questions, and images to another provider's AI, and all of it goes to that provider's servers. Before you adopt XPR, a person checks your contracts and company policy and decides what may be sent. Even within those limits, the lead agent takes out anything that must not leave before it sends the request.
+XPR means handing work, background material, questions, and images to another provider's AI, and all of it goes to that provider's servers. Before you adopt XPR, a person checks your contracts and company policy and decides what may be sent. For material received from another company, that includes the contract with that company. Even within those limits, the lead agent takes out anything that must not leave before it sends the request.
 
 ### Name exactly what you send
 

@@ -131,6 +131,7 @@ Don't let the agent's loop revise the spec when externally visible behavior (UI,
 
 - What the agent may change on its own is whatever affects nothing outside: the implementation, the tests, and the internal structure.
 - When a spec needs to change, the AI drafts the question and a person takes it to whoever decides. That person passes the answer to the lead agent word for word. The lead agent copies it unedited into the ticket and the GTR, masking only personal data, then updates the code and design docs (see "Messages from stakeholders" in the first table of this chapter).
+- When you can't change a connected system, because another department or company runs it or because it's too old, the AI leaves it alone and adapts your side. If that isn't enough, the AI drafts a request for the change, and a person takes it to whoever runs the system.
 
 ## Make everything people see quick to judge
 
@@ -167,7 +168,7 @@ People talk only to the lead agent. They never work directly with the reviewer a
 | GTR | Keeps it up to date: researched facts, instructions and decisions, reports, consultations and cross-checks that shaped the work, review results, problems and how they were solved, and the summary of results | People only read it. If something needs changing, they tell the lead agent in chat |
 | Reviewer agents | The lead agent calls them to consult, cross-check, and review ([XPR](03-xpr.md)) | People don't prompt them directly, and don't act on their findings themselves. The lead agent decides which answers and findings to accept. Only what it can't settle goes into the GTR for a person to decide |
 | Editor and terminal | Reads and writes files, starts the app, runs APIs and batch jobs to check them | — |
-| Browser | Opens the pages it built, uses them, and checks screenshots | — |
+| Browser | Opens the pages it built, uses them, and checks screenshots (end-to-end testing) | — |
 | git | Branches, commits, brings in the latest target branch, pushes, opens PRs, merges | Releases follow the conditions a person set in advance (see [When people step in depends on your share of the work](#when-people-step-in-depends-on-your-share-of-the-work)). If merging deploys straight to production, the same conditions apply to the merge |
 | Database | Runs a local development database from creation to disposal (see [The AI runs the whole database](#the-ai-runs-the-whole-database)), and writes migrations | Never makes unapproved changes to a database other people share, including shared development and staging. Never touches the production database directly. CI/CD applies changes once they meet the conditions for a release |
 | Tickets | Creates them, comments, changes their status | People don't write in them. Customer replies and acceptance results are copied in word for word by the lead agent, with only personal data masked |
