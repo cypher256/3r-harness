@@ -33,13 +33,13 @@ addEventListener('beforeprint', () => plates.forEach((c, k) => points[k] && pain
 // One section up or down
 let goal = null, timer;
 const here = () => { const y = innerHeight * .4; let k = 0; sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= y) k = i; }); return k; };
-const edge = () => { const k = here(); $('#up').ariaDisabled = k === 0 && scrollY < 4; $('#down').ariaDisabled = k === sections.length - 1; };
+const edge = () => { const k = here(); $('#up').ariaDisabled = k === 0 && scrollY < 4; $('#down').ariaDisabled = k === sections.length - 1; $('#count').textContent = `${k + 1} / ${sections.length}`; };
 const go = way => {
   const k = goal ?? here(), to = Math.min(sections.length - 1, Math.max(0, k + way));
   goal = to; clearTimeout(timer); timer = setTimeout(() => { goal = null; edge(); }, 900);
   scrollTo({ top: to ? sections[to].offsetTop : 0, behavior: still.matches ? 'auto' : 'smooth' });
 };
-$('#up').addEventListener('click', () => go(-1)); $('#down').addEventListener('click', () => go(1));
+$('#up').addEventListener('click', () => go(-1)); $('#down').addEventListener('click', () => go(1)); $('.next').addEventListener('click', e => { e.preventDefault(); go(1); });
 // Once the scrolling settles, the address names the figure on screen. It replaces the entry, so Back still leaves the page.
 let settle;
 const name = () => { const k = here(), hash = k ? '#' + sections[k].id : ''; if (hash !== location.hash) history.replaceState(history.state, '', location.pathname + location.search + hash); };
