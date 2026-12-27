@@ -135,6 +135,8 @@ These figures come from the records of development done with 3R. Yours will vary
 
 ## Chapters
 
+[See the big picture in figures first →](https://cypher256.github.io/3r-harness/)
+
 | Chapter | What it covers |
 |---|---|
 | [1. GTR: the task record](docs/01-gtr.md) | What to record for each task, and how to keep it up to date while building |
