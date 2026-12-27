@@ -12,7 +12,7 @@ People never touch the artifacts, and no fix is too small to count. This doesn't
 
 | Category | What it covers | Who handles it |
 |---|---|---|
-| Artifacts | Code, tests, configuration, design docs, the harness itself (rules, skills, guardrails), the [GTR](01-gtr.md) (task record) and GTR View (HTML diagrams), and the text and comments of tickets and PRs | Only the lead agent |
+| Artifacts | Code, tests, configuration, design docs, the harness itself (rules, skills, guardrails), the [GTR](01-gtr.md) (task record) and GTR View (HTML diagrams), and the text and comments of tickets and PRs | Only the lead agent, which may have another AI make things like images |
 | Instructions and decisions | Scope, direction, answers to open questions | A person tells the lead agent in chat. The lead agent writes them into the GTR, and the person reads it only to check it against their intent and answer open questions |
 | Approvals | Production releases (when the conditions call for a person's approval), any change that loosens the AI's permissions, a quality or approval gate, or the conditions for a production release, and any change to who decides what | A person, who only approves and doesn't edit the artifact. For a release, they look at the spec and the behavior, not the code |
 | Messages from stakeholders | Replies from customers or users, acceptance test results | The person who receives them passes them to the lead agent word for word. The lead agent copies them unedited into the ticket and the GTR, masking only personal data (names are replaced with roles, such as "the customer's contact"). It also writes the summary, the reply, and the design doc updates |
@@ -191,9 +191,11 @@ The AI builds the database from the DDL, generates data (hundreds of millions of
 |---|---|---|
 | Lead agent | Does the work, writes the GTR, decides which answers and findings to accept, makes the fixes, and operates the tools | The human, in chat |
 | Reviewer agent | Returns opinions and findings when the lead agent consults it, cross-checks with it, or asks for a review. Never edits files | The lead agent |
+| Specialist AI (only when needed) | Makes what the lead agent asks for, such as an image, and hands it back | The lead agent |
 | Human | Sets scope and direction, and approves | — |
 
 - With several points of contact, a person has to direct each AI and reconcile their conflicting findings, and becomes the bottleneck. With one, all that is left for the person is direction and decisions.
+- The same goes for anything another AI is better at making, such as images. People don't ask that AI directly; they ask the lead agent. It tells the other AI what the result is for and what has already been decided, checks the result, and has it redone if something is off. The limits on what may be sent are the same as for reviewer agents (see [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely)). If a person asked the other AI directly, the lead agent wouldn't know why the result came out the way it did. AIs keep changing, and so does which one is best at a given job. The harness says which one to use for what, and the lead agent keeps that up to date.
 - "One" means one per task. When several tasks run at once, each has its own lead agent, and the lead agents handle the coordination (see [Lead agents coordinate with each other](#lead-agents-coordinate-with-each-other)).
 - Claude, GPT, or Gemini can be the lead agent; switch as the models change. The roles are fixed. Who fills them isn't.
 
