@@ -3,119 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3R Harness: Hand development over to AI</title>
-<meta name="description" content="One AI builds, AIs from other providers review, and you never touch the code. Cross-provider orchestration for Claude, GPT, and Gemini.">
-<meta name="theme-color" content="#04040a">
+<title>3R Harness: A Methodology for Handing Development Over to AI</title>
+<meta name="description" content="One AI builds, AIs from other providers review, and you never touch the code. This six-chapter document explains how to work that way.">
+<meta name="author" content="cypher256">
+<meta name="theme-color" content="#f5f6f4">
 <link rel="canonical" href="https://cypher256.github.io/3r-harness/">
-<meta property="og:type" content="website">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://cypher256.github.io/3r-harness/">
-<meta property="og:title" content="3R Harness: Hand development over to AI">
-<meta property="og:description" content="One AI builds, AIs from other providers review, and you never touch the code. Cross-provider orchestration for Claude, GPT, and Gemini.">
+<meta property="og:title" content="3R Harness: A Methodology for Handing Development Over to AI">
+<meta property="og:description" content="One AI builds, AIs from other providers review, and you never touch the code. This six-chapter document explains how to work that way.">
 <meta property="og:image" content="https://cypher256.github.io/3r-harness/site/share.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="The idea of 3R in one picture. At the center, a record of the facts (GTR): humanity’s collective wisdom, brought to bear on one task. Around it, a lead agent builds and reviewer agents from other providers review (XPR). Inside the outer ring, only AI writes and fixes the code (ZTR). People stay outside it and just ask for what they want">
+<meta property="og:image:alt" content="An overview of 3R. At the center, a record of the facts (GTR). The lead agent builds, and AIs from other providers review (XPR). Inside the ring, only AI writes the code, tests, and docs (ZTR). You stay outside it and just ask.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='11' r='8' fill='%23b392f0'/%3E%3Ccircle cx='9' cy='23' r='6' fill='%234fd1a8'/%3E%3Ccircle cx='23' cy='23' r='6' fill='%236cb0ff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5f6f4'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23b5391f' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2317191c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="site/style.css">
+<noscript><style>canvas, .steps, .save, .post, #copy { display: none !important }</style></noscript>
 <script type="module" src="site/main.js"></script>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<div id="bar" aria-hidden="true"></div>
-<header>
-<a class="brand" href="https://github.com/cypher256/3r-harness">3R Harness</a>
-<nav><a href="https://github.com/cypher256/3r-harness">GitHub</a></nav>
-</header>
+<header><div><b>3R Harness</b><nav><a href="https://github.com/cypher256/3r-harness">GitHub</a></nav></div></header>
 <main>
-<section class="scene" id="concept" aria-label="The idea of 3R in one picture. At the center, a record of the facts (GTR): humanity’s collective wisdom, brought to bear on one task. Around it, a lead agent builds and reviewer agents from other providers review (XPR). Inside the outer ring, only AI writes and fixes the code (ZTR). People stay outside it and just ask for what they want">
-<div class="pin">
-<div class="copy">
-<h1><span>Hand development over to AI.</span></h1>
-<p>3R is a methodology for exactly that. <span class="lead">Claude</span>, <span class="green">GPT</span>, <span class="blue">Gemini</span>: one builds, the others review.</p>
-<ul class="three">
-<li data-at="2.52,1.32,.1" style="--c: #dfe6ff"><b>GTR</b><i>Record</i><span>Bring humanity’s wisdom to the task.</span></li>
-<li data-at="2.52,.16,.1" style="--c: var(--green)"><b>XPR</b><i>Review</i><span>By AIs from other providers.</span></li>
-<li data-at="2.52,-1.0,.1" style="--c: var(--human)"><b>ZTR</b><i>Rule</i><span>Only AI touches the code.</span></li>
-</ul>
+<section id="concept">
+<div class="words">
+<h1><span>A methodology</span><span>for handing over</span><span>development to AI</span></h1>
+<p>One AI builds, AIs from other providers review, and you never touch the code. This six-chapter document explains how to work that way.</p>
+<ol class="toc">
+<li><a href="https://github.com/cypher256/3r-harness/blob/main/docs/01-gtr.md">GTR: the task record</a></li>
+<li><a href="https://github.com/cypher256/3r-harness/blob/main/docs/02-sources-and-quality.md">Sources and quality</a></li>
+<li><a href="https://github.com/cypher256/3r-harness/blob/main/docs/03-xpr.md">XPR: working with AI from other providers</a></li>
+<li><a href="https://github.com/cypher256/3r-harness/blob/main/docs/04-ztr.md">ZTR: roles and workflow</a></li>
+<li><a href="https://github.com/cypher256/3r-harness/blob/main/docs/05-rules.md">The harness</a></li>
+<li><a href="https://github.com/cypher256/3r-harness/blob/main/docs/06-getting-started.md">Getting started</a></li>
+</ol>
+<dl class="facts">
+<dt>Author</dt><dd>cypher256</dd>
+<dt>Source</dt><dd><a href="https://github.com/cypher256/3r-harness">github.com/cypher256/3r-harness</a></dd>
+<dt>License</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (quote it, translate it, adapt it, share it)</dd>
+</dl>
 </div>
-<div class="tag" data-at="-3.3,-.48,0" data-tall=".62,-2.62,0">You<small>Just ask</small></div>
-<div class="tag" data-at="0,1.27,.4">Claude<small>Lead (example)</small></div>
-<div class="tag" data-at="-1.1,-.635,.3">GPT<small>Reviewer (example)</small></div>
-<div class="tag" data-at="1.1,-.635,.3">Gemini<small>Reviewer (example)</small></div>
-</div>
+<figure>
+<canvas role="img" aria-label="An overview of 3R. At the center, a record of the facts (GTR). The lead agent builds, and AIs from other providers review (XPR). Inside the ring, only AI writes the code, tests, and docs (ZTR). You stay outside it and just ask." data-labels="[[&quot;You&quot;, &quot;just ask&quot;], [&quot;Lead agent&quot;, &quot;e.g., Claude&quot;, &quot;Lead&quot;], [&quot;Reviewer agent&quot;, &quot;e.g., GPT&quot;, &quot;Reviewer&quot;], [&quot;Reviewer agent&quot;, &quot;e.g., Gemini&quot;, &quot;Reviewer&quot;], [&quot;GTR&quot;, &quot;&quot;], [&quot;ZTR&quot;, &quot;inside the ring,\nAI does it all&quot;], [&quot;XPR&quot;, &quot;other providers’\nAIs review&quot;]]"></canvas>
+<figcaption><p>Fig. 1. An overview of 3R. At the center, a record of the facts (GTR). The lead agent builds, and AIs from other providers review (XPR). Inside the ring, only AI writes the code, tests, and docs (ZTR). You stay outside it and just ask.</p><span><button type="button" class="link save" data-done="Saved">Save figure</button><a class="post" target="_blank" rel="noopener" href="https://x.com/">Share on X</a></span></figcaption>
+</figure>
 </section>
-<section class="scene" id="record">
-<div class="pin">
-<div class="copy">
-<p class="part" style="--c: var(--blue)">GTR: a record of the facts</p>
-<h2><span>Humanity’s collective wisdom,</span><span>brought to bear on one task.</span></h2>
-<p>Left to itself, AI makes do with what it has learned. The harness makes it dig up what your people know and look up what’s current in the world. With all of that combined, AI sees further than any one senior engineer could, so you can hand the work over.</p>
+<section id="record">
+<div class="words">
+<p class="part">GTR: a record of the facts</p>
+<h2><span>Humanity’s collective</span><span>wisdom, brought to</span><span>bear on one task</span></h2>
+<p>Left to itself, AI makes do with what it has learned. The harness makes it dig up what your people know and look up what’s current in the world.</p>
+<p>With all of that combined, AI sees further than any one senior engineer could, so you can hand the work over.</p>
+<p><a href="https://github.com/cypher256/3r-harness/blob/main/docs/01-gtr.md">Read chapter 1</a></p>
 </div>
-<div class="tag" data-at="-1.18,1.02,.6">What your people know<small>why it’s built this way</small></div>
-<div class="tag" data-at="1.18,1.02,.6">What AI has learned<small>which options exist</small></div>
-<div class="tag" data-at="0,-1.42,.6">What’s current in the world<small>technology and industry</small></div>
-</div>
+<figure>
+<canvas role="img" aria-label="The three kinds of knowledge that go into a GTR." data-labels="[[&quot;What your people know&quot;, &quot;why it’s built this way&quot;], [&quot;What AI has learned&quot;, &quot;which options exist&quot;], [&quot;What’s current&quot;, &quot;technology and industry&quot;]]"></canvas>
+<figcaption><p>Fig. 2. The three kinds of knowledge that go into a GTR.</p><span><button type="button" class="link save" data-done="Saved">Save figure</button><a class="post" target="_blank" rel="noopener" href="https://x.com/">Share on X</a></span></figcaption>
+</figure>
 </section>
-<section class="scene" id="orchestration">
-<div class="pin">
-<div class="copy">
+<section id="orchestration">
+<div class="words">
+<p class="part">The workflow</p>
 <h2><span>Cross-provider</span><span>orchestration</span></h2>
-<p>One AI, the lead agent, does the building. Along the way, it turns to AIs from other providers for advice, cross-checks, and reviews. The lead agent is the cross-provider orchestrator.</p>
+<p>One AI, the lead agent, does the building. Along the way, it turns to AIs from other providers for advice, cross-checks, and reviews.</p>
+<p>The lead agent is the cross-provider orchestrator.</p>
+<p><a href="https://github.com/cypher256/3r-harness/blob/main/docs/03-xpr.md">Read chapter 3</a></p>
 </div>
-<div class="tag" data-at="0,1.0,.8">Claude<small>Lead (example)</small></div>
-<div class="tag" data-at="-1.62,-1.25,.6">GPT<small>Reviewer (example)</small></div>
-<div class="tag" data-at="1.62,-1.25,.6">Gemini<small>Reviewer (example)</small></div>
-</div>
+<figure>
+<canvas role="img" aria-label="The lead agent and its reviewers. The lead agent decides which findings to accept." data-labels="[[&quot;Lead agent&quot;, &quot;e.g., Claude&quot;, &quot;Lead&quot;], [&quot;Reviewer agent&quot;, &quot;e.g., GPT&quot;, &quot;Reviewer&quot;], [&quot;Reviewer agent&quot;, &quot;e.g., Gemini&quot;, &quot;Reviewer&quot;], [&quot;Asks&quot;, &quot;for advice, cross-checks, reviews&quot;], [&quot;Answers, findings&quot;, &quot;&quot;, &quot;Answers&quot;]]"></canvas>
+<figcaption><p>Fig. 3. The lead agent and its reviewers. The lead agent decides which findings to accept.</p><span><button type="button" class="link save" data-done="Saved">Save figure</button><a class="post" target="_blank" rel="noopener" href="https://x.com/">Share on X</a></span></figcaption>
+</figure>
 </section>
-<section class="scene" id="review">
-<div class="pin">
-<div class="copy">
-<p class="part" style="--c: var(--green)">XPR: review by AIs from other providers</p>
-<h2><span>Different blind spots.</span><span>Fewer misses.</span></h2>
+<section id="review">
+<div class="words">
+<p class="part">XPR: review by AIs from other providers</p>
+<h2><span>Different providers,</span><span>different blind spots</span></h2>
 <p>When one AI misses something, an AI from another provider often catches it. All that remains is what every AI missed.</p>
+<p><a href="https://github.com/cypher256/3r-harness/blob/main/docs/03-xpr.md">Read chapter 3</a></p>
 </div>
-<div class="tag" data-at="0,0,0">Missed by every AI</div>
-</div>
+<figure>
+<canvas role="img" aria-label="Each circle is what one AI misses. Only the red part remains." data-labels="[[&quot;Claude&quot;, &quot;misses this&quot;], [&quot;GPT&quot;, &quot;misses this&quot;], [&quot;Gemini&quot;, &quot;misses this&quot;], [&quot;Missed by&quot;, &quot;every AI&quot;, &quot;Missed by every AI&quot;]]"></canvas>
+<figcaption><p>Fig. 4. Each circle is what one AI misses. Only the red part remains.</p><span><button type="button" class="link save" data-done="Saved">Save figure</button><a class="post" target="_blank" rel="noopener" href="https://x.com/">Share on X</a></span></figcaption>
+</figure>
 </section>
-<section class="scene middle" id="rule">
-<div class="pin">
-<div class="copy">
-<p class="part" style="--c: var(--human)">ZTR: the hands-off rule</p>
-<h2><span>Humans don’t</span><span>touch the code.</span></h2>
-<p>You judge the plan, not the code. AIs from other providers check the code against it, and the lead agent fixes whatever doesn’t match.</p>
+<section id="rule">
+<div class="words">
+<p class="part">ZTR: the hands-off rule</p>
+<h2><span>Humans don’t</span><span>touch the code</span></h2>
+<p>AI writes the code, the tests, and the design docs. You judge the plan, not the code.</p>
+<p>AIs from other providers check the code against the plan, and the lead agent fixes whatever doesn’t match.</p>
+<p><a href="https://github.com/cypher256/3r-harness/blob/main/docs/04-ztr.md">Read chapter 4</a></p>
 </div>
-</div>
+<figure>
+<canvas role="img" aria-label="What you ask for goes into the plan (the GTR). From there on, AI does the work." data-labels="[[&quot;You&quot;, &quot;&quot;], [&quot;The plan (GTR)&quot;, &quot;&quot;], [&quot;Code&quot;, &quot;&quot;], [&quot;Tests&quot;, &quot;&quot;], [&quot;Docs&quot;, &quot;&quot;], [&quot;PRs&quot;, &quot;&quot;], [&quot;Only AI beyond this line&quot;, &quot;&quot;]]"></canvas>
+<figcaption><p>Fig. 5. What you ask for goes into the plan (the GTR). From there on, AI does the work.</p><span><button type="button" class="link save" data-done="Saved">Save figure</button><a class="post" target="_blank" rel="noopener" href="https://x.com/">Share on X</a></span></figcaption>
+</figure>
 </section>
-<section class="scene" id="hundred">
-<div class="pin">
-<div class="copy">
-<h2><span>One person.</span><span>The work of 100.</span></h2>
-<p>That’s the goal of 3R. Every task gets its own team of AIs, and the lead agents decide together who does what, and in what order.</p>
+<section id="hundred">
+<div class="words">
+<p class="part">Working in parallel</p>
+<h2><span>One person,</span><span>many tasks at once</span></h2>
+<p>Every task gets an AI that builds and AIs that review. The lead agents decide together who does what, and in what order.</p>
+<p>The goal is for one person to do the work of 100.</p>
+<p><a href="https://github.com/cypher256/3r-harness/blob/main/docs/04-ztr.md">Read chapter 4</a></p>
 </div>
-</div>
+<figure>
+<canvas role="img" aria-label="One person and a hundred tasks. Every task has one AI that builds and two that review." data-labels="[[&quot;You&quot;, &quot;&quot;]]"></canvas>
+<figcaption><p>Fig. 6. One person and a hundred tasks. Every task has one AI that builds and two that review.</p><span><button type="button" class="link save" data-done="Saved">Save figure</button><a class="post" target="_blank" rel="noopener" href="https://x.com/">Share on X</a></span></figcaption>
+</figure>
 </section>
-<section class="scene" id="stronger">
-<div class="pin">
-<div class="copy">
-<h2><span>Every failure</span><span>adds a safeguard.</span></h2>
-<p>After each mistake, AI adds a safeguard against repeating it. In 2% of the tasks done with 3R, a mismatch between the code and the plan surfaced as a bug after the merge. Your numbers will vary.</p>
+<section id="stronger">
+<div class="words">
+<p class="part">The harness</p>
+<h2><span>The more you use it,</span><span>the better it gets</span></h2>
+<p>After each mistake, AI adds a safeguard against repeating it, and the next task starts with it in place.</p>
+<p>In 2% of the tasks done with 3R, a mismatch between the code and the plan surfaced as a bug after the merge. Your numbers will vary.</p>
+<p><a href="https://github.com/cypher256/3r-harness/blob/main/docs/05-rules.md">Read chapter 5</a></p>
 </div>
-</div>
+<figure>
+<canvas role="img" aria-label="The harness, pictured as growth rings. Each black dot is a mistake, and the ring outside it is the safeguard added afterward." data-labels="[[&quot;The outer rings are newer&quot;, &quot;each use adds one&quot;], [&quot;A mistake&quot;, &quot;leads to a new safeguard&quot;]]"></canvas>
+<figcaption><p>Fig. 7. The harness, pictured as growth rings. Each black dot is a mistake, and the ring outside it is the safeguard added afterward.</p><span><button type="button" class="link save" data-done="Saved">Save figure</button><a class="post" target="_blank" rel="noopener" href="https://x.com/">Share on X</a></span></figcaption>
+</figure>
 </section>
-<section class="scene middle" id="start">
-<div class="pin">
-<div class="copy">
-<h2><span>Now it’s your turn.</span></h2>
-<p>Paste this into your coding agent, and it builds a harness that fits your project.</p>
+<section id="start">
+<div class="words">
+<p class="part">Getting started</p>
+<h2><span>To begin, paste this</span><span>into your coding agent</span></h2>
+<p>Your own agent reads this document and builds a harness that fits your project.</p>
 <pre id="prompt">Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md, and follow it in order to build the 3R Harness foundation in this environment. If there are sources you can't find on your own, ask me where they are and write the locations into the harness. Before sending anything to another provider's AI, ask me what may be sent. Tell me only what I have to decide or do myself.</pre>
-<div class="acts"><button type="button" class="btn" id="copy" data-done="Copied">Copy the prompt</button><a class="btn line" href="https://github.com/cypher256/3r-harness">Read the docs on GitHub</a></div>
+<div class="acts"><button type="button" class="link" id="copy" data-done="Copied">Copy the prompt</button><a href="https://github.com/cypher256/3r-harness/blob/main/docs/06-getting-started.md">Read chapter 6</a></div>
 </div>
-</div>
+<figure>
+<canvas role="img" aria-label="One prompt in, and your agent puts the harness together." data-labels="[[&quot;You&quot;, &quot;&quot;], [&quot;Your agent&quot;, &quot;&quot;], [&quot;The harness&quot;, &quot;for your project&quot;]]"></canvas>
+<figcaption><p>Fig. 8. One prompt in, and your agent puts the harness together.</p><span><button type="button" class="link save" data-done="Saved">Save figure</button><a class="post" target="_blank" rel="noopener" href="https://x.com/">Share on X</a></span></figcaption>
+</figure>
 </section>
 </main>
-<footer><p>Claude, GPT, and Gemini are examples. Company and product names are trademarks or registered trademarks of their respective owners, and this page is not affiliated with any of them. © 2026 cypher256, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></footer>
+<footer><p>Claude, GPT, and Gemini are examples. Company and product names are trademarks or registered trademarks of their respective owners, and this document is not affiliated with any of them.</p></footer>
+<div class="steps"><button type="button" id="up" aria-label="Previous figure" title="Previous figure"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 11.5 9 6l5.5 5.5"/></svg></button><button type="button" id="down" aria-label="Next figure" title="Next figure"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 6.5 9 12l5.5-5.5"/></svg></button></div>
 <div id="said" role="status"></div>
-<div class="tools"><button type="button" id="play">Play</button><button type="button" id="save" data-done="Saved">Save image</button><button type="button" id="post">Post on X</button></div>
 </body>
 </html>
