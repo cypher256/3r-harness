@@ -1,8 +1,8 @@
-# Claude, GPT, Gemini: One Builds, the Others Review. Humans Don't Touch the Code.
+# Humans Don't Read the Code: Cross-Provider Orchestration with Claude, GPT, and Gemini
 
 <img src="docs/images/hero.svg" alt="You say what you want in one or two sentences, AI sends back a plan, and you judge it before any code is written. You talk only to the lead agent. From there to the merge, AI does everything, and you never touch the code. The lead agent (for example, Claude) gathers the facts, plans, codes, tests, and fixes. The reviewer agents, AIs from other providers (for example, GPT and Gemini), each review the work and send back what the lead agent missed. This repeats until no critical findings remain, and then the lead agent merges">
 
-**3R Harness** is a methodology for handing development over to AI. It runs on **cross-provider orchestration**: one AI, the lead agent (the **cross-provider orchestrator**), does the building, and it calls on AI from other providers for advice on the approach, a second answer to compare with its own, and reviews of what it builds. You no longer have to read all the code, so one person can run many tasks at once.
+**3R Harness** is a methodology for handing development over to AI. It runs on **cross-provider orchestration**: one AI, the lead agent (the **cross-provider orchestrator**), does the building, and it calls on AI from other providers for advice on the approach, a second answer to compare with its own, and reviews of what it builds. You no longer have to read the code, so one person can run many tasks at once.
 
 Maybe you already have one AI review another's work, and you copy and paste the findings back yourself. If so, every AI you add means more work for you. The copying isn't even the hard part. You also have to judge which findings are right, and go back and forth until everything is fixed. With 3R, the lead agent does all of that.
 
