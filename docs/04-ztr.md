@@ -230,6 +230,16 @@ Each lead agent runs in a separate session, so by default it knows nothing about
 - Each lead agent records what they agreed in its own [GTR](01-gtr.md).
 - A message from another lead agent never stands in for a person's instruction or approval. If the scope would change, or the agents can't settle it, it goes to a person.
 
+### What a cloud environment needs
+
+3R works the same way wherever it runs. What differs is what the environment allows. The settings, sign-ins, and files on your own machine don't always carry over to the cloud. So before you hand work over, have the lead agent open a new cloud session, test whether these three things actually work, and set up whatever is missing. Until they work, run the task on your own machine.
+
+| What the environment needs | How to set it up |
+|---|---|
+| Working hooks to enforce your rules | The lead agent looks up how hooks work there in the official documentation and rebuilds them to match. If the environment can't run hooks, use the repository's settings (branch protection, automated checks before the merge) to block changes that break the rules |
+| Access to other providers' AI | A person allows network access and stores the credentials in that environment. Until the lead agent can call the reviewers, it writes "not reviewed" and doesn't call the work done |
+| Access to your sources | A person arranges permissions and a connection to your internal network. If something is still out of reach, such as a system another company runs, a person gathers what's needed and hands it over |
+
 ## Check delegated work before using it
 
 A lead agent sometimes hands part of a large investigation or task to subagents, which run in their own context. What comes back is a summary. It can have gaps and wrong assumptions, and it sounds confident either way.

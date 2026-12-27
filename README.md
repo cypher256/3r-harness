@@ -117,6 +117,8 @@ OpenAI has published a case where it [built a product of its own with no hand-wr
 
 Vendor docs naturally center on the vendor's own AI. 3R defines how to combine AIs from different providers: when to ask, what to hand over, and when to stop.
 
+3R works the same way on your own machine and in the cloud. Before you hand everything to AI in the cloud, check three things about the environment: whether your hooks run there, whether the AI can call other providers' AI, and whether it can reach your sources (see [What a cloud environment needs](docs/04-ztr.md#what-a-cloud-environment-needs)).
+
 [When the spec isn't yours to decide →](docs/04-ztr.md#when-the-spec-isnt-yours-to-decide)
 
 ## Results so far
