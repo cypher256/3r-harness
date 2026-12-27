@@ -40,7 +40,10 @@ const go = way => {
   scrollTo({ top: to ? sections[to].offsetTop : 0, behavior: still.matches ? 'auto' : 'smooth' });
 };
 $('#up').addEventListener('click', () => go(-1)); $('#down').addEventListener('click', () => go(1));
-addEventListener('scroll', edge, { passive: true }); edge();
+// Once the scrolling settles, the address names the figure on screen. It replaces the entry, so Back still leaves the page.
+let settle;
+const name = () => { const k = here(), hash = k ? '#' + sections[k].id : ''; if (hash !== location.hash) history.replaceState(history.state, '', location.pathname + location.search + hash); };
+addEventListener('scroll', () => { edge(); clearTimeout(settle); settle = setTimeout(name, 200); }, { passive: true }); edge();
 
 // One 1600 x 900 plate of a figure with its title
 const lines = k => [...sections[k].querySelectorAll('h1 span, h2 span')].map(s => s.textContent);

@@ -53,7 +53,10 @@ const C = { x: 428, y: 372, r: 272, o: 168 }, seat = [-PI / 2, PI * 5 / 6, PI / 
 const way = { a: Math.asin(C.o / C.r), y: C.y - C.o };
 const G = { x: 430, y: 366, r: 300 };
 const D = [[430, 252], [328, 428], [532, 428]], DR = 186;
-const trio = (i, j) => [196 + j * 66, 66 + i * 66];
+// Tasks in rows of six and five, three AIs on each
+const cols = i => 6 - i % 2, trio = (i, j) => [206 + i % 2 * 55 + j * 110, 74 + i * 102], team = (a, b) => [[a, b - 14, 20], [a - 20, b + 22, 13], [a + 20, b + 22, 13]];
+// Which lead agents in a row talk with the next one along: only those whose tasks touch each other
+const talk = ['11010', '0110', '10011', '1100', '01101', '1011'];
 const T = { x: 430, y: 366 };
 // Growth rings. Each scar bends the rings that grow after it, a little less each time.
 const scars = [[3, -.7], [5, 2.5], [7, .75], [8, -2.3], [10, 1.75]];
@@ -138,17 +141,28 @@ export const figures = [
       { x: 228, y: 40, a: 'left', m: { x: 238, y: 16, a: 'left' } },
     ],
   },
-  { // 6. A hundred tasks side by side
+  { // 6. Many tasks side by side
     dots: () => [{
-      box: [163, 33, 660, 660], near: 1, far: 3, dot: .62, tries: 1200000,
-      tone: (x, y) => { const j = floor((x - 163) / 66), i = floor((y - 33) / 66); if (i < 0 || j < 0 || i > 9 || j > 9) return 0; const [a, b] = trio(i, j); return max(shade(x, y, a, b - 9, 13), shade(x, y, a - 13, b + 14, 8.5), shade(x, y, a + 13, b + 14, 8.5)); },
+      box: [160, 34, 660, 612], near: 1.1, far: 4, dot: .66, tries: 900000,
+      tone: (x, y) => { const i = floor((y - 34) / 102), j = Math.round((x - trio(i, 0)[0]) / 110); return i < 0 || i > 5 || j < 0 || j >= cols(i) ? 0 : max(...team(...trio(i, j)).map(([a, b, r]) => shade(x, y, a, b, r))); },
     }],
     lines(p) {
-      p.spot(MARK, 34, 363, 9);
-      for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) { const [a, b] = trio(i, j); for (const [x, y, r] of [[a, b - 9, 13], [a - 13, b + 14, 8.5], [a + 13, b + 14, 8.5]]) p.arc(.8, INK, x, y, r); }
-      for (let i = 0; i < 10; i++) { const y = 57 + i * 66; p.curve(1, MARK, [42, 363], [96, 363], [88, y], [150, y]); p.head(MARK, 157, y, 0, 7); }
+      p.spot(MARK, 34, 330, 9);
+      for (let i = 0; i < 6; i++) { // One request to every lead agent, along the top of each row
+        const y = trio(i, 0)[1] - 48, end = trio(i, cols(i) - 1)[0];
+        p.curve(1.2, MARK, [42, 330], [100, 330], [84, y], [150, y]); p.line(1.2, MARK, [150, y], [end, y]);
+        for (let j = 0; j < cols(i); j++) {
+          const [a, b] = trio(i, j);
+          p.line(1.2, MARK, [a, y], [a, b - 41]); p.head(MARK, a, b - 36, PI / 2, 7);
+          for (const [x, y, r] of team(a, b)) p.arc(1, INK, x, y, r);
+          if (+talk[i][j]) { p.line(1.7, INK, [a + 30, b - 14], [a + 80, b - 14]); p.head(INK, a + 25, b - 14, PI, 9); p.head(INK, a + 85, b - 14, 0, 9); }
+        }
+      }
     },
-    labels: [{ x: 34, y: 396, m: { x: 0, y: 420, a: 'left' } }],
+    labels: [
+      { x: 34, y: 363, m: { x: 0, y: 382, a: 'left' } },
+      { x: 812, y: 676, a: 'right', to: [[812, 712], [536, 712], [536, 582]], m: { x: 710, y: 700, a: 'right', to: [[536, 676], [536, 582]] } },
+    ],
   },
   { // 7. Growth rings
     dots: () => [{ box: [120, 56, 620, 620], near: 1.5, far: 8, dot: .72, tries: 520000, tone: (x, y) => { const r = hypot(x - T.x, y - T.y), a = atan2(y - T.y, x - T.x); if (r > ring(11, a)) return 0; let n = 0; while (n < 11 && ring(n, a) < r) n++; const o = ring(n, a), i = n ? ring(n - 1, a) : 0; return .05 + .62 * ((r - i) / max(1, o - i)) ** 3; } }],
