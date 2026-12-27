@@ -155,7 +155,7 @@ The AI already knows the established principles, so naming one is enough. That k
 | Fail fast | Swallows exceptions so everything looks fine |
 | Fix the root cause (no new technical debt) | Adds a branch that hides the symptom, or stops at "it works for now" |
 
-When principles conflict, let the scale of the product and the existing code decide. The results go in the Structure section of the GTR (see [Quality sections](02-sources-and-quality.md#quality-sections)).
+When principles conflict, let how the product is used, how far its effects reach, and the existing code decide. The results go in the Structure section of the GTR (see [Quality sections](02-sources-and-quality.md#quality-sections)).
 
 ### Keep specs and conventions out of the harness
 

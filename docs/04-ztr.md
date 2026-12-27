@@ -94,11 +94,11 @@ People become the bottleneck in any task they are part of, so the ideal is no hu
 | Decision | Why a person makes it |
 |---|---|
 | What to build, and the scope | It is tied to contracts and to relationships with customers and users |
-| Overall architecture (data flow, scalability, security) | It is hard to change later. The AI prepares the comparison and a person decides |
+| Architecture that affects things outside and that research can't settle (for example, how data is exchanged with other systems, or a foundation that many teams build on) | A mistake is costly to fix. The AI prepares the comparison and a recommendation, and a person decides. If a mistake would have no effect outside, or if research settles the choice, the AI decides |
 | The agents disagree, or the AI can't get a check to pass | The AI can't settle it alone |
 | Loosening the AI's permissions, a quality or approval gate, or the conditions for a production release | The AI must not be able to remove its own constraints |
 | Changing who decides what in the harness, including adding someone new | It determines whose statements carry weight |
-| The conditions for a production release (what gets checked, and who approves) | A release affects users directly. The right conditions vary with the size of the project, what it handles, and the rules it falls under |
+| The conditions for a production release (what gets checked, and who approves) | A release affects users directly. The right conditions vary with how far the effects reach, what data the system handles, and the rules it falls under |
 
 When people make a request, judge a plan, or approve a release, they are checking for something. If you can write down what they check, you can build that check into the harness. What stays with people is only what nobody has written down yet.
 
@@ -106,11 +106,22 @@ When people make a request, judge a plan, or approve a release, they are checkin
 
 3R covers your share of the work. However large that share is, you work the same way within it.
 
-| Example | Judging the plan | After the merge |
-|---|---|---|
-| A tool where a failure affects only you | AI can do it. In that case, only the sources and XPR can catch a mistake in the plan | AI can release to production, too |
-| A service you take all the way to production | A person does it | A person sets the conditions for a release first, and the lead agent follows them. Whoever approves a release looks at the spec, such as features and screens, and at how the system actually behaves, not at the code. If the rules call for approval by someone other than the person who requested the work, or for separation of duties, those are part of the conditions |
-| Part of a large system (for example, up to the merge into the development branch) | A person does it | Integration testing, system testing, acceptance testing, and the release decision follow your organization's process |
+What changes is how much a person decides in advance. The dividing line is whether the effects of a mistake stay inside what you built or reach outside it: the people who use it, other systems, or behavior visible from outside.
+
+- **The effects stay inside**: AI can fix or rebuild what it built, so leave it to AI.
+- **The effects reach outside**: Fixing a mistake takes coordination, time, and money, and sometimes a rebuild isn't possible at all. So AI settles what research can settle, and before anything is built, a person decides the rest and judges whether the plan as a whole is right.
+
+| Example | What a mistake affects, and who judges the plan |
+|---|---|
+| A tool where a failure affects only you | Only you. You can just rebuild all of it, so AI can judge the plan, too |
+| A service you take all the way to production | The people who use it. It can be fixed, but that takes coordination, so a person judges the plan |
+| Part of a large system (for example, up to the merge into the development branch) | Many people and systems. Rebuilding the whole system is rarely possible, so a person judges the plan |
+
+What happens after the merge changes, too.
+
+- **A tool where a failure affects only you**: AI can release to production, too. If AI also judges the plan, only the sources and XPR can catch a mistake in it.
+- **A service you take all the way to production**: A person sets the conditions for a release first, and the lead agent follows them. Whoever approves a release looks at the spec, such as features and screens, and at how the system actually behaves, not at the code. If the rules call for approval by someone other than the person who requested the work, or for separation of duties, those are part of the conditions.
+- **Part of a large system**: Integration testing, system testing, acceptance testing, and the release decision follow your organization's process.
 
 In every case, loosening the AI's permissions, a gate, or the conditions for a release takes a person's approval. The AI can't do that on its own.
 
@@ -118,7 +129,7 @@ In every case, loosening the AI's permissions, a gate, or the conditions for a r
 
 Don't let the agent's loop revise the spec when externally visible behavior (UI, APIs, data) needs agreement from someone outside the team: the client in contract work, a product owner or another department for an in-house product, or the developers who depend on a public API.
 
-- What the agent may change on its own is the implementation, the tests, and the internal structure.
+- What the agent may change on its own is whatever affects nothing outside: the implementation, the tests, and the internal structure.
 - When a spec needs to change, the AI drafts the question and a person takes it to whoever decides. That person passes the answer to the lead agent word for word. The lead agent copies it unedited into the ticket and the GTR, masking only personal data, then updates the code and design docs (see "Messages from stakeholders" in the first table of this chapter).
 
 ## Make everything people see quick to judge

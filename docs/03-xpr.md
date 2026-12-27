@@ -75,7 +75,7 @@ The findings in a round decide whether to go on or stop. A critical finding is o
 
 - The work isn't done while a critical finding is open. Rejecting a major finding about behavior or the spec takes evidence from a primary source; without it, accept the finding.
 - If the lead agent made fixes after that last full-text round, the same conditions apply.
-- Always review, but scale the number of rounds and the amount of testing to the risk. Data migrations and hard-to-reproduce bugs get more of both.
+- Always review, but scale the number of rounds and the amount of testing to how far the effects of a mistake would reach and how hard it would be to notice. Data migrations and hard-to-reproduce bugs get more of both.
 - For a small fix, decide up front where to stop (say, one run of the affected tests and one full run at the end), and don't rerun passing tests when neither code nor configuration has changed.
 - If critical findings persist round after round, or the reviewers disagree and the lead agent can't settle it, it writes the history and the evidence into the GTR and hands the decision to a person (see [Keep human decisions to a minimum](04-ztr.md#keep-human-decisions-to-a-minimum)).
 - To save usage: if none of a reviewer's findings were accepted in a round, the lead agent can run the next ones with the other reviewer only and bring the first one back for the last full-text round.

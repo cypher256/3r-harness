@@ -96,7 +96,7 @@ The diagram shows the common doubts about AI-written code, and what the lead age
 
 </details>
 
-Scale may change how far defense in depth goes or how detailed the audit log is. It never excuses skipping input validation, authentication, least privilege, or the protection of secrets and personal data, however small the product.
+How much defense in depth you need, and how detailed the audit log should be, can depend on how far the effects of a mistake would reach. That never excuses skipping input validation, authentication, least privilege, or the protection of secrets and personal data, however small the product.
 
 | Section | What to write | When it doesn't apply |
 |---|---|---|
