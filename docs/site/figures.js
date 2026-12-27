@@ -46,9 +46,11 @@ const pen = g => ({
 });
 // Two lanes between two balls, one each way
 const lanes = (p, x, y, r, a, b, s) => { p.arc(1.4, INK, x, y, r + 5, min(a, b), max(a, b)); p.head(INK, x + cos(b) * (r + 5), y + sin(b) * (r + 5), b + s * PI / 2); p.arc(1.4, INK, x, y, r - 6, min(a, b), max(a, b)); p.head(INK, x + cos(a) * (r - 6), y + sin(a) * (r - 6), a - s * PI / 2); };
-const halo = (cx, cy, r, gate = 0) => ({ box: [cx - r - 26, cy - r - 26, 2 * r + 52, 2 * r + 52], tone: (x, y) => { const d = hypot(x - cx, y - cy) - r; return d > 1 && d < 22 && abs(atan2(y - cy, cx - x)) > gate ? .72 * (1 - d / 22) ** 1.4 : 0; }, near: 1.9, far: 7, tries: 60000, mark: 1 });
+const halo = (cx, cy, r, gate = 0, at = 0) => ({ box: [cx - r - 26, cy - r - 26, 2 * r + 52, 2 * r + 52], tone: (x, y) => { const d = hypot(x - cx, y - cy) - r; return d > 1 && d < 22 && abs(atan2(y - cy, cx - x) + at) > gate ? .72 * (1 - d / 22) ** 1.4 : 0; }, near: 1.9, far: 7, tries: 60000, mark: 1 });
 
 const C = { x: 428, y: 372, r: 272, o: 168 }, seat = [-PI / 2, PI * 5 / 6, PI / 6].map(a => [C.x + cos(a) * C.o, C.y + sin(a) * C.o]);
+// Where the request from the person comes in: level with the lead agent
+const way = { a: Math.asin(C.o / C.r), y: C.y - C.o };
 const G = { x: 430, y: 366, r: 300 };
 const D = [[430, 252], [328, 428], [532, 428]], DR = 186;
 const trio = (i, j) => [196 + j * 66, 66 + i * 66];
@@ -59,16 +61,17 @@ const ring = (n, a) => { let r = 22 + n * 24 + 4 * sin(a * 2 + n * .5) + 3 * sin
 
 export const figures = [
   { // 1. The whole of 3R
-    dots: () => [halo(C.x, C.y, C.r, .052), ball(...seat[0], 62), ball(...seat[1], 50), ball(...seat[2], 50), shadow(C.x, C.y, 104, 132, 12)],
+    dots: () => [halo(C.x, C.y, C.r, .052, way.a), ball(...seat[0], 62), ball(...seat[1], 50), ball(...seat[2], 50), shadow(C.x, C.y, 104, 132, 12)],
     lines(p) {
-      p.arc(1.3, MARK, C.x, C.y, C.r, PI + .052, 3 * PI - .052);
-      for (const s of [-1, 1]) lanes(p, C.x, C.y, C.o, -PI / 2 + s * .44, -PI / 2 + s * (TAU / 3 - .38), s);
-      p.line(1.6, MARK, [C.x - C.r - 92, C.y], [C.x - 66, C.y]); p.head(MARK, C.x - 58, C.y, 0, 11); p.spot(MARK, C.x - C.r - 100, C.y, 9);
+      p.arc(1.3, MARK, C.x, C.y, C.r, PI + way.a + .052, 3 * PI + way.a - .052);
+      for (const s of [-1, 1]) lanes(p, C.x, C.y, C.o, -PI / 2 + s * .54, -PI / 2 + s * (TAU / 3 - .38), s);
+      p.line(1.6, MARK, [64, way.y], [C.x - 78, way.y]); p.head(MARK, C.x - 69, way.y, 0, 11); p.spot(MARK, 56, way.y, 9);
+      p.line(1.4, INK, [C.x, way.y + 68], [C.x, C.y - 80]); p.head(INK, C.x, C.y - 71, PI / 2, 9);
       p.sheet(C.x, C.y, 104, 132);
     },
     labels: [
-      { x: 56, y: 406, m: { x: 0, y: 420, a: 'left' } },
-      { x: 502, y: 176, a: 'left', m: { x: 428, y: 285 } },
+      { x: 56, y: 238, m: { x: 0, y: 252, a: 'left' } },
+      { x: 502, y: 176, a: 'left', m: { x: 502, y: 186, a: 'left' } },
       { x: 283, y: 522, m: { x: 298, y: 530 } }, { x: 573, y: 522, m: { x: 558, y: 530 } },
       { x: 428, y: 460, m: { x: 428, y: 466 } },
       { x: 742, y: 140, a: 'left', to: [[734, 146], [686, 146], [651, 216]], m: { x: 860, y: 96, a: 'right', to: [[760, 112], [651, 216]] } },
@@ -121,17 +124,18 @@ export const figures = [
     ],
   },
   { // 5. People stay on their side of the line
-    dots: () => [{ box: [300, 40, 26, 640], tone: (x, y) => { const d = x - 302; return d > 0 && abs(y - 360) > 15 ? .72 * (1 - d / 22) ** 1.4 : 0; }, near: 1.9, far: 7, tries: 42000, mark: 1 }, shadow(456, 360, 118, 152, 13), ...[108, 276, 444, 612].map(y => shadow(716, y, 100, 128, 12))],
+    dots: () => [{ box: [212, 40, 26, 640], tone: (x, y) => { const d = x - 214; return d > 0 && abs(y - 360) > 15 ? .72 * (1 - d / 22) ** 1.4 : 0; }, near: 1.9, far: 7, tries: 42000, mark: 1 }, ball(324, 360, 48), shadow(496, 360, 108, 140, 13), ...[108, 276, 444, 612].map(y => shadow(716, y, 100, 128, 12))],
     lines(p) {
-      p.line(1.3, MARK, [300, 40], [300, 344]); p.line(1.3, MARK, [300, 376], [300, 680]);
-      p.spot(MARK, 76, 360, 9); p.line(1.6, MARK, [84, 360], [382, 360]); p.head(MARK, 390, 360, 0, 11);
-      for (const y of [108, 276, 444, 612]) { p.curve(1.3, INK, [520, 360 + (y - 360) * .12], [600, 360 + (y - 360) * .12], [580, y], [652, y]); p.head(INK, 659, y, 0, 9); }
-      p.sheet(456, 360, 118, 152); for (const y of [108, 276, 444, 612]) p.sheet(716, y, 100, 128);
+      p.line(1.3, MARK, [212, 40], [212, 344]); p.line(1.3, MARK, [212, 376], [212, 680]);
+      p.spot(MARK, 56, 360, 9); p.line(1.6, MARK, [64, 360], [262, 360]); p.head(MARK, 271, 360, 0, 11);
+      p.line(1.4, INK, [377, 360], [430, 360]); p.head(INK, 438, 360, 0, 9);
+      for (const y of [108, 276, 444, 612]) { p.curve(1.3, INK, [555, 360 + (y - 360) * .12], [620, 360 + (y - 360) * .12], [595, y], [652, y]); p.head(INK, 659, y, 0, 9); }
+      p.sheet(496, 360, 108, 140); for (const y of [108, 276, 444, 612]) p.sheet(716, y, 100, 128);
     },
     labels: [
-      { x: 76, y: 394, m: { x: 0, y: 410, a: 'left' } }, { x: 456, y: 462, m: { x: 456, y: 474 } },
+      { x: 56, y: 394, m: { x: 0, y: 410, a: 'left' } }, { x: 324, y: 430, m: { x: 324, y: 438 } }, { x: 496, y: 454, m: { x: 496, y: 466 } },
       { x: 784, y: 110, a: 'left', m: { x: 716, y: 194 } }, { x: 784, y: 278, a: 'left', m: { x: 716, y: 362 } }, { x: 784, y: 446, a: 'left', m: { x: 716, y: 530 } }, { x: 784, y: 614, a: 'left', m: { x: 716, y: 698 } },
-      { x: 316, y: 40, a: 'left', m: { x: 326, y: 16, a: 'left' } },
+      { x: 228, y: 40, a: 'left', m: { x: 238, y: 16, a: 'left' } },
     ],
   },
   { // 6. A hundred tasks side by side
