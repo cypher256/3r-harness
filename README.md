@@ -44,7 +44,7 @@ You judge the plan, not the code. AI writes the plan first, with the facts it fo
 
 In records from projects run this way, **2%** of AI-built tasks had a bug that turned up after the merge because the code didn't match the plan. Each time, the lead agent adds a safeguard against the same mistake to the harness, bringing the rate closer to 0%.
 
-What if the plan itself is wrong? That gets caught before anything is built: the lead agent checks every source, AI from other providers reviews the plan, and you judge it. Even so, building always turns up something the plan missed. When that happens, the lead agent goes back to the sources and updates the plan along with the code.
+What if the plan itself is wrong? That gets caught before anything is built: the lead agent checks every source and prototypes what reading can't settle, AI from other providers reviews the plan, and you judge it. Even so, building always turns up something the plan missed. When that happens, the lead agent goes back to the sources and updates the plan along with the code.
 
 PRs stay, but as a record and a gate for automated checks, not as the place where people look for mistakes.
 

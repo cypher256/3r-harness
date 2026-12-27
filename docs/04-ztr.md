@@ -141,9 +141,22 @@ Once people stop touching the work, what's left for them is judgment. Hand them 
 | Design docs, GTRs | Mermaid for process flows, data flows, states, and table relationships. Tables for comparisons and lists. Prose only for the reasoning that diagrams and tables can't show |
 | Diagrams for the big picture | An HTML [GTR View](01-gtr.md#the-gtr-view-html-diagrams) drawn in SVG, when layout and emphasis matter more than Mermaid allows |
 | Screens (UI) | A screenshot, cropped to the part that matters, with a box around it and a short label. For a fix, before and after side by side. Only test data may appear in it |
-| Tickets, PRs | Only the conclusion, why it's needed, and anything to watch out for when deciding. Background, evidence, and full lists stay in the GTR, stored where the reader can open it and linked. The rules set length limits in numbers (for example, 6 lines for a ticket, 5 for a comment, about 200 words for a PR description) |
+| Tickets, PRs, mentions, chat | Short, the way a person would write it: only the conclusion, why it's needed, and anything to watch out for when deciding. Background, evidence, and full lists stay in the GTR, stored where the reader can open it and linked. The rules set length limits in numbers (for example, 6 lines for a ticket, 5 for a comment, about 200 words for a PR description) |
 
-"Keep it short" and "make it clear" aren't enough; AI still tends to be wordy. Set a number, and list what to leave out: file-by-file changes, how the research went, test counts.
+"Keep it short" and "make it clear" aren't enough; AI still tends to be wordy. Set a number, and list what to leave out: anything the diff already shows, such as the names of changed files, how the research went, and test counts.
+
+### Link tickets, PRs, and GTRs
+
+If your team uses tickets or chat, the lead agent does the following, so that readers can get from any one of them to the others. Skip whatever involves a tool you don't use.
+
+| When | What the lead agent does |
+|---|---|
+| A request comes in | Finds the ticket for it, or creates one if there isn't any, and links to it from the GTR |
+| The GTR is ready | Links to the GTR from the ticket, and to the GTR View if there is one |
+| Blockers remain | If needed, asks the person who can answer, by mention or chat |
+| A PR is opened | Links the GTR and the PR to each other |
+| Before the merge | Checks mentions and chat messages sent to the person who made the request, in case something has changed or someone wants it to wait. If it can't see them, it asks that person to check |
+| After the merge | Fills in what the ticket needs, and sends a short note that the work is done to whoever should know |
 
 ## What people don't touch directly
 
@@ -207,7 +220,7 @@ Each lead agent runs in a separate session, so by default it knows nothing about
 
 <img src="images/worktree.svg" alt="Each task gets its own worktree in every repository it touches. The main checkouts of Repo 1 (web UI), Repo 2 (API), and Repo 3 (batch jobs) through Repo 10 (design docs) stay on the target branch, and nobody edits there. Lead A changes 10 repositories for one task, Lead B changes 2, and Lead C changes 1, each in worktrees on its own branch. The leads share what they are doing and decide who does what, in what order. Worktrees are created from the main checkout when a task starts and removed after the merge, when the main checkout is updated">
 
-- Workspaces are kept apart with git worktrees, which let you check out several branches of a repository at once, each in its own directory. Each repository's main checkout stays on the target branch, and nobody edits there. A worktree is created when a task starts and removed after the merge, when the main checkout is updated. In development repositories there are no exceptions: the lead agent uses a worktree even when only one task is running, for a one-line fix, or just to check someone else's PR.
+- Workspaces are kept apart with git worktrees, which let you check out several branches of a repository at once, each in its own directory. Each repository's main checkout stays on the target branch, and nobody edits there. A worktree is created when a task starts and removed after the merge, when the main checkout is updated. For changes that someone else merges, set up something that notices the merge and removes the worktree, so that finished ones don't pile up. In development repositories there are no exceptions: the lead agent uses a worktree even when only one task is running, for a one-line fix, or just to check someone else's PR.
 - One task can span ten repositories. It still has one lead agent and one GTR. Each repository gets its own PR, and the ones other repositories depend on are merged first.
 - Other lead agents' changes land on the target branch while a task is in progress. Right before pushing and right before merging, the lead agent fetches the latest. If the target has moved, it merges those changes into its own branch and reruns all the tests.
 - When a lead agent finds changes it doesn't recognize, it finds out whose they are before doing anything else. It never deletes or overwrites them.
