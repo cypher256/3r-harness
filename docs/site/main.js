@@ -10,9 +10,9 @@ try { sky = createScene($('#sky'), { count: innerWidth < 761 ? 38000 : 80000 });
 root.classList.add(sky ? 'live' : 'plain');
 
 // Where each scene sits: x, y, scale, tilt. Wide screens keep the words on the left; tall ones keep them at the bottom.
-const wide = [[-.45, .42, .93, 0], [1.75, 0, 1.12, 0], [1.95, .15, .84, 0], [1.95, -.2, .82, 0], [0, 0, 1, 0], [1.95, .1, .86, -.62], [2.05, 0, .92, .3], [0, 1.45, 1.1, -1.0]];
-const tall = [[0, 1.12, .5, 0], [0, 1.05, .56, 0], [0, 1.0, .47, 0], [0, .95, .44, 0], [0, 0, 1, 0], [0, 1.0, .48, -.75], [0, 1.0, .5, .3], [0, 1.95, .5, -1.0]];
-const tints = [[1, .45, .2], [.35, .45, 1], [.6, .35, 1], [.9, .2, .35], [.4, .35, 1], [.8, .45, .5], [.3, .75, .7], [1, .5, .25]];
+const wide = [[-.45, .42, .93, 0], [1.93, .02, .97, 0], [1.95, .15, .84, 0], [1.95, -.2, .82, 0], [0, 0, 1, 0], [1.95, .1, .86, -.62], [2.05, 0, .92, .3], [0, 1.45, 1.1, -1.0]];
+const tall = [[0, 1.12, .5, 0], [0, 1.03, .56, 0], [0, 1.0, .47, 0], [0, .95, .44, 0], [0, 0, 1, 0], [0, 1.0, .48, -.75], [0, 1.0, .5, .3], [0, 1.95, .5, -1.0]];
+const tints = [[1, .45, .2], [.45, .4, .9], [.6, .35, 1], [.9, .2, .35], [.4, .35, 1], [.8, .45, .5], [.3, .75, .7], [1, .5, .25]];
 const isTall = a => a < 1;
 const place = (k, a) => {
   if (isTall(a)) return tall[k];
@@ -48,9 +48,11 @@ const spot = (el, k, aspect) => {
 };
 function placeTags() {
   const h = $('#sky').clientHeight, a = innerWidth / h;
-  // On a tall screen the opening picture fits between the header and the headline
+  // On a tall screen the first two pictures fit between the header and the words
   const top = 52 / h, z = Math.min(.5, a * 1.12, ($('#concept h1').offsetTop / h - top) * 5.096 / 5.15);
   tall[0] = [0, (.5 - top) * 5.096 - 2.15 * z, z, 0];
+  const w = Math.min(.56, a * 1.12, ($('#record .copy').offsetTop / h - top) * 5.096 / 4.0);
+  tall[1] = [0, (.5 - top) * 5.096 - 2.0 * w, w, 0];
   scenes.forEach((s, k) => s.querySelectorAll('[data-at]').forEach(el => { const [x, y] = spot(el, k, a); el.style.left = x * 100 + '%'; el.style.top = y * h + 'px'; }));
 }
 
