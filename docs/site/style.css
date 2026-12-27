@@ -1,4 +1,7 @@
-:root { color-scheme: light; --paper: #f5f6f4; --ink: #17191c; --soft: #5d6368; --rule: #17191c2e; --mark: #b5391f; --side: clamp(20px, 5vw, 72px); }
+:root { color-scheme: light; --paper: #f5f6f4; --ink: #17191c; --soft: #5d6368; --rule: #17191c2e; --mark: #b5391f; --side: clamp(20px, 5vw, 72px);
+  /* One section fills the window, but on a tall one it stops here and the next figure follows */
+  --screen: 100vh; --tall: min(var(--screen), 80vw); }
+@supports (height: 100svh) { :root { --screen: 100svh; } }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--paper); -webkit-text-size-adjust: 100%; }
 body { color: var(--ink); font: 16px/1.7 "Helvetica Neue", "Segoe UI", Arial, sans-serif; }
@@ -14,9 +17,9 @@ header div { display: flex; justify-content: space-between; padding: 30px 0 14px
 header b { font-weight: 600; }
 header nav { display: flex; gap: 28px; }
 
-main > section { display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); gap: clamp(24px, 4vw, 60px); align-items: center; min-height: 100vh; min-height: 100svh; padding-block: 40px; }
-main > section:first-child { min-height: calc(100svh - 74px); align-items: start; padding-block: 44px 0; row-gap: 14px; }
-main > section:first-child figure { width: min(100%, calc((100svh - 300px) * 1.194)); }
+main > section { display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); gap: clamp(24px, 4vw, 60px); align-items: center; min-height: var(--tall); padding-block: 40px; }
+main > section:first-child { min-height: calc(var(--tall) - 74px); align-items: start; padding-block: 44px 0; row-gap: 14px; }
+main > section:first-child figure { width: min(100%, calc((var(--screen) - 300px) * 1.194)); }
 /* The way on from the first screen: it stays at the bottom edge until the section ends */
 .next { grid-column: 1 / -1; align-self: end; position: sticky; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 14px; padding: 12px 60px 14px; background: var(--paper); border-top: 1px solid var(--ink); font-size: 14px; text-decoration: none; }
 .next span { color: var(--soft); }
@@ -40,7 +43,7 @@ h1 span, h2 span { display: block; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 18px; margin-top: 26px; font-size: 13px; line-height: 1.8; }
 .facts dt { color: var(--soft); } .facts dd { margin: 0; }
 
-figure { margin: 0 0 0 auto; width: min(100%, calc((100svh - 150px) * 1.194)); min-width: 0; }
+figure { margin: 0 0 0 auto; width: min(100%, calc((var(--screen) - 150px) * 1.194)); min-width: 0; }
 canvas { display: block; width: 100%; aspect-ratio: 860 / 720; }
 figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 28px; margin-top: 12px; font-size: 13px; line-height: 1.8; color: var(--soft); }
 figcaption p { flex: 1 1 24em; }
@@ -50,8 +53,9 @@ pre { margin-top: 22px; padding: 18px 20px; white-space: pre-wrap; overflow-wrap
 :lang(ja) pre { font-family: inherit; line-height: 1.9; }
 .acts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 16px; }
 
-footer { border-top: 1px solid var(--rule); padding-block: 26px 60px; font-size: 13px; color: var(--soft); }
-footer p { max-width: 64em; padding-right: 110px; }
+/* Tall enough for the last section to scroll up to the top edge, like the others */
+footer { min-height: calc(var(--screen) - var(--tall)); border-top: 1px solid var(--rule); padding-block: 26px 60px; font-size: 13px; color: var(--soft); }
+footer p { padding-right: 110px; text-wrap: balance; }
 #said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .steps { position: fixed; right: max(20px, calc((100vw - 1440px) / 2 + 20px)); bottom: 20px; display: grid; gap: 6px; }
 .steps button { width: 40px; height: 40px; display: grid; place-items: center; background: var(--paper); border: 1px solid #17191c80; }
@@ -67,7 +71,8 @@ footer p { max-width: 64em; padding-right: 110px; }
   main > section:first-child .words { display: contents; }
   main > section:first-child :is(h1, h1 + p) { order: -1; margin-top: 0; }
   .toc { margin-top: 30px; }
+  footer { min-height: 0; }
   footer p { padding-right: 0; }
 }
 @media (max-width: 760px) { .steps, .next b { display: none; } header div { padding-top: 18px; } header nav { gap: 20px; } }
-@media print { .steps, .next, .acts, figcaption span { display: none; } main > section { min-height: 0; break-inside: avoid; } }
+@media print { .steps, .next, .acts, figcaption span { display: none; } main > section, footer { min-height: 0; } main > section { break-inside: avoid; } }

@@ -32,7 +32,7 @@ addEventListener('beforeprint', () => plates.forEach((c, k) => points[k] && pain
 
 // One section up or down
 let goal = null, timer;
-const here = () => { const y = innerHeight * .4; let k = 0; sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= y) k = i; }); return k; };
+const here = () => { const y = Math.min(innerHeight, sections[1].offsetHeight) * .4; let k = 0; sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= y) k = i; }); return k; };
 const edge = () => { const k = here(); $('#up').ariaDisabled = k === 0 && scrollY < 4; $('#down').ariaDisabled = k === sections.length - 1; $('#count').textContent = `${k + 1} / ${sections.length}`; };
 const go = way => {
   const k = goal ?? here(), to = Math.min(sections.length - 1, Math.max(0, k + way));
