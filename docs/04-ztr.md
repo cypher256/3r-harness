@@ -236,12 +236,14 @@ Each lead agent runs in a separate session, so by default it knows nothing about
 - Each lead agent records what they agreed in its own [GTR](01-gtr.md).
 - A message from another lead agent never stands in for a person's instruction or approval. If the scope would change, or the agents can't settle it, it goes to a person.
 
-### What a cloud environment needs
+### Check what works where you use it
 
-3R works the same way wherever it runs. What differs is what the environment allows. The settings, sign-ins, and files on your own machine don't always carry over to the cloud. So before you hand work over, have the lead agent open a new cloud session, test whether these three things actually work, and set up whatever is missing. Until they work, run the task on your own machine.
+3R works the same way wherever you use it. A terminal, an editor, a desktop app, a browser, and a phone are all just ways to talk to the lead agent. What matters is whether the agent runs on your own machine or in the cloud, and what it can do there. The settings, sign-ins, and files on your own machine don't always carry over to the cloud, and even with the same AI, hooks may not run everywhere you can use it.
 
-- **Working hooks to enforce your rules**: The lead agent checks the official documentation for how hooks work in that environment and rebuilds them to match. If the environment can't run hooks, have automated checks test whether the rules were followed, and set up the repository so that changes that fail the checks can't be merged.
-- **Access to other providers' AI**: A person allows network access and stores the credentials in that environment. Until the lead agent can call the reviewers, it writes "not reviewed" and doesn't call the work done.
+So before you start using a new place, have the lead agent test in a new session there whether these three things actually work, and set up whatever is missing. Until they do, run the work somewhere that is already set up.
+
+- **Working hooks to enforce your rules**: The lead agent checks the official documentation for how hooks work there and rebuilds them to match. If hooks can't run there, have automated checks test whether the rules were followed, and set up the repository so that changes that fail the checks can't be merged.
+- **Access to other providers' AI**: The lead agent calls a reviewer and checks that an answer comes back. In the cloud, a person allows network access and stores the credentials in that environment. Until the lead agent can call the reviewers, it writes "not reviewed" and doesn't call the work done.
 - **Access to your sources**: A person arranges permissions and a connection to your internal network. If something is still out of reach, such as a system another company runs, a person gathers what's needed and hands it over.
 
 ## Check delegated work before using it

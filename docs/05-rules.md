@@ -32,14 +32,14 @@ An instruction file is text that the AI reads. On its own it enforces nothing.
 
 - **The AI decides whether to follow it.** A common complaint is that the AI "completely ignores" the file or "forgets everything." But even when the AI has read the file, it may not follow it. An AI may even tell you, "I read the rules, but I didn't follow them."
 - **The longer the file gets, the less reliably it's followed.** It also leaves less context for the work. Adding stronger wording only makes the file longer.
-- **Rules get lost in a long session.** The CLI may replace older messages with a summary, and rules the AI read along the way can disappear. Hooks run outside the conversation, so this doesn't affect them.
+- **Rules get lost in a long session.** The agent may replace older messages with a summary, and rules the AI read along the way can disappear. Hooks run outside the conversation, so this doesn't affect them.
 
-The official documentation for each CLI describes a size target, a size limit, or the cost of sending the whole file every time, and offers other places to put things.
+The official documentation for each agent describes a size target, a size limit, or the cost of sending the whole file every time, and offers other places to put things.
 
-| CLI | The instruction file | Where the rest goes |
+| Agent | The instruction file | Where the rest goes |
 |---|---|---|
 | Claude Code | [CLAUDE.md is context, not enforced configuration. Aim for under 200 lines per file; longer files are followed less reliably](https://code.claude.com/docs/en/memory) | [Rules you don't want left to the AI's judgment go in hooks or deny rules](https://code.claude.com/docs/en/best-practices) |
-| Codex CLI | [Codex stops adding AGENTS.md files once they reach a combined 32 KiB (the default)](https://developers.openai.com/codex/guides/agents-md) | [Repeated work goes in skills. A short, accurate AGENTS.md beats a long, vague one](https://developers.openai.com/codex/learn/best-practices) |
+| Codex | [Codex stops adding AGENTS.md files once they reach a combined 32 KiB (the default)](https://developers.openai.com/codex/guides/agents-md) | [Repeated work goes in skills. A short, accurate AGENTS.md beats a long, vague one](https://developers.openai.com/codex/learn/best-practices) |
 | Gemini CLI | [The full contents of GEMINI.md are sent with every prompt](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) | [Skills load their contents only when needed](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md). [Hooks can enforce policies](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/index.md) |
 
 Skills are also text that the AI reads, so they can't enforce anything either. The difference is that a skill loads only for the job it covers, so it can go into detail without using up context the rest of the time. Hooks run on the actions you set them for, no matter what the AI decides, but depending on how they're written, things can slip past them. So don't rely on any one of the three; use them together.
@@ -67,7 +67,7 @@ When you use AI from several providers, each wants its own instruction file (CLA
 | File | Contents | Who edits it |
 |---|---|---|
 | Shared rules | Rules that apply to any AI: research before answering, never write down personal data, send finished work for review, how to write documents | The lead agent. A person approves the changes that need it |
-| Per-AI additions | What applies to only one AI: how to use that CLI's tools, workarounds for that AI's habits | Same as above |
+| Per-AI additions | What applies to only one AI: how to use that AI's tools, workarounds for its habits | Same as above |
 
 - If an AI's instruction file supports imports, with syntax like `@filename`, use that to load the shared rules. Use a script to assemble a single file only for those that don't.
 - Put "This file is generated. Edit the source instead." at the top of each generated file, so an AI doesn't try to edit it directly.
@@ -80,10 +80,10 @@ When in doubt, ask: "Would I want another provider's AI to follow this rule too?
 | Who should follow it | Where it goes | Example |
 |---|---|---|
 | Every AI | Shared rules | "Check every source before writing a conclusion" |
-| Only this AI | Per-AI additions | "In this CLI, run long jobs with its background option" |
+| Only this AI | Per-AI additions | "In this agent, run long jobs with its background option" |
 | It's a mechanism for getting a rule followed | That AI's hooks and skills. The instruction file still keeps at least one line on what the rule protects, plus the name of the mechanism | "The X guardrail blocks this. Follow the rule even when the guardrail stays silent." (For why, see [Keep the written rule even with a guardrail](#keep-the-written-rule-even-with-a-guardrail)) |
 
-Don't mention features of a particular CLI (hooks, skills, specific commands) in the shared rules, because they mean nothing to the other AIs. Check this with a test as well.
+Don't mention features of a particular agent (hooks, skills, specific commands) in the shared rules, because they mean nothing to the other AIs. Check this with a test as well.
 
 ### Reviewers read the same rules
 
@@ -191,15 +191,15 @@ Enforce the rules that get broken most with guardrails: hooks that run before or
 
 ### Don't make a person approve every action
 
-By default, CLIs ask a person for permission before running commands or editing files. That ties someone to the screen and makes it impossible to run many tasks in parallel. It also tends to turn into clicking "approve" without reading. So run the agent in a mode that doesn't ask, and let guardrails and deny rules stop dangerous actions.
+By default, coding agents ask a person for permission before running commands or editing files. That ties someone to the screen and makes it impossible to run many tasks in parallel. It also tends to turn into clicking "approve" without reading. So run the agent in a mode that doesn't ask, and let guardrails and deny rules stop dangerous actions.
 
 - The lead agent builds the guardrails and deny rules first, tests that they still block in that mode, and switches to it only with a person's approval. In Claude Code, [hooks that deny an action](https://code.claude.com/docs/en/hooks-guide) and [deny rules](https://code.claude.com/docs/en/permission-modes) still apply in the mode that skips permission prompts (`bypassPermissions`).
 - Whether to run it on your everyday machine is your call, within your organization's policy. In 3R, it's fine if the machine can't reach production and you use hooks to strictly block irreversible actions, such as deleting whole folders and force-pushing. The Claude Code documentation recommends an isolated environment, and so does GPT.
-- Until those safeguards are in place, use a mode where another AI decides whether to allow each action, if your CLI has one.
+- Until those safeguards are in place, use a mode where another AI decides whether to allow each action, if your agent has one.
 
 ### What to specify for each rule
 
-Before building a guardrail, the lead agent writes down the following in the GTR for each rule. This is the methodology part. It then writes the code from the CLI's official documentation.
+Before building a guardrail, the lead agent writes down the following in the GTR for each rule. This is the methodology part. It then writes the code from the agent's official documentation.
 
 | Item | Example |
 |---|---|
@@ -218,7 +218,8 @@ Things get past guardrails, depending on how they are built.
 
 | How it gets past | Example |
 |---|---|
-| The guardrail crashes, or its settings file is broken | Some CLIs let the action through when a hook fails. A broken settings file can disable every guardrail at once |
+| The guardrail crashes, or its settings file is broken | Some agents let the action through when a hook fails. A broken settings file can disable every guardrail at once |
+| You use the agent somewhere else | A hook that runs on your own machine may not run in the cloud or from a phone (see [Check what works where you use it](04-ztr.md#check-what-works-where-you-use-it)) |
 | It matches words or patterns | It misses the same thing said differently |
 | It sees only certain tools or paths | It watches file writes but not files rewritten through shell commands |
 | No automatic check can really tell whether the rule was followed | Whether research was actually done can only be judged by whether a required line is present |

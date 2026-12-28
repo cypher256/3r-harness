@@ -166,7 +166,7 @@ For each phase (writing the record, building), the lead agent records the follow
 | Duration | Elapsed time, and how long the AI was actually working (leaving out waiting for people to reply) |
 | Tokens | Output and input, with the input read from cache listed separately. Providers count these differently, so a single total can't be compared |
 
-How to measure this depends on the CLI, so have the lead agent build something that counts it from the session logs. If a value isn't available, write "unknown" rather than an estimate.
+How to measure this depends on the agent you use, so have the lead agent build something that counts it from the session logs. If a value isn't available, write "unknown" rather than an estimate.
 
 ## Writing style
 

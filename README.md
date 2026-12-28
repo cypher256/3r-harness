@@ -6,7 +6,7 @@
 
 Maybe you already have one AI review another's work, and you copy and paste the findings back yourself. If so, every AI you add means more work for you. The copying isn't even the hard part. You also have to judge which findings are right, and go back and forth until everything is fixed. With 3R, the lead agent does all of that.
 
-All you need to start is one coding agent. Paste the [quick start prompt](#quick-start-have-your-ai-build-your-3r-harness) into it, and it builds a harness (the rules, skills, and hooks that your AI runs inside) that fits your project.
+All you need to start is one coding agent, such as Claude Code or Codex. Paste the [quick start prompt](#quick-start-have-your-ai-build-your-3r-harness) into it, and it builds a harness (the rules, skills, and hooks that your AI runs inside) that fits your project.
 
 **[Try it](#quick-start-have-your-ai-build-your-3r-harness)** &nbsp;|&nbsp; **[Is AI-written code safe?](#but-ai-written-code-isnt-safe)** &nbsp;|&nbsp; **[Results so far](#results-so-far)**
 
@@ -34,7 +34,7 @@ The agent you paste this into sets up the rest, including the reviewer agents.
 
 What you get first is a foundation to build on: the rules for running every task with GTR, XPR, and ZTR ([explained below](#why-people-dont-need-to-read-the-code)), and a list of where to find your sources (code, tickets, chat, documents, and so on). Once it's ready, describe what you want built in a sentence or two. The agent takes it from there. As you use the harness, keep improving it the same way, with GTR, XPR, and ZTR (see [Fix the harness every day](docs/05-rules.md#fix-the-harness-every-day)).
 
-There's no ready-made harness here, on purpose: a harness grows around your environment and the mistakes your AI makes, and the syntax for hooks and skills changes from one CLI release to the next. There's no fixed format for the task record (GTR), either, because what fits depends on your role, your organization, and the size of the project. Instead, these docs describe what to check, when to check it, what to block, and why.
+There's no ready-made harness here, on purpose: a harness grows around your environment and the mistakes your AI makes, and the syntax for hooks and skills changes from one agent release to the next. There's no fixed format for the task record (GTR), either, because what fits depends on your role, your organization, and the size of the project. Instead, these docs describe what to check, when to check it, what to block, and why.
 
 [What to set up first, and what to add later →](docs/06-getting-started.md)
 
@@ -107,7 +107,7 @@ A single new repository is enough to start. The day after its first release, it 
 
 ## "Aren't the AI vendors' own methods enough?"
 
-For a new product whose spec you control, they often are. 3R itself is built on the vendors' CLIs and documentation. It's designed for development where one or more of these is true:
+For a new product whose spec you control, they often are. 3R itself is built on the vendors' agents and documentation. It's designed for development where one or more of these is true:
 
 - Customers or other departments decide the spec, and your team can't change it alone.
 - The reasons behind the system are scattered across years of tickets, chat, and history.
@@ -117,7 +117,7 @@ OpenAI has published a case where it [built a product of its own with no hand-wr
 
 Vendor docs naturally center on the vendor's own AI. 3R defines how to combine AIs from different providers: when to ask, what to hand over, and when to stop.
 
-3R works the same way on your own machine and in the cloud. Before you hand everything to AI in the cloud, check three things about the environment: whether your hooks run there, whether the AI can call other providers' AI, and whether it can reach your sources (see [What a cloud environment needs](docs/04-ztr.md#what-a-cloud-environment-needs)).
+3R works the same way in a terminal, a desktop app, or the cloud, but what the AI can do depends on where you use it. Check three things there first: whether your hooks run, whether the AI can call other providers' AI, and whether it can reach your sources (see [Check what works where you use it](docs/04-ztr.md#check-what-works-where-you-use-it)).
 
 [When the spec isn't yours to decide →](docs/04-ztr.md#when-the-spec-isnt-yours-to-decide)
 
@@ -148,12 +148,12 @@ These figures come from the records of development done with 3R. Yours will vary
 | [3. XPR: working with AI from other providers](docs/03-xpr.md) | When to consult, cross-check, and review; what to hand over; and when to stop |
 | [4. ZTR: roles and workflow](docs/04-ztr.md) | Why people don't need to read the code, what they decide, and how to run many tasks at once |
 | [5. The harness](docs/05-rules.md) | How to build the rules, skills, and hooks, make sure the AI follows them, and keep fixing them |
-| [6. Getting started](docs/06-getting-started.md) | What to set up first, what to add later, and what each CLI offers |
+| [6. Getting started](docs/06-getting-started.md) | What to set up first, what to add later, and what each agent offers |
 
 ## What to know as you read
 
 - The text uses role names (lead agent, reviewer agent). Where the title and examples say Claude, GPT, or Gemini, substitute whichever AI you use.
-- These docs stick to ideas and mechanisms so that they work for any country, company, language, or product, at any scale. Substitute your own CLI syntax, ticket system, and chat tool. If you don't have one of the sources, record in the GTR that you looked and found nothing, and carry on.
+- These docs stick to ideas and mechanisms so that they work for any country, company, language, or product, at any scale. Substitute your own agent's syntax, ticket system, and chat tool. If you don't have one of the sources, record in the GTR that you looked and found nothing, and carry on.
 - Where a law, a contract, or company policy requires human review or approval, that comes first. Build it in as a point where a person approves.
 - Company and product names are trademarks or registered trademarks of their respective owners. They appear only as examples, and this project is not affiliated with any of those companies.
 

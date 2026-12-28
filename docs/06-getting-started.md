@@ -12,12 +12,13 @@ You set up just one thing: your first AI, the lead agent. It sets up the rest. Y
 
 | What | Set up by | Examples and notes |
 |---|---|---|
-| A CLI for the lead agent | You | Claude Code, Codex CLI, or Gemini CLI / Antigravity CLI (pick one) |
-| CLIs for one or two reviewer agents from other providers | AI | If Claude leads: Codex CLI and Gemini CLI / Antigravity CLI |
+| A coding agent to be the lead agent | You | Claude Code, Codex, or Gemini CLI / Antigravity (pick one). It has to be able to edit files and run commands; a chat-only AI can't build or run a harness |
+| One or two reviewer agents from other providers | AI | If Claude Code leads: Codex and Gemini CLI / Antigravity |
 | A folder for GTRs (task records) | AI | By default, in the same repository as the code. For other choices, see [Key principles](01-gtr.md#key-principles) |
 | git | AI | To keep a history of the harness (rules, skills, guardrails) |
 
-The lead agent must be able to call the reviewer CLIs non-interactively: pass the request as an argument or a file, and get the answer back.
+- **The lead agent**: Use it from a terminal, an editor, a desktop app, a browser, or a phone. But whether hooks run, whether it can call the reviewers, and whether it can reach your sources depend on where you use it, so test that first (see [Check what works where you use it](04-ztr.md#check-what-works-where-you-use-it)).
+- **The reviewer agents**: The lead agent must be able to call them non-interactively: pass the request as a command argument or a file, and get the answer back. So set up their CLIs (command-line versions), not their apps.
 
 During setup, you only make decisions and handle what the AI can't.
 
@@ -45,7 +46,7 @@ The AI can't check a [source](02-sources-and-quality.md#grounding-sources) it do
 
 Have the lead agent build this hook from the start, because "check every source" is the rule AI breaks most easily (see [Deliver rules at the moment of use](05-rules.md#deliver-rules-at-the-moment-of-use)). The hook can only tell whether a result was written down, not whether the AI really looked. So keep the written rule too, and have XPR check it.
 
-Locations go in the instruction file because it's loaded every session. In memory, the content might never be read (see [What goes where](05-rules.md#what-goes-where)). This table settles what goes where; leave file names and format to the AI, since they depend on the CLI.
+Locations go in the instruction file because it's loaded every session. In memory, the content might never be read (see [What goes where](05-rules.md#what-goes-where)). This table settles what goes where; leave file names and format to the AI, since they depend on the agent you use.
 
 Later, when a new source appears or a gap comes to light, the lead agent adds it right away (see [Fix the harness every day](05-rules.md#fix-the-harness-every-day)).
 
@@ -103,20 +104,20 @@ Use it every day and add what's missing. Have the lead agent fix the mistakes it
 
 For what you can add later, see the diagram in [What to build](05-rules.md#what-to-build). Have the lead agent build only what you need, following the same steps as the foundation.
 
-## What each CLI offers
+## What each agent offers
 
-These docs leave out CLI-specific syntax, such as hook event names, how to block an action, and where skills go, because it changes from release to release. Have your lead agent read the official documentation when it builds something.
+These docs leave out agent-specific syntax, such as hook event names, how to block an action, and where skills go, because it changes from release to release. Have your lead agent read the official documentation when it builds something.
 
-| CLI | Instruction file | Guardrails and skills |
+| Agent | Instruction file | Guardrails and skills |
 |---|---|---|
 | [Claude Code](https://code.claude.com/docs) | CLAUDE.md | Hooks, skills, subagents |
-| [Codex CLI](https://developers.openai.com/codex) | AGENTS.md | Hooks, skills, subagents |
+| [Codex](https://developers.openai.com/codex) | AGENTS.md | Hooks, skills, subagents |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | GEMINI.md (can be configured to read AGENTS.md as well) | Hooks, skills, subagents |
 
 - On the free tier and on Google AI Pro and Ultra, Google has [moved Gemini CLI users to Antigravity CLI](https://github.com/google-gemini/gemini-cli), so use [Antigravity CLI](https://antigravity.google/docs) there. Gemini CLI remains available for enterprise licenses and paid API keys. The entries for Gemini CLI in these docs come from its own documentation, so check the Antigravity documentation for the differences.
-- Claude Code, Codex CLI, and Gemini CLI all have hooks that run before and after tool use and at the end of a turn, skills that are read on demand, and subagents for delegating part of the work to an agent with its own context.
-- Share the content of the rules, but have the lead agent build guardrails and skills separately with each CLI's own features. Don't expect them to behave the same everywhere.
-- Hooks are not a last line of defense. ([The Codex CLI hooks documentation](https://developers.openai.com/codex/hooks) also says that hooks are not a complete enforcement boundary.) That's why the written rules stay (see [Keep the written rule even with a guardrail](05-rules.md#keep-the-written-rule-even-with-a-guardrail)).
+- Claude Code, Codex, and Gemini CLI all have hooks that run before and after tool use and at the end of a turn, skills that are read on demand, and subagents for delegating part of the work to an agent with its own context. Some of these may not work everywhere you can use the agent.
+- Share the content of the rules, but have the lead agent build guardrails and skills separately with each agent's own features. Don't expect them to behave the same everywhere.
+- Hooks are not a last line of defense. ([The Codex hooks documentation](https://developers.openai.com/codex/hooks) also says that hooks are not a complete enforcement boundary.) That's why the written rules stay (see [Keep the written rule even with a guardrail](05-rules.md#keep-the-written-rule-even-with-a-guardrail)).
 
 ---
 
