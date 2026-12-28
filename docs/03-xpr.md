@@ -12,7 +12,7 @@ In XPR, AI from other providers finds what the lead agent missed. This way of wo
 
 The diagram shows the review loop.
 
-<img src="images/xpr.svg" alt="The lead agent (for example, Claude) builds something and reviews it itself, then shows the same version to reviewer agents from other providers (for example, GPT and Gemini) in parallel. It verifies each finding, decides whether to accept it, and makes fixes. It also decides whether another round is needed, repeats until no further round is needed, and then pushes. No human takes part in this loop; only the lead agent and the reviewer agents do">
+<img src="images/xpr.svg" alt="The lead agent (for example, Claude) builds something and reviews it itself, then shows the same version to reviewer agents from other providers (for example, GPT and Gemini) in parallel. It verifies each finding, decides whether to accept it, and makes fixes. It also decides whether another round is needed, repeats until no further round is needed, and then pushes. No human takes part in this loop; only the lead agent and the reviewer agents do (XPR)">
 
 ## Why another provider's AI
 
@@ -20,7 +20,7 @@ Self-review by the lead agent works. Unlike at the start of the task, it now has
 
 In records from projects run this way, 100% of tasks that had been through self-review still had a finding from another provider's AI that was accepted and fixed. Among tasks reviewed more than once, the share with a critical finding fell from 44% in the first round to 11% in the last (see [Results so far](../README.md#results-so-far) for the full table).
 
-<img src="images/blind.svg" alt="Three instances of one provider's AI have overlapping blind spots, so the misses they share remain. With two providers, only what both miss remains, and with three, even less. AIs from different providers can still miss the same thing, so the overlap never reaches zero">
+<img src="images/blind.svg" alt="Three instances of one provider's AI have overlapping blind spots, so the misses they share remain. With two providers (XPR), only what both miss remains, and with three, even less. AIs from different providers can still miss the same thing, so the overlap never reaches zero">
 
 - XPR replaces human code review; it doesn't assist it. Findings don't go to a person: the lead agent decides on them and makes the fixes. Hand them to people, and the more the AI does, the more people have to read (see [Why more checking doesn't wear people out](04-ztr.md#why-more-checking-doesnt-wear-people-out)).
 - The lead agent, not a reviewer, decides which findings to accept because it knows the task best. Even if you add another AI to judge the findings, someone still has to decide whether to accept its judgment.
@@ -31,7 +31,7 @@ In records from projects run this way, 100% of tasks that had been through self-
 
 Whenever one of these moments comes up, the lead agent asks. Every time. Making the request, acting on what comes back, and keeping the log are all the lead agent's work, not a person's.
 
-<img src="images/when.svg" alt="When building: after the request, consult before starting, review when the work is finished, and review outgoing text, such as PR descriptions and comments, before anything is pushed, posted, or sent. When answering: cross-check before writing the answer to a question. The cross-check is sent in the background before the lead agent starts thinking. The text of an outgoing reply also gets the review before it is sent. Consultations, cross-checks, and reviews all go to AI from other providers (the reviewer agents). AI does everything except the request and the question">
+<img src="images/when.svg" alt="When building: after the request, consult before starting, review when the work is finished, and review outgoing text, such as PR descriptions and comments, before anything is pushed, posted, or sent. When answering: cross-check before writing the answer to a question. The cross-check is sent in the background before the lead agent starts thinking. The text of an outgoing reply also gets the review before it is sent. Consultations, cross-checks, and reviews all go to AI from other providers, the reviewer agents (XPR). AI does everything except the request and the question">
 
 These are the typical moments.
 
@@ -52,7 +52,7 @@ These are the typical moments.
 
 ## Running a round
 
-<img src="images/round.svg" alt="What happens inside each Review box in the When to ask diagram. 1. Send the request (it asks for findings only, no edits, with the severity, evidence, and a fix for each, and lists what to look for and past rejections), the full diff (with the GTR, for an implementation), and the full text (usually a few representative files; everything after restructuring and in the last round). 2. The reviewer agents, GPT and Gemini, read in parallel in the background. 3. The lead agent verifies each finding and accepts or rejects it. 4. If there is a critical finding, or a major one affecting behavior or the spec was accepted, fix, self-review, and run another round. If such a major finding was rejected with evidence logged, or only small fixes were made, it is OK to stop. 5. Log every round at the end of the GTR">
+<img src="images/round.svg" alt="What happens inside each Review box in the When to ask diagram (XPR). 1. Send the request (it asks for findings only, no edits, with the severity, evidence, and a fix for each, and lists what to look for and past rejections), the full diff (with the GTR, for an implementation), and the full text (usually a few representative files; everything after restructuring and in the last round). 2. The reviewer agents, GPT and Gemini, read in parallel in the background. 3. The lead agent verifies each finding and accepts or rejects it. 4. If there is a critical finding, or a major one affecting behavior or the spec was accepted, fix, self-review, and run another round. If such a major finding was rejected with evidence logged, or only small fixes were made, it is OK to stop. 5. Log every round at the end of the GTR">
 
 - Every reviewer reads the same version, in parallel and in the background, while the lead agent does other work. The diagram shows two reviewers, but one, or three or more, works the same way.
 - The lead agent always runs reviewers on the latest model, for consultations and cross-checks too. It updates the CLI before each call, and no model version is hard-coded in the instructions: it picks the provider's newest model in the tier in use, such as the fast one or the deep-reasoning one. If you pin a version, an outdated model keeps reviewing until someone notices that a newer one has been released.

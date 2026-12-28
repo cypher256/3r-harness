@@ -62,7 +62,7 @@ Three Rs make this work: Record, Review, and Rule. Take one away, and people end
 
 ## Why the reviewers come from other providers
 
-<img src="docs/images/blind.svg" alt="Three instances of one provider's AI have overlapping blind spots, so the misses they share remain. With two providers, only what both miss remains, and with three, even less. AIs from different providers can still miss the same thing, so the overlap never reaches zero">
+<img src="docs/images/blind.svg" alt="Three instances of one provider's AI have overlapping blind spots, so the misses they share remain. With two providers (XPR), only what both miss remains, and with three, even less. AIs from different providers can still miss the same thing, so the overlap never reaches zero">
 
 The lead agent's own review does catch mistakes. But if every reviewer comes from the same provider, the misses they share tend to remain. AI from another provider often misses different things. So the lead agent reviews and fixes its own work first, and then AI from other providers looks for what's left.
 

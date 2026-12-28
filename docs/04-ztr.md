@@ -4,7 +4,7 @@
 
 **AI writes 100% of the code. It writes the tests, design docs, tickets, and PRs, too.** People don't write a single character, and they don't read the code, either.
 
-<img src="images/ztr.svg" alt="The human gives instructions and decisions to the lead agent in chat, reads the GTR it writes only to check it against their intent and answer open questions, and never works directly with the reviewer agents or the tools. The lead agent (for example, Claude) calls the reviewer agents (for example, GPT and Gemini) and operates the editor, browser, git, database, tickets, and CI/CD">
+<img src="images/ztr.svg" alt="The human gives instructions and decisions to the lead agent in chat, reads the GTR it writes only to check it against their intent and answer open questions, and never works directly with the reviewer agents or the tools (ZTR). The lead agent (for example, Claude) calls the reviewer agents (for example, GPT and Gemini) and operates the editor, browser, git, database, tickets, and CI/CD">
 
 This chapter covers why people stay hands-off, what they look at and decide, and how AI keeps many tasks moving at once. For how to build and maintain the harness (the rules, skills, and hooks), see [chapter 5](05-rules.md).
 
@@ -161,7 +161,7 @@ If your team uses tickets or chat, the lead agent does the following, so that re
 
 ## What people don't touch directly
 
-People talk only to the lead agent. They never work directly with the reviewer agents or the tools.
+People talk only to the lead agent. They never work directly with the reviewer agents, the specialist AIs, or the tools.
 
 | What | What the AI does | Where the line is |
 |---|---|---|
@@ -178,7 +178,7 @@ People talk only to the lead agent. They never work directly with the reviewer a
 
 This isn't "the AI writes the SQL, and a person runs it and checks the results." The AI runs it and reads the results, too. Unless there's a reason to, people never even look at the SQL.
 
-<img src="images/db.svg" alt="In a local development database, on the machine where the AI runs and shared with nobody, the AI does four things. It builds the schemas, tables, indexes, and permissions from the DDL. It generates data, hundreds of millions of rows if needed. It measures the current design and each option under the same conditions, going back to the build step for the next option. When it is done, it throws everything away. The conditions, numbers, and chosen option go into the GTR. People never build or touch the database. Shared development databases, staging, and production are never used this way">
+<img src="images/db.svg" alt="In a local development database, on the machine where the AI runs and shared with nobody, the AI does four things. It builds the schemas, tables, indexes, and permissions from the DDL. It generates data, hundreds of millions of rows if needed. It measures the current design and each option under the same conditions, going back to the build step for the next option. When it is done, it throws everything away. The conditions, numbers, and chosen option go into the GTR. People never build or touch the database (ZTR). Shared development databases, staging, and production are never used this way">
 
 The AI builds the database from the DDL, generates data (hundreds of millions of rows if needed), measures the current design and each option under the same conditions, and deletes the database when it's done. The conditions, the numbers, and the chosen option go into the GTR.
 
