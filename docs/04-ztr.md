@@ -201,7 +201,7 @@ The AI builds the database from the DDL, generates data (hundreds of millions of
 
 ### The lead agent assigns each job to the AI that is best at it
 
-<img src="images/assign.svg" alt="The human asks only the lead agent, and first says which AI does what. The lead agent has the full context, assigns the work, and checks it. The harness lists which AI does which job, and the lead agent follows it to assign images, videos, voiceovers, music and sound effects, 3D models, and more to the best AI for each job, and gets the results back. The GTR keeps the goal and the request, and AI from other providers reviews the results through XPR. People never ask those AIs directly">
+<img src="images/assign.svg" alt="The human asks only the lead agent, and first says which AI does what. The lead agent has the full context, assigns the work, and checks it. The harness lists which AI does which job, and the lead agent follows it to assign images, videos, voiceovers, music and sound effects, 3D models, and more to the best AI for each job, and gets the results back. The GTR keeps the goal and the request, and AI from other providers reviews the results through XPR. People never ask those AIs directly (ZTR)">
 
 Other AIs may be better at making images, videos, voiceovers, music and sound effects, or 3D models. The lead agent assigns each of these jobs to the AI that does it best. The lead agent is the one with the full context. It tells the other AI what the result is for and what has already been decided, checks the result, and has it redone if something is off.
 
