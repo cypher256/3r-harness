@@ -1,5 +1,7 @@
 <p align="right"><a href="../../README.md">English</a></p>
 
+**README** &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. 情報源と品質](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. ハーネス](05-rules.md) &nbsp;|&nbsp; [6. 始め方](06-getting-started.md)
+
 # 人はコードを見ない ー Claude、GPT、Gemini クロスプロバイダー・オーケストレーション
 
 <img src="images/hero.svg" alt="あなたは、作りたいものを 1〜2 文で言い、AI がコードを書き始める前に、AI から届いた計画を見て、これでよいかを判断する。話す相手は、指示役の AI だけ。その先は、マージまで AI だけで進み、人はコードを見ない。指示役の AI（例：Claude）が、事実を調べ、計画し、コードとテストを書き、直す。レビュー役の、開発元の違う AI（例：GPT と Gemini）が、それぞれ見直して、指示役の見落としを指摘する。致命的な指摘が無くなるまで繰り返して、指示役がマージする">

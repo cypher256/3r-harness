@@ -1,3 +1,5 @@
+**README** &nbsp;|&nbsp; [1. GTR](docs/01-gtr.md) &nbsp;|&nbsp; [2. Sources and quality](docs/02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](docs/03-xpr.md) &nbsp;|&nbsp; [4. ZTR](docs/04-ztr.md) &nbsp;|&nbsp; [5. Harness](docs/05-rules.md) &nbsp;|&nbsp; [6. Getting started](docs/06-getting-started.md)
+
 # Humans Don't Read the Code: Cross-Provider Orchestration with Claude, GPT, and Gemini
 
 <img src="docs/images/hero.svg" alt="You say what you want in one or two sentences, AI sends back a plan, and you judge it before any code is written. You talk only to the lead agent. From there to the merge, AI does everything, and you never read the code. The lead agent (for example, Claude) gathers the facts, plans, codes, tests, and fixes. The reviewer agents, AIs from other providers (for example, GPT and Gemini), each review the work and send back what the lead agent missed. This repeats until no critical findings remain, and then the lead agent merges">
