@@ -211,7 +211,7 @@ Neither people nor AI should sit idle.
 <img src="images/nowait.svg" alt="A timeline. The human directs and decides for leads A, B, and C in turn. Each lead agent does other work while it waits for the human or a review, and moves on to the next task once its current one is done. The lead agents coordinate with each other as they work">
 
 - Run reviews, tests, and builds in the background, and have the lead agent notified when they finish. Until then, it does work that doesn't depend on the result: another part of the same task, or the next task.
-- Split open questions into blockers and those that can wait until after the merge (see [Sorting open questions](01-gtr.md#sorting-open-questions)). The lead agent goes ahead with whatever doesn't need the answer.
+- Wait only for blockers, the questions that must be answered before building. Everything else becomes a handoff note for whoever it concerns, and the work goes on (see [Sorting open questions](01-gtr.md#sorting-open-questions)). Even with a blocker, the lead agent goes ahead with whatever doesn't need the answer.
 - Don't make a person approve every command or file edit. Let guardrails (hooks) stop the dangerous ones (see [Don't make a person approve every action](05-rules.md#dont-make-a-person-approve-every-action)).
 - If the lead agent tries to end its turn just to wait, have a hook send it back to work (see [chapter 5](05-rules.md)).
 
