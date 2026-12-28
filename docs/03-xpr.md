@@ -1,4 +1,4 @@
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. Sources and quality](02-sources-and-quality.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md)
+[README](../README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. Sources and quality](02-sources-and-quality.md) &nbsp;|&nbsp; **3. XPR** &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. Harness](05-rules.md) &nbsp;|&nbsp; [6. Getting started](06-getting-started.md)
 
 # 3. XPR (Cross-Provider Review): working with AI from other providers
 
@@ -121,4 +121,4 @@ Use the lead agent's permission settings to block reads of secret files, such as
 
 ---
 
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. Sources and quality](02-sources-and-quality.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md)
+[README](../README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. Sources and quality](02-sources-and-quality.md) &nbsp;|&nbsp; **3. XPR** &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. Harness](05-rules.md) &nbsp;|&nbsp; [6. Getting started](06-getting-started.md)

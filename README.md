@@ -163,4 +163,4 @@ The text and diagrams are © 2026 cypher256, licensed under [CC BY 4.0](https://
 
 ---
 
-[1. GTR →](docs/01-gtr.md)
+**README** &nbsp;|&nbsp; [1. GTR](docs/01-gtr.md) &nbsp;|&nbsp; [2. Sources and quality](docs/02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](docs/03-xpr.md) &nbsp;|&nbsp; [4. ZTR](docs/04-ztr.md) &nbsp;|&nbsp; [5. Harness](docs/05-rules.md) &nbsp;|&nbsp; [6. Getting started](docs/06-getting-started.md)

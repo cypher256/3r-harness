@@ -1,6 +1,6 @@
 <p align="right"><a href="../03-xpr.md">English</a></p>
 
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. 調べ方と、品質の作り方](02-sources-and-quality.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md)
+[README](README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. 情報源と品質](02-sources-and-quality.md) &nbsp;|&nbsp; **3. XPR** &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. ハーネス](05-rules.md) &nbsp;|&nbsp; [6. 始め方](06-getting-started.md)
 
 # 3. XPR（Cross-Provider Review）：開発元の違う AI に頼む場面と回し方
 
@@ -123,4 +123,4 @@ XPR では、作ったもの、相談の材料、質問の文や画像を、開�
 
 ---
 
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 2. 調べ方と、品質の作り方](02-sources-and-quality.md) &nbsp;&nbsp;|&nbsp;&nbsp; [4. ZTR →](04-ztr.md)
+[README](README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. 情報源と品質](02-sources-and-quality.md) &nbsp;|&nbsp; **3. XPR** &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. ハーネス](05-rules.md) &nbsp;|&nbsp; [6. 始め方](06-getting-started.md)

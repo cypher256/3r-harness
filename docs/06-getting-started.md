@@ -1,4 +1,4 @@
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 5. The harness](05-rules.md)
+[README](../README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. Sources and quality](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. Harness](05-rules.md) &nbsp;|&nbsp; **6. Getting started**
 
 # 6. Getting started
 
@@ -121,4 +121,4 @@ These docs leave out agent-specific syntax, such as hook event names, how to blo
 
 ---
 
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 5. The harness](05-rules.md)
+[README](../README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. Sources and quality](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. Harness](05-rules.md) &nbsp;|&nbsp; **6. Getting started**

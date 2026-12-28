@@ -1,4 +1,4 @@
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 1. GTR](01-gtr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [3. XPR →](03-xpr.md)
+[README](../README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; **2. Sources and quality** &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. Harness](05-rules.md) &nbsp;|&nbsp; [6. Getting started](06-getting-started.md)
 
 # 2. Sources and quality
 
@@ -145,4 +145,4 @@ Not every changed line needs this. The lead agent starts where a mistake would h
 
 ---
 
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 1. GTR](01-gtr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [3. XPR →](03-xpr.md)
+[README](../README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; **2. Sources and quality** &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. Harness](05-rules.md) &nbsp;|&nbsp; [6. Getting started](06-getting-started.md)

@@ -1,6 +1,6 @@
 <p align="right"><a href="../04-ztr.md">English</a></p>
 
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 3. XPR](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [5. ハーネス →](05-rules.md)
+[README](README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. 情報源と品質](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; **4. ZTR** &nbsp;|&nbsp; [5. ハーネス](05-rules.md) &nbsp;|&nbsp; [6. 始め方](06-getting-started.md)
 
 # 4. ZTR（Zero-Touch Rule）：人の役割と、作業の回し方
 
@@ -271,4 +271,4 @@ AI は、DDL の定義をもとに組み立て、データを（必要なら数�
 
 ---
 
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 3. XPR](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [5. ハーネス →](05-rules.md)
+[README](README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. 情報源と品質](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; **4. ZTR** &nbsp;|&nbsp; [5. ハーネス](05-rules.md) &nbsp;|&nbsp; [6. 始め方](06-getting-started.md)

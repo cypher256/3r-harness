@@ -1,4 +1,4 @@
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 3. XPR](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [5. The harness →](05-rules.md)
+[README](../README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. Sources and quality](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; **4. ZTR** &nbsp;|&nbsp; [5. Harness](05-rules.md) &nbsp;|&nbsp; [6. Getting started](06-getting-started.md)
 
 # 4. ZTR (Zero-Touch Rule): roles and workflow
 
@@ -269,4 +269,4 @@ The definition of done is that the tests and builds pass and the reviewer agents
 
 ---
 
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 3. XPR](03-xpr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [5. The harness →](05-rules.md)
+[README](../README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. Sources and quality](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; **4. ZTR** &nbsp;|&nbsp; [5. Harness](05-rules.md) &nbsp;|&nbsp; [6. Getting started](06-getting-started.md)

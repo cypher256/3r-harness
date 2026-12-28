@@ -1,4 +1,4 @@
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 4. ZTR](04-ztr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [6. Getting started →](06-getting-started.md)
+[README](../README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. Sources and quality](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; **5. Harness** &nbsp;|&nbsp; [6. Getting started](06-getting-started.md)
 
 # 5. The harness: building it, enforcing its rules, and keeping it up to date
 
@@ -315,4 +315,4 @@ Adding rules one at a time eventually leads to overlaps and contradictions. A ho
 
 ---
 
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [← 4. ZTR](04-ztr.md) &nbsp;&nbsp;|&nbsp;&nbsp; [6. Getting started →](06-getting-started.md)
+[README](../README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. Sources and quality](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; **5. Harness** &nbsp;|&nbsp; [6. Getting started](06-getting-started.md)

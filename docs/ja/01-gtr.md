@@ -1,6 +1,6 @@
 <p align="right"><a href="../01-gtr.md">English</a></p>
 
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [2. 調べ方と、品質の作り方 →](02-sources-and-quality.md)
+[README](README.md) &nbsp;|&nbsp; **1. GTR** &nbsp;|&nbsp; [2. 情報源と品質](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. ハーネス](05-rules.md) &nbsp;|&nbsp; [6. 始め方](06-getting-started.md)
 
 # 1. GTR（Grounded Task Record）：作業の記録
 
@@ -200,4 +200,4 @@ GTR View は、GTR を見るための HTML の図解です。正は GTR で、GT
 
 ---
 
-[README](README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [2. 調べ方と、品質の作り方 →](02-sources-and-quality.md)
+[README](README.md) &nbsp;|&nbsp; **1. GTR** &nbsp;|&nbsp; [2. 情報源と品質](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. ハーネス](05-rules.md) &nbsp;|&nbsp; [6. 始め方](06-getting-started.md)

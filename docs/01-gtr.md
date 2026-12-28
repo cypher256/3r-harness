@@ -1,4 +1,4 @@
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [2. Sources and quality →](02-sources-and-quality.md)
+[README](../README.md) &nbsp;|&nbsp; **1. GTR** &nbsp;|&nbsp; [2. Sources and quality](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. Harness](05-rules.md) &nbsp;|&nbsp; [6. Getting started](06-getting-started.md)
 
 # 1. GTR (Grounded Task Record): the task record
 
@@ -198,4 +198,4 @@ A GTR View shows a GTR as HTML diagrams. The GTR is the source of truth and the 
 
 ---
 
-[README](../README.md) &nbsp;&nbsp;|&nbsp;&nbsp; [2. Sources and quality →](02-sources-and-quality.md)
+[README](../README.md) &nbsp;|&nbsp; **1. GTR** &nbsp;|&nbsp; [2. Sources and quality](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; [5. Harness](05-rules.md) &nbsp;|&nbsp; [6. Getting started](06-getting-started.md)
