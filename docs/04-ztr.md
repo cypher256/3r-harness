@@ -144,7 +144,7 @@ Once people stop touching the work, what's left for them is judgment. Hand them 
 
 If your team uses tickets or chat, the lead agent does the following, so that readers can get from any one of them to the others. Skip whatever involves a tool you don't use.
 
-<img src="images/ticket.svg" alt="When the lead agent deals with the ticket, the GTR, the PR, and messages to people. When a request comes in, it finds or creates the ticket and links to it from the GTR. When the GTR is written, it links to the GTR from the ticket, and if there are blockers, asks the person who can answer. When a PR is opened, it links the GTR and the PR to each other. Before the merge, it checks incoming messages. After the merge, it updates the ticket's status, fills in what the ticket needs, and briefly tells whoever should know what was done and why. The lead agent does all of it">
+<img src="images/ticket.svg" alt="When the lead agent deals with the ticket, the GTR, the PR, and messages to people. When a request comes in, it finds or creates the ticket and links to it from the GTR. When the GTR is written, it links to the GTR from the ticket, and if there are blockers, asks the person who can answer. When a PR is opened, it links the GTR and the PR to each other. Before the merge, it checks incoming messages. After the merge, it updates the ticket's status, fills in what the ticket needs, and briefly tells whoever should know what was done and why, along with any handoff notes. The lead agent does all of it">
 
 | When | What the lead agent does |
 |---|---|
@@ -153,7 +153,7 @@ If your team uses tickets or chat, the lead agent does the following, so that re
 | Blockers remain | If needed, asks the person who can answer, by mention or chat |
 | A PR is opened | Links the GTR and the PR to each other |
 | Before the merge | Checks mentions and chat messages sent to the person who made the request, in case something has changed or someone wants it to wait. If it can't see them, it asks that person to check |
-| After the merge | Updates the ticket's status (your organization's rules decide which one) and fills in what the ticket needs. Briefly tells whoever should know what was done and why |
+| After the merge | Updates the ticket's status (your organization's rules decide which one) and fills in what the ticket needs. Briefly tells whoever should know what was done and why, and sends any handoff notes to the people they are for |
 
 ## What people don't touch directly
 
