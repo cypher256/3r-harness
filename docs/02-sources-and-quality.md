@@ -14,30 +14,25 @@ The grounding sources are everything a person would have looked at, not only off
 - **How to read**: Not from start to finish. In each source, search for the terms that matter to the task (feature, table, and class names, for example) and read what comes up.
 - **What not to read**: Anything outside the person's access rights, and any secrets such as keys, passwords, and tokens (see [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely)).
 
-| Source | What to find out |
-|---|---|
-| **Code and changes** | |
-| Code in every related repository | Cover every repository the feature touches (UI, APIs, services, batch jobs, database), not only the ones that will change. With microservices, that includes the services on both ends of each call. In each, look beyond the lines being written or edited: callers, startup scripts, configuration, and the insides of shared components |
-| Similar repositories and systems | Other repositories with the same role, and other projects or products of the same kind. Look at several examples in the same role and situation, and follow the pattern most of them share. Leave out what is specific to one project. (Finding places with the same root cause is a separate step; see "Root-cause sweep" in [Quality sections](#quality-sections)) |
-| git history | Who changed what, when, and why |
-| CI/CD | Build, test, and deployment settings and results: what runs where, and how |
-| The legacy system being replaced, if any | When deciding fields, values, names, or behavior, check its source and design docs for the original intent |
-| Connected systems (run by another department or company, or too old to change) | The interface spec and how the system actually behaves. Who runs it, whom to ask, and what can't be changed |
-| **Running environments** | |
-| The project's development and staging environments (cloud or otherwise) | Settings, logs, and data. See for yourself how the system behaves today |
-| **Decisions and conversations** | |
-| The person's instructions (typed or dictated) | Where the task starts: what they want. Copy instructions and decisions into the GTR as given, including ones that arrive midway (for dictation, the transcript), because conversations disappear when the session ends |
-| Past GTRs | What was decided about the same thing before, and why |
-| Tickets and chat | Who said what, in chronological order |
-| AI-generated meeting notes | Who said what, in chronological order. These are automatic transcripts and summaries, so verify before relying on them |
-| **Documents** | |
-| Requirements (requirements documents, PRDs) | What was agreed to be built |
-| Design docs, specs, RFCs, ADRs | The current spec and why it was chosen |
-| Shared drives | Documents received from others, and agreed rules |
-| Notes and wikis | What people wrote down for themselves or the team. Unofficial, but they may explain why |
-| **Outside knowledge** | |
-| Official sources | Specifications, pricing, defaults, and version changes for libraries, products, and cloud services, plus laws and industry standards. Check documentation, release notes, and official machine-readable data. Don't settle for memory or another AI's answer |
-| The wider web | What official sources don't cover, such as known bugs, other people's experience, and industry trends. Verify before relying on it |
+| Group | Source | What to find out |
+|---|---|---|
+| **Code and changes** | Code in every related repository | Cover every repository the feature touches (UI, APIs, services, batch jobs, database), not only the ones that will change. With microservices, that includes the services on both ends of each call. In each, look beyond the lines being written or edited: callers, startup scripts, configuration, and the insides of shared components |
+| | Similar repositories and systems | Other repositories with the same role, and other projects or products of the same kind. Look at several examples in the same role and situation, and follow the pattern most of them share. Leave out what is specific to one project. (Finding places with the same root cause is a separate step; see "Root-cause sweep" in [Quality sections](#quality-sections)) |
+| | git history | Who changed what, when, and why |
+| | CI/CD | Build, test, and deployment settings and results: what runs where, and how |
+| | The legacy system being replaced, if any | When deciding fields, values, names, or behavior, check its source and design docs for the original intent |
+| | Connected systems (run by another department or company, or too old to change) | The interface spec and how the system actually behaves. Who runs it, whom to ask, and what can't be changed |
+| **Running environments** | The project's development and staging environments (cloud or otherwise) | Settings, logs, and data. See for yourself how the system behaves today |
+| **Decisions and conversations** | The person's instructions (typed or dictated) | Where the task starts: what they want. Copy instructions and decisions into the GTR as given, including ones that arrive midway (for dictation, the transcript), because conversations disappear when the session ends |
+| | Past GTRs | What was decided about the same thing before, and why |
+| | Tickets and chat | Who said what, in chronological order |
+| | AI-generated meeting notes | Who said what, in chronological order. These are automatic transcripts and summaries, so verify before relying on them |
+| **Documents** | Requirements (requirements documents, PRDs) | What was agreed to be built |
+| | Design docs, specs, RFCs, ADRs | The current spec and why it was chosen |
+| | Shared drives | Documents received from others, and agreed rules |
+| | Notes and wikis | What people wrote down for themselves or the team. Unofficial, but they may explain why |
+| **Outside knowledge** | Official sources | Specifications, pricing, defaults, and version changes for libraries, products, and cloud services, plus laws and industry standards. Check documentation, release notes, and official machine-readable data. Don't settle for memory or another AI's answer |
+| | The wider web | What official sources don't cover, such as known bugs, other people's experience, and industry trends. Verify before relying on it |
 
 - At the start, gather every location and have the lead agent write them into the harness (see [Record where your sources are first](06-getting-started.md#record-where-your-sources-are-first)).
 - For each source, record one of three things: "checked (what was covered)," "looked, found nothing relevant" (including things that don't exist yet), or "couldn't access (why)." Don't write a conclusion while any source is still blank.
@@ -117,27 +112,16 @@ The diagram shows the common doubts about AI-written code, and what the lead age
 
 How much defense in depth you need, and how detailed the audit log should be, can depend on how far the effects of a mistake would reach. That never excuses skipping input validation, authentication, least privilege, or the protection of secrets and personal data, however small the product.
 
-Here is what goes in each section.
-
-- **Quality gate**: For each check (tests, static analysis, build): the passing criterion, the value before, and the value after (for something built from scratch, just the value after). Use measured values only, never estimates.
-  - **Tests**: Derive them from the spec, covering failures and boundary values, not just the happy path. For a fix or new behavior, also show that its test failed before the change and passed after.
-  - **Errors**: Decide where they are handled and who is told, then force failures to confirm that they surface.
-  - **Never** get to green by deleting or skipping tests, mocking the very thing under test, or changing the expected values to match the code
-  - **When it doesn't apply**: Always required in a change record. If no automated check applies, as with a documentation-only change, say so in one line and note how you verified it instead. Not used in investigations
-- **Security**: The threat model: the trust boundaries and assets this change touches (outside input, authentication and permissions, where personal data ends up, secrets and settings, outbound traffic), the threats and safeguards for each one, and the results of checking them with SAST (static code analysis), SCA (known vulnerabilities in dependencies), and tests that the safeguards hold
-  - **When it doesn't apply**: Only if the change touches none of these, one line: "Not applicable: reason"
-- **Structure**: Whether it follows the existing code and the design principles, such as KISS, YAGNI, and DRY (see [Name your design principles](05-rules.md#name-your-design-principles)), and what was cut as a result. If the existing code is what's excessive, don't change just this spot; make it a separate task that fixes it everywhere
-  - **When it doesn't apply**: One line: "Not applicable: reason"
-- **UX**: Only for work that adds or changes screens: the users and use cases, and what the lead agent saw when it actually operated them (is the next step clear, what appears on failure, how it looks on a narrow screen). When user feedback arrives in tickets or chat, the AI researches it for the next GTR
-  - **When it doesn't apply**: Leave it out if the work involves no screens
-- **Performance**: If the change affects processing time or load, measurements before and after under the same conditions. For something new, the target and the measured result. When the task is to improve performance, the AI tries and measures several options while writing the GTR, and picks one based on the numbers (for how to measure, see [Prototype what reading can't settle](#prototype-what-reading-cant-settle); for how it uses a database, see [The AI runs the whole database](04-ztr.md#the-ai-runs-the-whole-database))
-  - **When it doesn't apply**: One line: "Not applicable: reason"
-- **Diagnosis**: The steps that reproduced the bug and the actual values seen (how they differed from what was expected, and the logs). How the cause was narrowed down by changing one condition at a time: input, time, environment, version. Don't blame another change or the environment before looking at the values. If the bug can't be reproduced, don't write "fixed"; keep what was confirmed apart from what is still unknown
-  - **When it doesn't apply**: Leave it out unless this is a bug fix. An investigation puts the same details under its researched facts
-- **Root-cause sweep**: What turned up when searching for the pattern of the root cause, and what reading each match showed about whether it really has the same cause. If a match is left out of scope, the grounds for it, such as the spec or a contract; "too many" and "too much work" don't count. For something new, which existing implementations with the same role were considered as a model; if there are none, follow the conventions chosen in the first GTR and the official style guides
-  - **When it doesn't apply**: Where it looked, and "found nothing"
-- **Preventing recurrence**: Why the cause got in and why nothing caught it (root cause analysis, RCA), and the safeguard against it. If the same cause creeps in again, what will stop it, when, and how. "Be more careful" doesn't count
-  - **When it doesn't apply**: Leave it out unless this is a bug fix
+| Section | What to write | When it doesn't apply |
+|---|---|---|
+| Quality gate | For each check (tests, static analysis, build): the passing criterion, the value before, and the value after (for something built from scratch, just the value after). Use measured values only, never estimates.<br>**Tests**: Derive them from the spec, covering failures and boundary values, not just the happy path. For a fix or new behavior, also show that its test failed before the change and passed after.<br>**Errors**: Decide where they are handled and who is told, then force failures to confirm that they surface.<br>**Never** get to green by deleting or skipping tests, mocking the very thing under test, or changing the expected values to match the code | Always required in a change record. If no automated check applies, as with a documentation-only change, say so in one line and note how you verified it instead. Not used in investigations |
+| Security | The threat model: the trust boundaries and assets this change touches (outside input, authentication and permissions, where personal data ends up, secrets and settings, outbound traffic), the threats and safeguards for each one, and the results of checking them with SAST (static code analysis), SCA (known vulnerabilities in dependencies), and tests that the safeguards hold | Only if the change touches none of these, one line: "Not applicable: reason" |
+| Structure | Whether it follows the existing code and the design principles, such as KISS, YAGNI, and DRY (see [Name your design principles](05-rules.md#name-your-design-principles)), and what was cut as a result. If the existing code is what's excessive, don't change just this spot; make it a separate task that fixes it everywhere | One line: "Not applicable: reason" |
+| UX | Only for work that adds or changes screens: the users and use cases, and what the lead agent saw when it actually operated them (is the next step clear, what appears on failure, how it looks on a narrow screen). When user feedback arrives in tickets or chat, the AI researches it for the next GTR | Leave it out if the work involves no screens |
+| Performance | If the change affects processing time or load, measurements before and after under the same conditions. For something new, the target and the measured result. When the task is to improve performance, the AI tries and measures several options while writing the GTR, and picks one based on the numbers (for how to measure, see [Prototype what reading can't settle](#prototype-what-reading-cant-settle); for how it uses a database, see [The AI runs the whole database](04-ztr.md#the-ai-runs-the-whole-database)) | One line: "Not applicable: reason" |
+| Diagnosis | The steps that reproduced the bug and the actual values seen (how they differed from what was expected, and the logs). How the cause was narrowed down by changing one condition at a time: input, time, environment, version. Don't blame another change or the environment before looking at the values. If the bug can't be reproduced, don't write "fixed"; keep what was confirmed apart from what is still unknown | Leave it out unless this is a bug fix. An investigation puts the same details under its researched facts |
+| Root-cause sweep | What turned up when searching for the pattern of the root cause, and what reading each match showed about whether it really has the same cause. If a match is left out of scope, the grounds for it, such as the spec or a contract; "too many" and "too much work" don't count. For something new, which existing implementations with the same role were considered as a model; if there are none, follow the conventions chosen in the first GTR and the official style guides | Where it looked, and "found nothing" |
+| Preventing recurrence | Why the cause got in and why nothing caught it (root cause analysis, RCA), and the safeguard against it. If the same cause creeps in again, what will stop it, when, and how. "Be more careful" doesn't count | Leave it out unless this is a bug fix |
 
 ### Test the tests
 

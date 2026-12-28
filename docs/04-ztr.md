@@ -111,17 +111,11 @@ What changes is how much a person decides in advance. The dividing line is wheth
 - **The effects stay inside**: AI can fix or rebuild what it built, so leave it to AI.
 - **The effects reach outside**: Fixing a mistake takes coordination, time, and money, and sometimes a rebuild isn't possible at all. So AI settles what research can settle, and before anything is built, a person decides the rest and judges whether the plan as a whole is right.
 
-| Example | What a mistake affects, and who judges the plan |
-|---|---|
-| A tool where a failure affects only you | Only you. You can just rebuild all of it, so AI can judge the plan, too |
-| A service you take all the way to production | The people who use it. It can be fixed, but that takes coordination, so a person judges the plan |
-| Part of a large system (for example, up to the merge into the development branch) | Many people and systems. Rebuilding the whole system is rarely possible, so a person judges the plan |
-
-What happens after the merge changes, too.
-
-- **A tool where a failure affects only you**: AI can release to production, too. If AI also judges the plan, only the sources and XPR can catch a mistake in it.
-- **A service you take all the way to production**: A person sets the conditions for a release first, and the lead agent follows them. Whoever approves a release looks at the spec, such as features and screens, and at how the system actually behaves, not at the code. If the rules call for approval by someone other than the person who requested the work, or for separation of duties, those are part of the conditions.
-- **Part of a large system**: Integration testing, system testing, acceptance testing, and the release decision follow your organization's process.
+| Example | What a mistake affects, and who judges the plan | After the merge |
+|---|---|---|
+| A tool where a failure affects only you | Only you. You can just rebuild all of it, so AI can judge the plan, too. In that case, only the sources and XPR can catch a mistake in the plan | AI can release to production, too |
+| A service you take all the way to production | The people who use it. It can be fixed, but that takes coordination, so a person judges the plan | A person sets the conditions for a release first, and the lead agent follows them. Whoever approves a release looks at the spec, such as features and screens, and at how the system actually behaves, not at the code. If the rules call for approval by someone other than the person who requested the work, or for separation of duties, those are part of the conditions |
+| Part of a large system (for example, up to the merge into the development branch) | Many people and systems. Rebuilding the whole system is rarely possible, so a person judges the plan | Integration testing, system testing, acceptance testing, and the release decision follow your organization's process |
 
 In every case, loosening the AI's permissions, a gate, or the conditions for a release takes a person's approval. The AI can't do that on its own.
 
