@@ -69,17 +69,18 @@ The lead agent writes the rules, the skills, and the hooks. You make requests an
 
 Start with a foundation you can build on. It doesn't have to be perfect, but it does need everything below. Leave one out, and the three parts don't work. Have the lead agent write the actual content into the rules and skills. If they only say "read these docs," they won't work in a session that doesn't have the docs at hand.
 
-| What the foundation needs | Where |
-|---|---|
-| How every task runs: write a GTR first and keep it up to date while building ([chapter 1](01-gtr.md)); prototype what reading can't settle ([chapter 2](02-sources-and-quality.md)); consult reviewer agents from other providers before hard-to-reverse decisions, cross-check answers with them, and have them review the finished work ([chapter 3](03-xpr.md)); let only AI write and fix, and link tickets, PRs, and GTRs ([chapter 4](04-ztr.md)); and have lead agents coordinate when tasks run side by side (see [Lead agents coordinate with each other](04-ztr.md#lead-agents-coordinate-with-each-other)) | Instruction file |
-| The rule to check every source, and the list of sources (see [Record where your sources are first](#record-where-your-sources-are-first)) | Instruction file |
-| Your share of the work (how far to go by default), the conditions for a production release, who decides what, what may be sent to other providers' AI, and which actions need a person's approval | Instruction file |
-| How to write a GTR (which sections to use, what to add and when, and the review log). Start from the examples in chapter 1 and adapt them as you go | Skill |
-| How to read the sources (those that need a command or a search) | Skill |
-| How to ask AI from other providers for consultations, cross-checks, and reviews (the command to call them, what to hand over, when to stop reviewing). If you'll also make things like images or video, how to assign those jobs to the AIs that are best at them | Skill |
-| If you run tasks side by side: how to find the other lead agents and reach them | Skill |
-| A safeguard that sends the AI back when it states a conclusion with sources left unchecked | Hook |
-| A safeguard that blocks writing code until the task has a GTR | Hook |
+- **In the instruction file**
+  - How every task runs: write a GTR first and keep it up to date while building ([chapter 1](01-gtr.md)); prototype what reading can't settle ([chapter 2](02-sources-and-quality.md)); consult reviewer agents from other providers before hard-to-reverse decisions, cross-check answers with them, and have them review the finished work ([chapter 3](03-xpr.md)); let only AI write and fix, and link tickets, PRs, and GTRs ([chapter 4](04-ztr.md)); and have lead agents coordinate when tasks run side by side (see [Lead agents coordinate with each other](04-ztr.md#lead-agents-coordinate-with-each-other))
+  - The rule to check every source, and the list of sources (see [Record where your sources are first](#record-where-your-sources-are-first))
+  - Your share of the work (how far to go by default), the conditions for a production release, who decides what, what may be sent to other providers' AI, and which actions need a person's approval
+- **As skills**
+  - How to write a GTR (which sections to use, what to add and when, and the review log). Start from the examples in chapter 1 and adapt them as you go
+  - How to read the sources (those that need a command or a search)
+  - How to ask AI from other providers for consultations, cross-checks, and reviews (the command to call them, what to hand over, when to stop reviewing). If you'll also make things like images or video, how to assign those jobs to the AIs that are best at them
+  - If you run tasks side by side: how to find the other lead agents and reach them
+- **As hooks**
+  - A safeguard that sends the AI back when it states a conclusion with sources left unchecked
+  - A safeguard that blocks writing code until the task has a GTR
 
 "Write the GTR first" also needs a hook to enforce it, because AI breaks this rule when it exists only as text. On small fixes, it often changes the code first and writes the GTR afterward. That takes away your chance to judge the GTR before any code is written. The hook can only tell whether a GTR exists; checking what it says is up to XPR and you.
 
