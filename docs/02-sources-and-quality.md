@@ -23,7 +23,7 @@ The grounding sources are everything a person would have looked at, not only off
 | | The legacy system being replaced, if any | When deciding fields, values, names, or behavior, check its source and design docs for the original intent |
 | | Connected systems (run by another department or company, or too old to change) | The interface spec and how the system actually behaves. Who runs it, whom to ask, and what can't be changed |
 | **Running environments** | The project's development and staging environments (cloud or otherwise) | Settings, logs, and data. See for yourself how the system behaves today |
-| **Decisions and conversations** | The person's instructions (typed or dictated) | Where the task starts: what they want. Copy instructions and decisions into the GTR as given, including ones that arrive midway (for dictation, the transcript), because a new session doesn't see earlier conversations |
+| **Decisions and conversations** | The person's instructions (typed or dictated) | Where the task starts: what they want. Copy instructions and decisions into the GTR as given, including ones that arrive midway (for dictation, the transcript) |
 | | Past GTRs | What was decided about the same thing before, and why |
 | | Tickets and chat | Who said what, in chronological order |
 | | AI-generated meeting notes | Who said what, in chronological order. These are automatic transcripts and summaries, so verify before relying on them |

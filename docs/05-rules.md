@@ -52,7 +52,7 @@ These are typical examples. Reviews also run after the build and before anything
 
 | When | What to build |
 |---|---|
-| At the start (see [chapter 6](06-getting-started.md#build-the-foundation-first)) | Skills: writing a GTR, reading the sources, and asking another provider's AI for consultations, cross-checks, and reviews. Hooks: one that sends back conclusions reached with sources left unchecked, and one that blocks writing code until the task has a GTR. If you run tasks side by side, also a skill for reaching the other lead agents |
+| At the start (see [chapter 6](06-getting-started.md#build-the-foundation-first)) | Skills: writing a GTR, reading the sources, and asking another provider's AI for consultations, cross-checks, and reviews. Hooks: one that sends back conclusions reached with sources left unchecked, and one that blocks writing code until the task has a GTR. If you run tasks side by side, also skills for splitting off work and for reaching the other lead agents |
 | Before using a mode that skips permission prompts | Hooks that block dangerous actions (see [Don't make a person approve every action](#dont-make-a-person-approve-every-action)) |
 | When the same mistake has happened twice | Something that stops that mistake (see [Told twice? Build a safeguard](#told-twice-build-a-safeguard)). For example, send the AI back when it asks a person without researching or stops just to wait, and block test changes with no reason given and commits in the wrong format |
 
