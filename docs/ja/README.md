@@ -143,7 +143,7 @@ OpenAI は、[手書きのコード 0 行で製品を作った事例](https://op
 
 ## 章
 
-[先に、図で全体を見る →](https://cypher256.github.io/3r-harness/ja/)
+[先に、図と 45 秒の動画で全体を見る →](https://cypher256.github.io/3r-harness/ja/)
 
 | 章 | 中身 |
 |---|---|

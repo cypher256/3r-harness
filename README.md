@@ -141,7 +141,7 @@ These figures come from the records of development done with 3R. Yours will vary
 
 ## Chapters
 
-[See the big picture in figures first →](https://cypher256.github.io/3r-harness/)
+[See the big picture first, in figures and a 45-second video →](https://cypher256.github.io/3r-harness/)
 
 | Chapter | What it covers |
 |---|---|
