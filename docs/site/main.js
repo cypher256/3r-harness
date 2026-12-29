@@ -5,6 +5,9 @@ const sections = $$('main > section'), plates = $$('figure canvas');
 const still = matchMedia('(prefers-reduced-motion: reduce)'), fonts = getComputedStyle(document.body).fontFamily, serif = getComputedStyle($('h1')).fontFamily;
 const texts = plates.map(c => JSON.parse(c.dataset.labels)), points = [], seen = new Set(), done = new Set();
 
+// Some sections hold the video or the poster instead of a figure, so a figure looks up its own section
+const home = k => plates[k].closest('section');
+
 function paint(k, u = 1) {
   const c = plates[k], w = c.clientWidth, d = Math.min(devicePixelRatio || 1, 3), pw = Math.round(w * d), ph = Math.round(w * H / W * d);
   if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
@@ -46,27 +49,27 @@ const name = () => { const k = here(), hash = k ? '#' + sections[k].id : ''; if 
 addEventListener('scroll', () => { edge(); clearTimeout(settle); settle = setTimeout(name, 200); }, { passive: true }); edge();
 
 // One 1600 x 900 plate of a figure with its title
-const lines = k => [...sections[k].querySelectorAll('h1 span, h2 span')].map(s => s.textContent);
+const lines = section => [...section.querySelectorAll('h1 span, h2 span')].map(s => s.textContent);
 async function picture(k) {
   while (!points[k]) await new Promise(r => setTimeout(r, 50));
   const c = document.createElement('canvas'); c.width = 1600; c.height = 900;
   const g = c.getContext('2d'); g.fillStyle = PAPER; g.fillRect(0, 0, 1600, 900);
   g.save(); g.translate(664, 84); g.scale(1.01, 1.01); draw(g, k, { pts: points[k], scale: 1.01, zoom: 1.16, text: texts[k], fonts }); g.restore();
   g.fillStyle = INK; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.font = `600 24px ${fonts}`; g.fillText('3R Harness', 80, 84);
-  const L = lines(k); let px = 58; g.font = `600 ${px}px ${serif}`; px *= Math.min(1, 540 / Math.max(...L.map(l => g.measureText(l).width))); g.font = `600 ${px}px ${serif}`;
+  const L = lines(home(k)); let px = 58; g.font = `600 ${px}px ${serif}`; px *= Math.min(1, 540 / Math.max(...L.map(l => g.measureText(l).width))); g.font = `600 ${px}px ${serif}`;
   L.forEach((l, i) => g.fillText(l, 80, 420 + (i - (L.length - 1) / 2) * px * 1.42));
   g.font = `400 20px ${fonts}`; g.fillStyle = SOFT; g.fillText('github.com/cypher256/3r-harness', 80, 806); g.fillText('CC BY 4.0', 80, 838);
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
 const say = b => { const t = b.textContent; if (t === b.dataset.done) return; $('#said').textContent = b.textContent = b.dataset.done; setTimeout(() => { b.textContent = t; }, 1800); };
-$$('.save').forEach((b, k) => b.addEventListener('click', async () => {
+$$('button.save').forEach((b, k) => b.addEventListener('click', async () => {
   const blob = await picture(k); if (!blob) return;
-  const name = `3r-harness-${sections[k].id}.png`, file = new File([blob], name, { type: 'image/png' });
+  const name = `3r-harness-${home(k).id}.png`, file = new File([blob], name, { type: 'image/png' });
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch {} return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); say(b);
 }));
-$$('.post').forEach((a, k) => {
-  const text = `${lines(k).join(document.documentElement.lang === 'ja' ? '' : ' ')}\n\n3R Harness\n`, url = $('link[rel=canonical]').href + (k ? '#' + sections[k].id : '');
+$$('.post').forEach(a => {
+  const section = a.closest('section'), text = `${lines(section).join(document.documentElement.lang === 'ja' ? '' : ' ')}\n\n3R Harness\n`, url = $('link[rel=canonical]').href + (section === sections[0] ? '' : '#' + section.id);
   a.href = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
 });
 $('#copy').addEventListener('click', async e => {
