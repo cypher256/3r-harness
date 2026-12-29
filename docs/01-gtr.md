@@ -89,9 +89,11 @@ With this on record, the AI on the next task can start from what actually happen
 
 ### Hand it over at any point
 
-<img src="images/resume.svg" alt="What happens when the GTR is handed to a new session. At every stage (research, build, review, done), the current session writes the status and whatever is needed to continue into the GTR as it goes: facts, decisions, and what's left while investigating, what's done and what's left while implementing, findings and fixes while in review, and the summary of results once done. The lead agent in the new session reads the GTR and carries on from that stage. If the work is done, it can see that it's done. It doesn't need to know the earlier conversation. The same goes when a conversation gets summarized within one session">
+<img src="images/resume.svg" alt="How a new session takes over the work. Normally, one session takes the work all the way through research, build, review, and done. At every stage, it writes the status and whatever is needed to continue into the GTR as it goes: facts, decisions, and what's left while investigating, what's done and what's left while implementing, findings and fixes while in review, and the summary of results once done. Only when a new session has to take over (you stopped it, the AI froze or crashed, or someone else takes over), the lead agent in a new session reads the GTR and carries on from that stage. If the work is done, it can see that it's done. It doesn't need to know the earlier conversation. Reading the GTR also works when a conversation gets summarized within one session">
 
 A new session doesn't see earlier conversations. Even within one session, the agent may replace older messages with a summary when the conversation gets long, and details can be lost. So nothing that's needed to continue is left only in the chat.
+
+When nothing has stopped and you just want to split the work and run the parts side by side, the part that's split off gets a GTR of its own (see [Split off work for another lead agent](04-ztr.md#split-off-work-for-another-lead-agent)).
 
 ## Types
 

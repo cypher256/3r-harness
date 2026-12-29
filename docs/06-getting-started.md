@@ -78,7 +78,7 @@ Start with a foundation you can build on. It doesn't have to be perfect, but it 
   - How to write a GTR (which sections to use, what to add and when, and the review log). Start from the examples in chapter 1 and adapt them as you go
   - How to read the sources (those that need a command or a search)
   - How to ask AI from other providers for consultations, cross-checks, and reviews (the command to call them, what to hand over, when to stop reviewing). If you'll also make things like images or video, how to assign those jobs to the AIs that are best at them
-  - If you run tasks side by side: how to find the other lead agents and reach them
+  - If you run tasks side by side: how to split off work and hand it over, and how to find the other lead agents and reach them
 - **As hooks**
   - A safeguard that sends the AI back when it states a conclusion with sources left unchecked
   - A safeguard that blocks writing code until the task has a GTR

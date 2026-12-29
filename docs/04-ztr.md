@@ -217,6 +217,14 @@ Neither people nor AI should sit idle.
 - Don't make a person approve every command or file edit. Let guardrails (hooks) stop the dangerous ones (see [Don't make a person approve every action](05-rules.md#dont-make-a-person-approve-every-action)).
 - If the lead agent tries to end its turn just to wait, have a hook send it back to work (see [chapter 5](05-rules.md)).
 
+### Split off work for another lead agent
+
+<img src="images/split.svg" alt="How work is split and handed to another lead agent. The human just asks lead agent A to split a part off. Lead A splits the work where a part can stand alone and writes a new GTR for that part, with what to do and what is known so far. Lead agent B, in a new session, works from the GTR it was handed. Lead A carries on with the rest in the original GTR. B asks A, not the human, for details. The two also agree on who does what, and when, and each task is merged on its own, after XPR review. You can also open the new session yourself and hand it the GTR">
+
+- Split the work where a part can stand alone (see what counts as a task in [chapter 1](01-gtr.md#how-a-gtr-is-made-who-writes-it-and-who-reads-it)). The original GTR and the new one link to each other.
+- The lead agent in the new session starts by reading the GTR. For background and details, it asks the original lead agent, not a person, and writes the answer into its own GTR.
+- If your agent can start a new session or branch the current conversation, the lead agent uses that. Even when it branches the conversation, whatever is needed to continue goes into the GTR, because only that lead agent sees its copy of the conversation, while other lead agents and the AI on later tasks can read the GTR.
+
 ### Lead agents coordinate with each other
 
 On a human team, the people leading each piece of work talk to each other as they go. In 3R, the lead agents do the same, directly. If a person had to relay everything, that person would become the bottleneck. Each lead agent talks only to those whose tasks are related to its own. They cover three things.

@@ -100,7 +100,7 @@ AI does all of this work. When a check doesn't apply to a change, it writes down
 
 Critics say the demos that wow people on social media are mostly one person's new, throwaway projects, and they're right that this proves little. 3R grew out of daily work on an existing system that spans many repositories.
 
-- **At scale**, the AI can't fit everything in its context window. So for each task, it searches across repositories for what's relevant and writes the facts down. Large work is split up, and the lead agents coordinate. It works the same way with microservices spread across many repositories, and with connected systems run by other departments or companies.
+- **At scale**, the AI can't fit everything in its context window. So for each task, it searches across repositories for what's relevant and writes the facts down. Large work is [split among lead agents](docs/04-ztr.md#split-off-work-for-another-lead-agent), and they coordinate. It works the same way with microservices spread across many repositories, and with connected systems run by other departments or companies.
 - **In existing code**, the AI breaks things when it doesn't know why the code is the way it is. So it digs the reasons out of history, tickets, and chat, checks the callers and every other place with the same root cause, and runs all regression tests. Where there are no tests, it first writes some to pin down the current behavior.
 
 A single new repository is enough to start. The day after its first release, it counts as existing code too, so work the same way from the very first task.
