@@ -32,7 +32,7 @@ An instruction file is text that the AI reads. On its own it enforces nothing.
 
 - **The AI decides whether to follow it.** A common complaint is that the AI "completely ignores" the file or "forgets everything." But even when the AI has read the file, it may not follow it. An AI may even tell you, "I read the rules, but I didn't follow them."
 - **The longer the file gets, the less reliably it's followed.** It also leaves less context for the work. Adding stronger wording only makes the file longer.
-- **Rules get lost in a long session.** The agent may replace older messages with a summary, and rules the AI read along the way can disappear. Hooks run outside the conversation, so this doesn't affect them.
+- **Rules get lost in a long session.** The agent may replace older messages with a summary (context compaction), and rules the AI read along the way can disappear. Hooks run outside the conversation, so this doesn't affect them.
 
 The official documentation for each agent describes a size target, a size limit, or the cost of sending the whole file every time, and offers other places to put things.
 
