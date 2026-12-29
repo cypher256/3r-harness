@@ -1,4 +1,4 @@
-// The eight figures. Each has dots (stippling: the darker the tone, the closer the dots), lines, and places for its labels.
+// The figures drawn on the page. Figure 5 is a picture (poster.png), so it is not here. Each has dots (stippling: the darker the tone, the closer the dots), lines, and places for its labels.
 // All coordinates are on a 860 x 720 plate.
 export const W = 860, H = 720, PAPER = '#f5f6f4', INK = '#17191c', SOFT = '#666b70', MARK = '#b5391f';
 const { PI, sin, cos, hypot, atan2, sqrt, exp, abs, max, min, floor } = Math, TAU = PI * 2;
@@ -124,26 +124,6 @@ export const figures = [
       { x: 118, y: 470, a: 'right', to: [[126, 476], [146, 476]], m: { x: 60, y: 652, a: 'left' } },
       { x: 742, y: 470, a: 'left', to: [[734, 476], [714, 476]], m: { x: 800, y: 652, a: 'right' } },
       { x: 742, y: 300, a: 'left', to: [[734, 306], [650, 306], [474, 362]], m: { x: 430, y: 694, to: [[430, 670], [430, 400]] } },
-    ],
-  },
-  { // 5. People ask and judge the plan. From there to the merge, it is all AI
-    dots: () => [{ box: [236, 40, 26, 640], tone: (x, y) => { const d = x - 238; return d > 0 && abs(y - 360) > 15 && (y < 84 || y > 272) ? .72 * (1 - d / 22) ** 1.4 : 0; }, near: 1.9, far: 7, tries: 42000, mark: 1 }, shadow(238, 160, 100, 130, 12), ball(390, 360, 48), shadow(610, 370, 100, 128, 12), ball(452, 580, 34), ball(544, 580, 34)],
-    lines(p) {
-      p.line(1.3, MARK, [238, 40], [238, 84]); p.line(1.3, MARK, [238, 272], [238, 344]); p.line(1.3, MARK, [238, 376], [238, 680]);
-      p.spot(MARK, 56, 360, 9); p.line(1.6, MARK, [64, 360], [328, 360]); p.head(MARK, 337, 360, 0, 11);
-      p.curve(1.6, MARK, [56, 352], [56, 220], [90, 160], [172, 160]); p.head(MARK, 181, 160, 0, 11);
-      p.curve(1.4, INK, [350, 322], [334, 270], [334, 200], [304, 180]); p.head(INK, 296, 175, PI + .5, 9);
-      p.line(1.4, INK, [444, 360], [523, 360]); p.head(INK, 532, 360, 0, 9);
-      p.curve(1.4, INK, [610, 452], [610, 530], [610, 572], [594, 578]); p.head(INK, 584, 580, PI - .15, 9);
-      p.curve(1.4, INK, [412, 580], [392, 570], [390, 520], [390, 424]); p.head(INK, 390, 415, -PI / 2, 9);
-      p.line(1.4, INK, [676, 360], [780, 360]); p.head(INK, 789, 360, 0, 9);
-      p.line(2.2, INK, [798, 250], [798, 470]); for (const y of [286, 360, 434]) p.spot(INK, 798, y, 6);
-      p.sheet(238, 160, 100, 130); for (const d of [-10, 0, 10]) p.sheet(600 + d, 360 + d, 100, 128);
-    },
-    labels: [
-      { x: 56, y: 394, m: { x: 0, y: 408, a: 'left' } }, { x: 150, y: 338, m: { x: 150, y: 330 } }, { x: 0, y: 134, a: 'left', m: { x: 0, y: 128, a: 'left' } },
-      { x: 238, y: 250, m: { x: 226, y: 252 } }, { x: 408, y: 290, m: { x: 408, y: 284 } }, { x: 600, y: 262, m: { x: 600, y: 256 } }, { x: 498, y: 640, m: { x: 498, y: 648 } }, { x: 798, y: 498, m: { x: 860, y: 506, a: 'right' } },
-      { x: 256, y: 40, a: 'left', m: { x: 256, y: 16, a: 'left' } },
     ],
   },
   { // 6. Many tasks side by side
