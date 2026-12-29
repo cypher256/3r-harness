@@ -12,7 +12,7 @@ All you need to start is one coding agent, such as Claude Code or Codex. Paste t
 
 **[Try it](#quick-start-have-your-ai-build-your-3r-harness)** &nbsp;|&nbsp; **[Is AI-written code safe?](#but-ai-written-code-isnt-safe)** &nbsp;|&nbsp; **[Results so far](#results-so-far)**
 
-## One person, many tasks at once
+## Agent swarm: one person, many tasks at once
 
 <img src="docs/images/team.svg" alt="One person gives AI several tasks at once and makes the decisions. In every task, a lead agent (for example, Claude) builds, and reviewer agents from other providers (for example, GPT and Gemini) review. The lead agents decide together who does what and in what order, and they read each other's GTRs to stay aligned. Because they coordinate on their own, you can add as many more tasks as you like">
 

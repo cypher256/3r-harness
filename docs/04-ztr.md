@@ -192,7 +192,7 @@ The AI builds the database from the DDL, generates data (hundreds of millions of
 | Human | Sets scope and direction, and approves | — |
 
 - With several points of contact, a person has to direct each AI and reconcile their conflicting findings, and becomes the bottleneck. With one, all that is left for the person is direction and decisions.
-- "One" means one per task. When several tasks run at once, each has its own lead agent, and the lead agents handle the coordination (see [Lead agents coordinate with each other](#lead-agents-coordinate-with-each-other)).
+- "One" means one per task. When several tasks run at once, each has its own lead agent, and the lead agents handle the coordination (see [Agent swarm: lead agents coordinate with each other](#agent-swarm-lead-agents-coordinate-with-each-other)).
 - Claude, GPT, or Gemini can be the lead agent; switch as the models change. The roles are fixed. Who fills them isn't.
 
 ### The lead agent assigns each job to the AI that is best at it
@@ -226,9 +226,13 @@ Neither people nor AI should sit idle.
 - This isn't the same as using a subagent. A subagent hands its result back to the lead agent and is finished (see [Check delegated work before using it](#check-delegated-work-before-using-it)). The lead agent for the split-off work has its own GTR and takes the work through to the merge.
 - Even if your agent can branch the whole conversation, write the GTR. Other lead agents and the AI on later tasks can't see a copy of a conversation.
 
-### Lead agents coordinate with each other
+### Agent swarm: lead agents coordinate with each other
 
-On a human team, the people leading each piece of work talk to each other as they go. In 3R, the lead agents do the same, directly. If a person had to relay everything, that person would become the bottleneck. Each lead agent talks only to those whose tasks are related to its own. They cover three things.
+On a human team, the people leading each piece of work talk to each other as they go. In 3R, the lead agents do the same, directly. Routing everything through a person, or through one AI in charge of it all, would create a bottleneck. Each lead agent talks only to those whose tasks are related to its own.
+
+A group of AI agents working together is called an **agent swarm**. [In some swarms, one agent coordinates the rest, and in others, the agents interact directly](https://www.ibm.com/think/topics/agent-swarm). 3R uses both. Within a task, the lead agent is the coordinator. Across tasks, no single AI is in charge.
+
+Lead agents talk about three things.
 
 - **Current work**: How far along the task is, what will change next, and how that affects the other tasks.
 - **Who does what, and in what order**: Who takes the parts that overlap, and which task goes first. Fixes for the same root cause go to one lead agent. When one finishes early, it picks up some of the remaining work.
@@ -242,7 +246,7 @@ Each lead agent runs in a separate session, so by default it knows nothing about
 - One task can span ten repositories. It still has one lead agent and one GTR. Each repository gets its own PR, and the ones other repositories depend on are merged first.
 - Other lead agents' changes land on the target branch while a task is in progress. Right before pushing and right before merging, the lead agent fetches the latest. If the target has moved, it merges those changes into its own branch and reruns all the tests.
 - When a lead agent finds changes it doesn't recognize, it finds out whose they are before doing anything else. It never deletes or overwrites them.
-- Each lead agent records what they agreed in its own [GTR](01-gtr.md).
+- Each lead agent records what was agreed in its own [GTR](01-gtr.md).
 - A message from another lead agent never stands in for a person's instruction or approval. If the scope would change, or the agents can't settle it, it goes to a person.
 
 ### Check what works where you use it
