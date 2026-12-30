@@ -33,7 +33,7 @@ When every change goes through the AI, it has the full picture. It can keep qual
 
 Because three things work together: a record of researched facts ([GTR](01-gtr.md)), review by AI from other providers ([XPR](03-xpr.md)), and the rule that people stay hands-off (ZTR).
 
-### Use human judgment before building, not at the merge
+### Shift left: use human judgment before building, not at the merge
 
 <img src="images/shift.svg" alt="When human judgment is used, compared. When a person looks at the merge, the human asks, the AI plans, builds, and reviews, and then the human reads the code and then merges it. A gap in the plan surfaces after the code is built, so the work starts over from the plan. With 3R, the human asks, the AI writes the GTR, and the human judges the whole; if it is off, the GTR is rewritten. After that, the AI builds while keeping the GTR up to date, AI finds and fixes code errors through XPR, and AI merges automatically">
 
@@ -85,7 +85,7 @@ People don't just stop writing code. They stop reading it. When someone asks, "W
 
 The one exception is the early days of a project, when there are few sources to research. The AI has little to base its decisions on, so a person may take a high-level look at the product to make sure the AI hasn't picked a bad structure or architecture. Even then, they don't go line by line, and they leave any fixes to the lead agent.
 
-After that, they stop looking. No person can read every change across many parallel tasks and check each one against all the related repositories and years of history. If the process depends on people reading it all, the faster the AI builds, the sooner they wear out, miss things, and hold up the work. Review by AI from other providers ([XPR](03-xpr.md)) and a mature [GTR](01-gtr.md), backed by a deep set of sources, do that checking on every task. Human judgment goes into the GTR before building, not into the code (see [Use human judgment before building, not at the merge](#use-human-judgment-before-building-not-at-the-merge)).
+After that, they stop looking. No person can read every change across many parallel tasks and check each one against all the related repositories and years of history. If the process depends on people reading it all, the faster the AI builds, the sooner they wear out, miss things, and hold up the work. Review by AI from other providers ([XPR](03-xpr.md)) and a mature [GTR](01-gtr.md), backed by a deep set of sources, do that checking on every task. Human judgment goes into the GTR before building, not into the code (see [Shift left: use human judgment before building, not at the merge](#shift-left-use-human-judgment-before-building-not-at-the-merge)).
 
 ## Keep human decisions to a minimum
 
