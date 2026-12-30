@@ -6,7 +6,7 @@ A harness is the framework that an AI agent runs inside. It consists of rules, s
 
 <img src="images/harness.svg" alt="The harness, the framework AI runs inside. Three things surround what AI does, a loop of research, build, check, and fix: rules (what to follow every time, loaded at the start), skills (how to do a job, read only when needed), and guardrails (hooks that block or flag actions that break a rule and run every time a set action occurs). It keeps AI from repeating the same mistakes, and the lead agent improves it every day">
 
-This chapter covers how to build the harness, enforce its rules, and keep it up to date. Every AI gets its rules from one source. Where a rule lives depends on how it gets read, guardrails enforce the ones that keep getting broken, and measuring the effect shows which ones can go. And you keep fixing the harness as you use it.
+This chapter covers how to build the harness, enforce its rules, and keep it up to date. Every AI gets its rules from one source. Where a rule lives depends on how it gets read and how widely it applies, guardrails enforce the ones that keep getting broken, and measuring the effect shows which ones can go. And you keep fixing the harness every day as you use it.
 
 The lead agent does all the work in this chapter. A person only points out in chat what the AI hasn't noticed, and approves the few changes that need it (see [Keep human decisions to a minimum](04-ztr.md#keep-human-decisions-to-a-minimum)). Rules, hook code, and hook tests are treated like product code: people neither write them nor read them ([ZTR](04-ztr.md)).
 
@@ -91,7 +91,7 @@ When a reviewer agent works from different rules than the lead agent, its findin
 
 ## Where rules live
 
-Decide where something goes by how it gets read. Put it in the wrong place and it either never gets read, or gets read every time and fills up the context window.
+Decide where something goes by how it gets read and by how widely it applies (see [A harness has layers](#a-harness-has-layers)). Get this wrong, and some rules don't get read when they're needed, while others get read every time for nothing.
 
 ### What goes where
 
@@ -124,19 +124,11 @@ Saying the same thing every time isn't wasteful. Pasting the same text by hand e
 
 ### A harness has layers
 
-<img src="images/layers.svg" alt="Each role (development, requirements, operations) has its own set of three layers: shared by all projects, shared by some projects, and per project. Every layer can hold rules, skills, and guardrails. These docs cover the development harness">
+<img src="images/layers.svg" alt="The three layers of a development harness. Harnesses for requirements, operations, and other roles have the same layers. The bottom layer is shared by all projects. Its rules are to write the GTR first and to check every source. Its skills cover how to write a GTR and how to call on another provider's AI. Its guardrails (hooks) stop the AI from drawing conclusions before it checks the sources and from writing code before there is a GTR. Projects A and B have a second layer, shared by some projects, such as those for the same product. It holds a rule on where the shared sources are and a skill for running the product and checking its UI. The top layer belongs to each project. For project A, the rules in this layer cover the sources, the glossary, your share of the work, who decides what, and who confirms specs, and a guardrail enforces the commit format. AI working on A or B uses all three layers together. Project C has only the top and bottom layers, and AI working on it uses both. Don't put the same thing in two layers. When two layers conflict, which one wins depends on the AI agent you use">
 
-Each role, such as development, requirements, or operations, has its own harness. Within it, rules, skills, and guardrails (hooks) are all split across three layers.
+Each role, such as development (everything from planning to testing and review), requirements, or operations, has its own harness, split into three layers.
 
-| Layer | What goes in it | Example |
-|---|---|---|
-| All projects | What stays the same on every project | Research before answering (rule), how to work with AI from other providers (skill), block dangerous deletes (guardrail) |
-| Some projects | How a family of related projects works | How to run a shared product and check its UI (skill) |
-| One project | Terminology, where the [sources](02-sources-and-quality.md#grounding-sources) are, who decides what on this project, and how you work with whoever decides the spec | Where the design docs are (rule), block commits in the wrong format (guardrail) |
-
-"Development" in the figure covers planning, design, implementation, testing, and review.
-
-To choose a layer for a rule, a skill, or a guardrail, ask: "Would this be the same on other projects?" The method described in [One source of rules](#one-source-of-rules) is for the all-projects layer. If rules in another layer also need to apply to more than one AI, use the same method there.
+To choose a layer for a rule, a skill, or a guardrail, ask: "Would this be the same on other projects?" The method described in [One source of rules](#one-source-of-rules) is for the layer shared by all projects. If rules in another layer also need to apply to more than one AI, use the same method there.
 
 ### Write down who decides what
 
@@ -289,7 +281,7 @@ The lead agent looks into the current rules and why they were added, decides wha
 Whenever a rule is added, changed, or removed, have the lead agent do the following. Make this a skill too.
 
 1. Before writing, search every layer for a rule that already says the same thing, including in different words. If there is one, change it instead of adding another.
-2. Decide where it goes (see [What goes where](#what-goes-where)).
+2. Decide where it goes (see [What goes where](#what-goes-where) and [A harness has layers](#a-harness-has-layers)).
 3. Don't tack it on. Reread the section and rework it so nothing overlaps or conflicts.
 4. If there are duplicates (see [Handling duplicates](#handling-duplicates)), update all of them.
 5. Check that the guardrail's message and the terms it looks for still match the rule. If the guardrail changes, run its tests.

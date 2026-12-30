@@ -26,7 +26,7 @@ The goal of 3R is for one person to do the work of 100. Three things make that p
 
 ## Quick start: have your AI build your 3R harness
 
-A harness is the framework your AI runs inside: rules, skills, hooks, and so on. Your own agent reads these docs and builds a 3R harness that fits your environment and your project. Paste this into your coding agent:
+A harness is the framework your AI runs inside: rules, skills, hooks, and so on. Your own agent reads these docs and builds a 3R harness that fits your role, your environment, and your project. Paste this into your coding agent:
 
 ```text
 Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md, and follow it in order to build the 3R Harness foundation in this environment. If there are sources you can't find on your own, ask me where they are and write the locations into the harness. Before sending anything to another provider's AI, ask me what may be sent. Tell me only what I have to decide or do myself.

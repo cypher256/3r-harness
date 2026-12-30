@@ -4,7 +4,7 @@
 
 You don't have to build all of this at once. Some parts go in from the start, and others can wait until you're used to it. The order is the same for a new project and for one already under way.
 
-<img src="images/steps.svg" alt="Start by having the AI record where your sources are and by adopting GTR, XPR, and ZTR, with two hooks to enforce them. Once you're used to it, add one source of rules and decide where rules live. When you notice mistakes, enforce rules with guardrails. Once the rules pile up, measure whether they work. Keep adding as you go. You ask, and the AI builds it">
+<img src="images/steps.svg" alt="Start by having the AI record where your sources are and by adopting GTR, XPR, and ZTR, with hooks to enforce them, and by deciding where rules live. Once you're used to it, add one source of rules. When you notice mistakes, enforce rules with guardrails. Once the rules pile up, measure whether they work. Keep adding as you go. You ask, and the AI builds it">
 
 ## What you need
 
@@ -58,7 +58,8 @@ Add things in the order shown in the diagram at the top of this chapter. Here is
 |---|---|
 | Where your sources are ([above](#record-where-your-sources-are-first)) | A GTR is written by checking every source |
 | [GTR](01-gtr.md), [XPR](03-xpr.md), [ZTR](04-ztr.md) | They depend on each other, so put all three in from the start (see [Why people don't need to read the code](04-ztr.md#why-people-dont-need-to-read-the-code)). Leave one out, and people end up back in the code |
-| [One source of rules](05-rules.md#one-source-of-rules), [where rules live](05-rules.md#where-rules-live) | Files maintained separately for each AI drift apart |
+| [Where rules live](05-rules.md#where-rules-live) | With every project's rules in one place, the AI follows them less reliably and applies them to projects they weren't written for |
+| [One source of rules](05-rules.md#one-source-of-rules) | Files maintained separately for each AI drift apart |
 | [Enforcing rules with guardrails](05-rules.md#enforcing-rules-with-guardrails) | Beyond the hooks in the foundation, add one wherever you've pointed out the same thing twice. Another written rule would just be broken again |
 | [Measuring whether rules work](05-rules.md#measuring-whether-rules-work) | When you want fewer rules, this tells you which ones can go |
 
@@ -68,7 +69,7 @@ The lead agent writes the rules, the skills, and the hooks. You make requests an
 
 ### Build the foundation first
 
-Start with a foundation you can build on. It doesn't have to be perfect, but it does need everything below. Leave one out, and the three parts don't work. Have the lead agent write the actual content into the rules and skills. If they only say "read these docs," they won't work in a session that doesn't have the docs at hand.
+Start with a foundation you can build on. It doesn't have to be perfect, but it does need everything below. Leave one out, and the three parts don't work. Have the lead agent write the actual content into the rules and skills. If they only say "read these docs," they won't work in a session that doesn't have the docs at hand. Have it keep what all your projects share in a separate layer from what belongs to a single project (see the diagram in [A harness has layers](05-rules.md#a-harness-has-layers)).
 
 - **In the instruction file**
   - How every task runs: write a GTR first and keep it up to date while building ([chapter 1](01-gtr.md)); prototype what reading can't settle ([chapter 2](02-sources-and-quality.md)); consult reviewer agents from other providers before hard-to-reverse decisions, cross-check answers with them, and have them review the finished work ([chapter 3](03-xpr.md)); let only AI write and fix, and link tickets, PRs, and GTRs ([chapter 4](04-ztr.md)); and have lead agents coordinate when tasks run side by side (see [Agent swarm: lead agents coordinate with each other](04-ztr.md#agent-swarm-lead-agents-coordinate-with-each-other))
