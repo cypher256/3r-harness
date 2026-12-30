@@ -134,7 +134,7 @@ These figures come from the records of development done with 3R. Yours will vary
 
 | Part | What was counted | Result |
 |---|---|---|
-| GTR | Tasks that could start implementation without waiting for a person's answer | 92% |
+| GTR | Tasks with no blockers left (open questions the task can't go ahead without) | 92% |
 | XPR | Tasks where the lead agent's self-review found something to fix | 80% |
 | XPR | Tasks where, after that self-review, a finding from another provider's AI was accepted and fixed | 100% |
 | XPR | Among rounds with a critical finding, those where only one of the two reviewers caught it | 81% |
