@@ -62,7 +62,7 @@ Every task checks all five groups. Where nothing applies, or nothing exists yet,
 
 Reading the sources doesn't always tell you whether something can be built, whether it will be fast enough, or which option is best. When it doesn't, the lead agent builds something small to find out while it is still writing the GTR. (This is often called a spike.)
 
-- **What to build**: Only what the test needs. If it takes a database or a virtual environment, the AI sets one up just for the test (for databases, see [The AI runs the whole database](04-ztr.md#the-ai-runs-the-whole-database)).
+- **What to build**: Only what the test needs. The AI builds it somewhere separate from the product code and never merges it. If it takes a database or a virtual environment, the AI sets one up just for the test (for databases, see [The AI runs the whole database](04-ztr.md#the-ai-runs-the-whole-database)).
 - **How to test speed**: Match the data volume and network latency expected in production, and see whether it meets the target time.
 - **How long it takes**: For people, a prototype could take days, so decisions were often made without one. AI can often build and test one in well under an hour, sometimes in minutes.
 - **What to keep**: The test conditions, the results, and the chosen option go into the GTR, where the results count as researched facts. The prototype is thrown away.

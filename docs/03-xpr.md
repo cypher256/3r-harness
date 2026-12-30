@@ -18,7 +18,7 @@ The diagram shows the review loop.
 
 Self-review by the lead agent works. Unlike at the start of the task, it now has the facts it gathered and a finished piece of work in front of it. But a review in the same conversation tends to carry over the assumptions the work began with, and some misses are shared by every instance of the same provider's AI. AI from another provider often misses different things, so it can find what's left. That is why the lead agent fixes what its own review turns up first, then shows the result to another provider's AI.
 
-In records from projects run this way, 100% of tasks that had been through self-review still had a finding from another provider's AI that was accepted and fixed. Among tasks reviewed more than once, the share with a critical finding fell from 44% in the first round to 11% in the last (see [Results so far](../README.md#results-so-far) for the full table).
+In records from projects run this way, 100% of tasks that had been through self-review still had a finding from another provider's AI that was accepted and fixed. In 38% of tasks, the first round turned up a critical finding (see [Results so far](../README.md#results-so-far) for the full table).
 
 <img src="images/blind.svg" alt="Three instances of one provider's AI have overlapping blind spots, so the misses they share remain. With two providers (XPR), only what both miss remains, and with three, even less. AIs from different providers can still miss the same thing, so the overlap never reaches zero">
 
@@ -52,7 +52,7 @@ These are the typical moments.
 
 ## Running a round
 
-<img src="images/round.svg" alt="What happens inside each Review box in the When to ask diagram (XPR). 1. Send the request (it asks for findings only, no edits, with the severity, evidence, and a fix for each, and lists what to look for and past rejections), the full diff (with the GTR, for an implementation), and the full text (usually a few representative files; everything after restructuring and in the last round). 2. The reviewer agents, GPT and Gemini, read in parallel in the background. 3. The lead agent verifies each finding and accepts or rejects it. 4. If there is a critical finding, or a major one affecting behavior or the spec was accepted, fix, self-review, and run another round. If such a major finding was rejected with evidence logged, or only small fixes were made, it is OK to stop. 5. Log every round at the end of the GTR">
+<img src="images/round.svg" alt="What happens inside each Review box in the When to ask diagram (XPR). 1. Send the request (it asks for findings only, no edits, with the severity, evidence, and a fix for each, and lists what to look for and past rejections), the full diff (with the GTR, for an implementation), and the full text (usually a few representative files; everything after restructuring and in the last round). 2. The reviewer agents, GPT and Gemini, read in parallel in the background. 3. The lead agent verifies each finding and accepts or rejects it. 4. If there is a critical finding, or a major one affecting behavior or the spec was accepted, fix, self-review, and run another round. If a critical finding is rejected, send the evidence against it and run another round. If such a major finding was rejected with evidence logged, or only small fixes were made, it is OK to stop. 5. Log every round at the end of the GTR">
 
 - Every reviewer reads the same version, in parallel and in the background, while the lead agent does other work. The diagram shows two reviewers, but one, or three or more, works the same way.
 - The lead agent always runs reviewers on the latest model, for consultations and cross-checks too. It updates the reviewer's CLI (its command-line version) before each call, and no model version is hard-coded in the instructions: it picks the provider's newest model in the tier in use, such as the fast one or the deep-reasoning one. If you pin a version, an outdated model keeps reviewing until someone notices that a newer one has been released.
@@ -68,12 +68,13 @@ The findings in a round decide whether to go on or stop. A critical finding is o
 
 | Findings in the round | What to do next |
 |---|---|
-| There was a critical finding | Fix, self-review, and run another round |
+| There was a critical finding | Fix, self-review, and run another round. If you reject it, send the evidence that it is wrong and run another round |
 | A major finding about behavior or the spec was accepted | Fix, self-review, and run another round |
 | A major finding about behavior or the spec was rejected, and the evidence can be logged | OK to stop |
 | Only small fixes were made, or there were no findings | OK to stop |
 
-- The work isn't done while a critical finding is open. Rejecting a major finding about behavior or the spec takes evidence from a primary source; without it, accept the finding.
+- The work isn't done while a critical finding is open. Rejecting a critical finding, or a major one about behavior or the spec, takes evidence from a primary source; without it, accept the finding.
+- A rejected critical finding still gets another round, so that the lead agent doesn't dismiss a real bug on a wrong assumption. If the reviewers see the evidence and come back with nothing new to back the finding, treat it as closed, even if they repeat it.
 - If the lead agent made fixes after that last full-text round, the same conditions apply.
 - Always review, but scale the number of rounds and the amount of testing to how far the effects of a mistake would reach and how hard it would be to notice. Data migrations and hard-to-reproduce bugs get more of both.
 - For a small fix, decide up front where to stop (say, one run of the affected tests and one full run at the end), and don't rerun passing tests when neither code nor configuration has changed.

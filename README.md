@@ -81,7 +81,7 @@ The lead agent's own review does catch mistakes. But if every reviewer comes fro
 
 3R covers your share of the work. Within your share, AI does the writing, the fixing, and the merging. How large your share is depends on the project.
 
-- **Normally, you step in when you ask and when you judge the plan.** For a tool where a failure affects only you, asking can be enough: try it, and if it's no good, have it rebuilt. In between, the lead agent asks you only when research can't settle something, or when something you decided would have to change. If the AIs disagree with each other, the lead agent decides. All that's left after the merge is handoff notes for other people, and the lead agent sends those, too, through tickets or chat, and opens a new ticket for any follow-up work.
+- **Normally, you step in when you ask and when you judge the plan.** For a tool where a failure affects only you, asking can be enough: try it, and if it's no good, have it rebuilt. In between, the lead agent asks you only when research can't settle something, or when something you decided would have to change. If the AIs disagree with each other, the lead agent decides. After the merge, only handoff notes are left, and nothing waits for your answer. The lead agent sends the ones for other people through tickets or chat, and opens a new ticket for any follow-up work.
 - **Merging is separate from releasing to production.** Here, merging means merging into the branch that holds your share of the work, such as the development branch. If your share includes production, you also set the conditions for a release in advance, such as who approves it.
 - **Approving a release doesn't mean approving the code.** The approver looks at the spec, such as features and screens, and at how the system actually behaves. In 3R, nobody reads the code, and that includes the approver.
 - **AI writes 100% of the code, and the tests, design docs, tickets, and PRs, too.** You don't even fix a typo yourself. Ask the AI, and it also looks for the same typo everywhere else and leaves a record. When a person edits by hand, the AI doesn't know about the change.
@@ -138,7 +138,7 @@ These figures come from the records of development done with 3R. Yours will vary
 | XPR | Tasks where the lead agent's self-review found something to fix | 80% |
 | XPR | Tasks where, after that self-review, a finding from another provider's AI was accepted and fixed | 100% |
 | XPR | Among rounds with a critical finding, those where only one of the two reviewers caught it | 81% |
-| XPR | Tasks with a critical finding, among those reviewed more than once (first round → last round) | 44% → 11% |
+| XPR | Tasks with a critical finding in the first round | 38% |
 | ZTR | Tasks where a bug from code not matching the GTR was found after the merge | 2% |
 | ZTR | PRs merged without another person's approval | 100% |
 

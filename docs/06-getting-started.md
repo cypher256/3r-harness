@@ -74,7 +74,7 @@ Start with a foundation you can build on. It doesn't have to be perfect, but it 
 - **In the instruction file**
   - How every task runs: write a GTR first and keep it up to date while building ([chapter 1](01-gtr.md)); prototype what reading can't settle ([chapter 2](02-sources-and-quality.md)); consult reviewer agents from other providers before hard-to-reverse decisions, cross-check answers with them, and have them review the finished work, with the lead agent deciding which answers and findings to accept even when they disagree ([chapter 3](03-xpr.md)); let only AI write and fix, and link tickets, PRs, and GTRs ([chapter 4](04-ztr.md)); and have lead agents coordinate when tasks run side by side (see [Agent swarm: lead agents coordinate with each other](04-ztr.md#agent-swarm-lead-agents-coordinate-with-each-other))
   - The rule to check every source, and the list of sources (see [Record where your sources are first](#record-where-your-sources-are-first))
-  - Your share of the work (how far to go by default), the conditions for a production release, who decides what, what may be sent to other providers' AI, and which actions need a person's approval
+  - Your share of the work (how far the AI goes by default, and whether it fixes separate problems it finds along the way), the conditions for a production release, who decides what, what may be sent to other providers' AI, and which actions need a person's approval
 - **As skills**
   - How to write a GTR (which sections to use, what to add and when, and the review log). Start from the examples in chapter 1 and adapt them as you go
   - How to read the sources (those that need a command or a search)
@@ -82,7 +82,7 @@ Start with a foundation you can build on. It doesn't have to be perfect, but it 
   - If you run tasks side by side: how to split off work and hand it over, and how to find the other lead agents and reach them
 - **As hooks**
   - A safeguard that sends the AI back when it states a conclusion with sources left unchecked
-  - A safeguard that blocks writing code until the task has a GTR
+  - A safeguard that blocks writing product code until the task has a GTR (it lets through throwaway prototypes, which are kept somewhere else)
 
 "Write the GTR first" also needs a hook to enforce it, because AI breaks this rule when it exists only as text. On small fixes, it often changes the code first and writes the GTR afterward. That takes away your chance to judge the GTR before any code is written. The hook can only tell whether a GTR exists; checking what it says is up to XPR and you.
 
