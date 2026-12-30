@@ -293,7 +293,7 @@ The first time, the lead agent fixes the rule or the research step (see the two 
 
 <img src="images/root.svg" alt="Where to stop a repeated mistake, closest to the source first: design (make the mistake impossible), types (a mistake won't build), static analysis (found before it runs), tests (found by running it), and guardrails (block the AI's action). A written rule alone is the last resort">
 
-1. Find the place closest to the source that can prevent it, in this order: design (make the mistake impossible), types (a mistake won't build), static analysis (found before it runs), tests, and guardrails. A written rule alone is the last resort.
+1. Prevent the mistake as early as possible (shift left). Consider where to stop it, in this order: design (make the mistake impossible), types (a mistake won't build), static analysis (found before it runs), tests, and guardrails. A written rule alone is the last resort.
 2. For a new check or guardrail, prefer what costs no context, meaning check scripts (and their tests) that run without the AI reading them. First see whether adding a case to an existing guardrail or check is enough.
 3. Add a test case that proves it really catches the problem.
 4. For what can't be detected automatically, such as paraphrases and misread meaning, write down why, and what will catch it instead: a step written into a skill, or something for reviewers to look for.
