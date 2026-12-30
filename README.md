@@ -20,7 +20,7 @@ The goal of 3R is for one person to do the work of 100. Three things make that p
 
 - **You don't become the bottleneck.** AI settles what it can on its own, and you decide only what needs you, such as the scope and whether the plan is right.
 - **You can let go of the code.** Research, review, and automated checks (tests, static analysis) do the checking you would otherwise do by reading.
-- **The more you use it, the better it gets.** Every decision is recorded with its reason, and every failure leads to a safeguard against it. The AI on the next task starts with all of that, so it asks you less and repeats fewer mistakes.
+- **The more you use it, the better it gets.** Every decision is recorded with its reason, and every failure leads to a safeguard against it. AI also runs statistical analysis on the review logs as they build up and improves those safeguards on its own. The AI on the next task starts with all of that, so it asks you less and repeats fewer mistakes.
 
 [How to keep work moving, and how lead agents coordinate →](docs/04-ztr.md#never-leave-anyone-waiting)
 
@@ -81,7 +81,7 @@ The lead agent's own review does catch mistakes. But if every reviewer comes fro
 
 3R covers your share of the work. Within your share, AI does the writing, the fixing, and the merging. How large your share is depends on the project.
 
-- **Normally, you step in when you ask and when you judge the plan.** For a tool where a failure affects only you, asking can be enough: try it, and if it's no good, have it rebuilt. In between, the lead agent asks you only when the AIs can't settle something themselves, or when something you decided would have to change. All that's left after the merge is handoff notes for other people, and the lead agent sends those, too, through tickets or chat, and opens a new ticket for any follow-up work.
+- **Normally, you step in when you ask and when you judge the plan.** For a tool where a failure affects only you, asking can be enough: try it, and if it's no good, have it rebuilt. In between, the lead agent asks you only when research can't settle something, or when something you decided would have to change. If the AIs disagree with each other, the lead agent decides. All that's left after the merge is handoff notes for other people, and the lead agent sends those, too, through tickets or chat, and opens a new ticket for any follow-up work.
 - **Merging is separate from releasing to production.** Here, merging means merging into the branch that holds your share of the work, such as the development branch. If your share includes production, you also set the conditions for a release in advance, such as who approves it.
 - **Approving a release doesn't mean approving the code.** The approver looks at the spec, such as features and screens, and at how the system actually behaves. In 3R, nobody reads the code, and that includes the approver.
 - **AI writes 100% of the code, and the tests, design docs, tickets, and PRs, too.** You don't even fix a typo yourself. Ask the AI, and it also looks for the same typo everywhere else and leaves a record. When a person edits by hand, the AI doesn't know about the change.

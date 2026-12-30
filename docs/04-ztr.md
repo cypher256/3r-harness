@@ -87,13 +87,13 @@ After that, they stop looking. No person can read every change across many paral
 
 ## Keep human decisions to a minimum
 
-People become the bottleneck in any task they are part of, so the ideal is no human in the loop. People don't read the code. For now they step in only at the points below, where a human decision is needed, and the list is meant to shrink over time. This is one way to place the human in human-in-the-loop (HITL). Even when a question seems to need a person, the agent researches it first (see [Sorting open questions](01-gtr.md#sorting-open-questions)). A few other decisions come up only when you build the harness, such as what may be sent to other providers' AI (see [chapter 6](06-getting-started.md)).
+People become the bottleneck in any task they are part of, so the ideal is no human in the loop. People don't read the code. For now they step in only at the points below, where a human decision is needed, and the list is meant to shrink over time. This is one way to place the human in human-in-the-loop (HITL). Even when a question seems to need a person, the agent researches it first (see [Sorting open questions](01-gtr.md#sorting-open-questions)). Disagreements between AIs aren't a reason to bring in a person, because the lead agent decides those (see [Stopping criteria](03-xpr.md#stopping-criteria)). A few other decisions come up only when you build the harness, such as what may be sent to other providers' AI (see [chapter 6](06-getting-started.md)).
 
 | Decision | Why a person makes it |
 |---|---|
 | What to build, and the scope | It is tied to contracts and to relationships with customers and users |
+| Whether the plan (the GTR) is right | Only the person who asked knows whether it matches their intent. If a mistake would affect only you, you can leave this to AI (see [When people step in depends on your share of the work](#when-people-step-in-depends-on-your-share-of-the-work)) |
 | Architecture that affects things outside and that research can't settle (for example, how data is exchanged with other systems, or a foundation that many teams build on) | A mistake is costly to fix. The AI prepares the comparison and a recommendation, and a person decides. If a mistake would have no effect outside, or if research settles the choice, the AI decides |
-| The agents disagree, or the AI can't get a check to pass | The AI can't settle it alone |
 | Loosening the AI's permissions, a quality or approval gate, or the conditions for a production release | The AI must not be able to remove its own constraints |
 | Changing who decides what in the harness, including adding someone new | It determines whose statements carry weight |
 | The conditions for a production release (what gets checked, and who approves) | A release affects users directly. The right conditions vary with how far the effects reach, what data the system handles, and the rules it falls under |
@@ -160,7 +160,7 @@ People talk only to the lead agent. They never work directly with the reviewer a
 | What | What the AI does | Where the line is |
 |---|---|---|
 | GTR | Keeps it up to date: researched facts, instructions and decisions, reports, consultations and cross-checks that shaped the work, review results, problems and how they were solved, and the summary of results | People only read it. If something needs changing, they tell the lead agent in chat |
-| Reviewer agents | The lead agent calls them to consult, cross-check, and review ([XPR](03-xpr.md)) | People don't prompt them directly, and don't act on their findings themselves. The lead agent decides which answers and findings to accept. Only what it can't settle goes into the GTR for a person to decide |
+| Reviewer agents | The lead agent calls them to consult, cross-check, and review ([XPR](03-xpr.md)) | People don't prompt them directly, and don't act on their findings themselves. The lead agent makes every decision about which answers and findings to accept |
 | Editor and terminal | Reads and writes files, starts the app, runs APIs and batch jobs to check them | — |
 | Browser | Opens the pages it built, uses them, and checks screenshots (end-to-end testing) | — |
 | git | Branches, commits, brings in the latest target branch, pushes, opens PRs, merges | Releases follow the conditions a person set in advance (see [When people step in depends on your share of the work](#when-people-step-in-depends-on-your-share-of-the-work)). If merging deploys straight to production, the same conditions apply to the merge |
@@ -245,7 +245,7 @@ Each lead agent runs in a separate session, so by default it knows nothing about
 - Other lead agents' changes land on the target branch while a task is in progress. Right before pushing and right before merging, the lead agent fetches the latest. If the target has moved, it merges those changes into its own branch and reruns all the tests.
 - When a lead agent finds changes it doesn't recognize, it finds out whose they are before doing anything else. It never deletes or overwrites them.
 - Each lead agent records what was agreed in its own [GTR](01-gtr.md).
-- A message from another lead agent never stands in for a person's instruction or approval. If the scope would change, or the agents can't settle it, it goes to a person.
+- A message from another lead agent never stands in for a person's instruction or approval. If lead agents disagree, the one responsible for that part decides. If something a person decided, such as the scope, would have to change, the lead agents ask that person.
 
 ### Check what works where you use it
 
@@ -275,7 +275,7 @@ The definition of done is that the tests and builds pass and the reviewer agents
 | Question | Answer |
 |---|---|
 | Isn't it faster to fix a typo myself? | Only for that one typo. Ask the AI, and it also looks for the same typo elsewhere and leaves a record |
-| What if the AI can't fix something? | Have it explain why in the GTR. Read that, then tell it in chat how to proceed. Don't fix it by hand |
+| What if the AI can't fix something? | Have the lead agent go back to the sources and rethink the approach. If something still can't be settled, or if it takes a person (to grant access, for example), the lead agent adds just that to the open questions. Don't fix it by hand |
 | What if production is down and I can't wait for the AI? | Someone authorized to operate production may act first, on their own judgment, but only to stop the damage: roll back to the previous version, shut something down. They still don't edit code or configuration. They tell the lead agent right away what they did, and it goes into the GTR. The lead agent handles the root-cause investigation and the permanent fix |
 
 ---

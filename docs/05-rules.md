@@ -243,7 +243,7 @@ To find out whether a rule can be shortened, the lead agent runs an A/B test.
 
 ## Fix the harness every day
 
-<img src="images/loop.svg" alt="A daily loop of four steps: use, notice, fix, verify. The AI or a person notices a problem, and the AI fixes it, then verifies the fix with guardrail tests and a review by another provider's AI. People only report problems">
+<img src="images/loop.svg" alt="A daily loop of four steps: use, notice, fix, verify. The AI or a person notices a problem while working, and the AI also finds problems through statistical analysis of the review logs. The AI makes the fix, then verifies it with guardrail tests and a review by another provider's AI. People just report what they notice">
 
 - A harness is never finished. Models, tools, and projects all change. Expect the details to go stale quickly, and when something feels off in daily use, fix it then rather than putting it off.
 - Problems show up only when a harness is used in real work every day. If it's just built and handed out, no one sees how it gets used, and it goes unfixed when the model changes.
@@ -263,6 +263,17 @@ In both cases, the lead agent investigates and fixes the harness the first time 
 When a person notices a problem, they describe it and just say "fix the harness." They must not say where or how to fix it, as in "put it in CLAUDE.md," "make it a skill," or "block it with a hook." Otherwise, the AI builds exactly that, even when another fix would work better.
 
 The lead agent looks into the current rules and why they were added, decides what to change and how, and writes it up in a [GTR](01-gtr.md). It then makes the change and has AI from other providers review it ([XPR](03-xpr.md)). For the detailed steps, see [Every time you add a rule](#every-time-you-add-a-rule).
+
+### Learn from the review logs
+
+Fixing failures one at a time doesn't show which weaknesses keep coming back across many tasks. So the lead agent runs a statistical analysis of the [review logs](01-gtr.md#the-review-log) from past GTRs and improves the harness on its own. It does this on the same schedule as counting guardrail hits (see [Count the hits](#count-the-hits)).
+
+| What the numbers show (examples) | What to fix |
+|---|---|
+| The same kind of finding gets accepted on many tasks | Add a rule that prevents it, for either the research or the build |
+| Self-review keeps missing a kind of problem that only the reviewers catch | Add it to what self-review looks for |
+| The same finding keeps getting rejected | Put the reason for rejecting it in the review request |
+| The number of findings doesn't go down, no matter how many rounds it runs | Rethink the request, the material the reviewers get, and the stopping criteria |
 
 ### Every time you add a rule
 
@@ -291,7 +302,7 @@ Use guardrails that warn by adding text sparingly. Everything they add takes up 
 
 ### Clean up regularly
 
-Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and alerts the lead agent when either one passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, has AI from other providers review the result, and reports what changed. It doesn't ask for permission to start. It needs a person's approval only in the same cases as any other fix.
+Adding rules one at a time eventually leads to overlaps and contradictions. A hook that runs when the AI starts measures how much the instruction file has grown and how long it has been since the last cleanup, and alerts the lead agent when either one passes a threshold. The lead agent then takes a backup that can't be overwritten, goes through everything, and has AI from other providers review the result. It doesn't ask for permission to start, and it doesn't report every change to a person. The history stays in git. It needs a person's approval only in the same cases as any other fix.
 
 ---
 

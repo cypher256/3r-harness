@@ -72,7 +72,7 @@ The lead agent writes the rules, the skills, and the hooks. You make requests an
 Start with a foundation you can build on. It doesn't have to be perfect, but it does need everything below. Leave one out, and the three parts don't work. Have the lead agent write the actual content into the rules and skills. If they only say "read these docs," they won't work in a session that doesn't have the docs at hand. Have it keep what all your projects share in a separate layer from what belongs to a single project (see the diagram in [A harness has layers](05-rules.md#a-harness-has-layers)).
 
 - **In the instruction file**
-  - How every task runs: write a GTR first and keep it up to date while building ([chapter 1](01-gtr.md)); prototype what reading can't settle ([chapter 2](02-sources-and-quality.md)); consult reviewer agents from other providers before hard-to-reverse decisions, cross-check answers with them, and have them review the finished work ([chapter 3](03-xpr.md)); let only AI write and fix, and link tickets, PRs, and GTRs ([chapter 4](04-ztr.md)); and have lead agents coordinate when tasks run side by side (see [Agent swarm: lead agents coordinate with each other](04-ztr.md#agent-swarm-lead-agents-coordinate-with-each-other))
+  - How every task runs: write a GTR first and keep it up to date while building ([chapter 1](01-gtr.md)); prototype what reading can't settle ([chapter 2](02-sources-and-quality.md)); consult reviewer agents from other providers before hard-to-reverse decisions, cross-check answers with them, and have them review the finished work, with the lead agent deciding which answers and findings to accept even when they disagree ([chapter 3](03-xpr.md)); let only AI write and fix, and link tickets, PRs, and GTRs ([chapter 4](04-ztr.md)); and have lead agents coordinate when tasks run side by side (see [Agent swarm: lead agents coordinate with each other](04-ztr.md#agent-swarm-lead-agents-coordinate-with-each-other))
   - The rule to check every source, and the list of sources (see [Record where your sources are first](#record-where-your-sources-are-first))
   - Your share of the work (how far to go by default), the conditions for a production release, who decides what, what may be sent to other providers' AI, and which actions need a person's approval
 - **As skills**
@@ -101,7 +101,7 @@ Follow these steps in order. Building a harness is a task too, so it runs the wa
 
 ### Add to it as you use it
 
-Use it every day and add what's missing. Have the lead agent fix the mistakes it notices on its own, writing a GTR first. When you notice something it hasn't, report it in chat (see [Fix the harness every day](05-rules.md#fix-the-harness-every-day)).
+Use it every day and add what's missing. Have the lead agent fix the mistakes it notices on its own, writing a GTR first. Have it run a statistical analysis of the review logs, too, and fix the weaknesses that keep coming back. When you notice something it hasn't, report it in chat (see [Fix the harness every day](05-rules.md#fix-the-harness-every-day)).
 
 For what you can add later, see the diagram in [What to build](05-rules.md#what-to-build). Have the lead agent build only what you need, following the same steps as the foundation.
 

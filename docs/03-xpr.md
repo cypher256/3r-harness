@@ -77,13 +77,14 @@ The findings in a round decide whether to go on or stop. A critical finding is o
 - If the lead agent made fixes after that last full-text round, the same conditions apply.
 - Always review, but scale the number of rounds and the amount of testing to how far the effects of a mistake would reach and how hard it would be to notice. Data migrations and hard-to-reproduce bugs get more of both.
 - For a small fix, decide up front where to stop (say, one run of the affected tests and one full run at the end), and don't rerun passing tests when neither code nor configuration has changed.
-- If critical findings persist round after round, or the reviewers disagree and the lead agent can't settle it, it writes the history and the evidence into the GTR and hands the decision to a person (see [Keep human decisions to a minimum](04-ztr.md#keep-human-decisions-to-a-minimum)).
+- When the reviewers disagree with each other or with the lead agent, the lead agent decides. It never passes the disagreement on to a person, because that person would then have to judge who is right, and their workload wouldn't get any lighter.
+- If critical findings persist round after round, the lead agent goes back to the sources and rethinks the approach. If something still can't be settled, it becomes an open question (see [Sorting open questions](01-gtr.md#sorting-open-questions)).
 - To save usage: if none of a reviewer's findings were accepted in a round, the lead agent can run the next ones with the other reviewer only and bring the first one back for the last full-text round.
 - If a reviewer hits its usage limit, don't call it again until the limit resets, and use the other one in the meantime. If no reviewer is available, write "not reviewed" in the GTR and don't call the work done.
 
 ## The log
 
-Whatever was reviewed (code, design docs, outgoing text, the harness, the GTR itself), the lead agent logs each round in a consistent format at the end of that task's GTR ([chapter 1](01-gtr.md#the-review-log) shows an example). When the GTR itself was reviewed, its findings go in the same place. The review covers the body as it stood then, so adding to the log doesn't call for another round.
+Whatever was reviewed (code, design docs, outgoing text, the harness, the GTR itself), the lead agent logs each round in a consistent format at the end of that task's GTR ([chapter 1](01-gtr.md#the-review-log) shows an example). AI later analyzes these logs statistically to improve the harness. When the GTR itself was reviewed, its findings go in the same place. The review covers the body as it stood then, so adding to the log doesn't call for another round.
 
 Identify each AI by name, such as Claude or GPT. Log the lead agent's self-review and human decisions as well.
 

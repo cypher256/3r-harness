@@ -51,7 +51,7 @@ The right format depends on your role, your organization, and the size of the pr
 |---|---|---|
 | First request | Says what to build in a sentence or two, plus anything that changes from task to task, such as who reviews, whether to go as far as merging, and who to tell at the end | Works out the detailed spec and the implementation approach through research. Checks past GTRs and never asks again about something already decided |
 | Checking the GTR | Looks at whether it matches their intent and is right for the system as a whole, not at the details. If it's off, says so in conversation | Researches further where needed and rewrites the GTR. Sometimes the scope or the approach changes entirely |
-| Implementation to merge | Stays out of it, answering only what the AIs can't settle between them | Starts once the GTR matches the intent and no blockers (open questions that need an answer before building) remain |
+| Implementation to merge | Stays out of it, answering only what research can't settle | Starts once the GTR matches the intent and no blockers (open questions that need an answer before building) remain |
 | Production release | Sets the conditions in advance, including who approves it | Follows them (see [When people step in depends on your share of the work](04-ztr.md#when-people-step-in-depends-on-your-share-of-the-work)) |
 
 - **How this differs from using AI as a sounding board, or having it interview you to write a spec**: The lead agent has gone through every source before the conversation starts. The decisions and the rejected options don't vanish with the chat. They stay in the GTR, which the implementation is built from.
@@ -67,7 +67,7 @@ The lead agent completes the GTR with the aim of settling every problem in advan
 
 - The lead agent doesn't guess, and it doesn't change only the code. Researching the sources more closely settles most gaps.
 - The lead agent decides whether to correct the GTR or the code first. The two match by the time the work goes to review.
-- It asks a person only when the AIs still can't settle something after researching it, or when the answer would change something a person decided, such as the scope. Whatever depends on the answer is a blocker and has to wait, while the rest goes ahead. The answer goes into the GTR.
+- It asks a person only when research can't settle something, or when the answer would change something a person decided, such as the scope. Whatever depends on the answer is a blocker and has to wait, while the rest goes ahead. The answer goes into the GTR.
 
 The lead agent writes these down as they happen, not all at once at the end.
 
@@ -121,9 +121,13 @@ First, the lead agent checks every source. Then it sorts each question into one 
 
 If there are no blockers, or no handoff notes, the lead agent writes "none" for that group, so it's obvious whether work can start.
 
+Some open questions come out of reviews. They go into the same list, in the same form as the rest. An open question doesn't say which reviewer raised it or whether the AIs disagreed, because that doesn't help the person answer and only gives them more to read.
+
 Anything that isn't for a particular person, such as what was learned along the way or behavior that changed, goes into the summary of results, not this section. If it concerns the spec, it goes into the design docs, too.
 
 ## The review log
+
+The review log exists so that AI can analyze it statistically: the lead agent looks across the logs of many tasks and improves the harness on its own (see [Learn from the review logs](05-rules.md#learn-from-the-review-logs)). That's why every task keeps its log in the same format. People hardly ever look at it, except maybe when the harness seems off, or to show someone else how they keep records.
 
 The log below is one example. For what "critical" and a round mean, see [Stopping criteria](03-xpr.md#stopping-criteria).
 
@@ -158,8 +162,8 @@ Claude asked GPT and Gemini to review, decided which findings to accept, and mad
 - Use one subheading for each review point (writing the GTR and working through it in conversation, implementation, and outgoing text), so the headings alone show how much review happened at each stage.
 - The first line at every point is the lead agent's self-review. Never send work to the reviewers without checking it yourself first.
 - For accepted findings, give only a count and headings, since the content is already in the body. List rejected findings one by one to keep the reasons.
-- When a person makes a decision along the way, the lead agent records it at that point in the log with the person's name. Next to the AI lines, it is then obvious that a human made the call.
-- The AI names are examples; use the names of your own lead and reviewer agents. Put the model and reasoning effort on every line, so you can later see which AI reviewed how much, at what settings, and at what cost.
+- When a person makes a decision along the way, the lead agent records it at that point in the log with the person's name. That keeps human decisions separate from AI ones when the logs are analyzed.
+- The AI names are examples; use the names of your own lead and reviewer agents. Put the model and reasoning effort on every line, so the lead agent can later compare how much each AI reviewed, at what settings, and at what cost.
 
 ## Time spent
 
