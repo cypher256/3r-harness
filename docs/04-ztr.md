@@ -4,7 +4,7 @@
 
 **AI writes 100% of the code. It writes the tests, design docs, tickets, and PRs, too.** People don't write a single character, and they don't read the code, either.
 
-<img src="images/ztr.svg" alt="The human gives instructions and decisions to the lead agent in chat, reads the GTR it writes only to check it against their intent and answer open questions, and never works directly with the other AIs or the tools (ZTR). The lead agent (for example, Claude) calls the reviewer agents (for example, GPT and Gemini), gives jobs such as images, videos, and web tasks to the AIs specified in the harness (for example, Claude, GPT, Gemini, Muse, and Grok), and operates the editor, browser, git, database, tickets, and CI/CD">
+<img src="images/ztr.svg" alt="The human gives instructions and decisions to the lead agent in chat, reads the GTR it writes only to check it against their intent and answer open questions, and never works directly with the other AIs or the tools (ZTR). The lead agent (for example, Claude) calls the reviewer agents (for example, GPT and Gemini), gives jobs such as making images and videos or navigating websites to the AIs specified in the harness (for example, Claude, GPT, Gemini, Muse, and Grok), and operates the editor, browser, git, database, tickets, and CI/CD">
 
 This chapter covers why people stay hands-off, what they look at and decide, and how AI keeps many tasks moving at once. For how to build and maintain the harness (the rules, skills, and hooks), see [chapter 5](05-rules.md).
 
@@ -12,7 +12,7 @@ People never touch the artifacts, and no fix is too small to count. This doesn't
 
 | Category | What it covers | Who handles it |
 |---|---|---|
-| Artifacts | Code, tests, configuration, design docs, the harness itself (rules, skills, guardrails), the [GTR](01-gtr.md) (task record) and GTR View (HTML diagrams), and the text and comments of tickets and PRs | Only the lead agent, which may assign things like images and video to the AI that is best at them |
+| Artifacts | Code, tests, configuration, design docs, the harness itself (rules, skills, guardrails), the [GTR](01-gtr.md) (task record) and GTR View (HTML diagrams), and the text and comments of tickets and PRs | Only the lead agent, which may give jobs such as making images and videos or navigating websites to the AIs specified in the harness |
 | Instructions and decisions | Scope, direction, answers to open questions | A person tells the lead agent in chat. The lead agent writes them into the GTR, and the person reads it only to check it against their intent and answer open questions |
 | Approvals | Production releases (when the conditions call for a person's approval), any change that loosens the AI's permissions, a quality or approval gate, or the conditions for a production release, and any change to who decides what | A person, who only approves and doesn't edit the artifact. For a release, they look at the spec and the behavior, not the code |
 | Messages from stakeholders | Replies from customers or users, acceptance test results | The person who receives them passes them to the lead agent word for word. The lead agent copies them unedited into the ticket and the GTR, masking only personal data (names are replaced with roles, such as "the customer's contact"). It also writes the summary, the reply, and the design doc updates |
@@ -159,12 +159,13 @@ If your team uses tickets or chat, the lead agent does the following, so that re
 
 ## What people don't touch directly
 
-People talk only to the lead agent. They never work directly with the reviewer agents, the specialist AIs, or the tools.
+People talk only to the lead agent. They never work directly with the reviewer agents, the other AIs specified in the harness, or the tools.
 
 | What | What the AI does | Where the line is |
 |---|---|---|
 | GTR | Keeps it up to date: researched facts, instructions and decisions, reports, consultations and cross-checks that shaped the work, review results, problems and how they were solved, and the summary of results | People only read it. If something needs changing, they tell the lead agent in chat |
 | Reviewer agents | The lead agent calls them to consult, cross-check, and review ([XPR](03-xpr.md)) | People don't prompt them directly, and don't act on their findings themselves. The lead agent makes every decision about which answers and findings to accept |
+| Other AIs specified in the harness | The lead agent gives them jobs such as making images and videos or navigating websites, and checks the results (see [The lead agent assigns each job to the AI that is best at it](#the-lead-agent-assigns-each-job-to-the-ai-that-is-best-at-it)) | People don't prompt them directly |
 | Editor and terminal | Reads and writes files, starts the app, runs APIs and batch jobs to check them | — |
 | Browser | Opens the pages it built, uses them, and checks screenshots (end-to-end testing) | — |
 | git | Branches, commits, brings in the latest target branch, pushes, opens PRs, merges | Releases follow the conditions a person set in advance (see [When people step in depends on your share of the work](#when-people-step-in-depends-on-your-share-of-the-work)). If merging deploys straight to production, the same conditions apply to the merge |
@@ -190,7 +191,7 @@ The AI builds the database from the DDL, generates data (hundreds of millions of
 |---|---|---|
 | Lead agent | Does the work, writes the GTR, decides which answers and findings to accept, makes the fixes, and operates the tools | The human, in chat |
 | Reviewer agent | Returns opinions and findings when the lead agent consults it, cross-checks with it, or asks for a review. Never edits files | The lead agent |
-| Specialist AI (only when needed) | Takes on jobs the lead agent assigns, such as making images, videos, or voiceovers, and hands back the results | The lead agent |
+| Other AIs specified in the harness (only when needed) | Take on jobs the lead agent assigns, such as making images and videos or navigating websites, and hand back the results | The lead agent |
 | Human | Sets scope and direction, and approves | — |
 
 - With several points of contact, a person has to direct each AI and reconcile their conflicting findings, and becomes the bottleneck. With one, all that is left for the person is direction and decisions.
@@ -203,7 +204,7 @@ The AI builds the database from the DDL, generates data (hundreds of millions of
 
 Other AIs may be better at making images, videos, voiceovers, music and sound effects, or 3D models. The lead agent assigns each of these jobs to the AI that does it best. The lead agent is the one with the full context. It tells the other AI what the result is for and what has already been decided, checks the result, and has it redone if something is off. Jobs that don't produce a file, such as navigating a website, can be assigned the same way.
 
-- **At the start, you decide which AI does what.** Tell the lead agent, and it writes that into the harness and assigns the work accordingly from then on. If you haven't decided, it looks into the AIs you can use and suggests some. The best AI for a job changes quickly, so the lead agent also suggests when to switch.
+- **At the start, you decide which AI does what**, because the AIs you can use depend on you and your environment. Tell the lead agent, and it writes that into the harness and assigns the work accordingly from then on. If you haven't decided, it looks into the AIs you can use and suggests some. The best AI for a job changes quickly, so the lead agent also suggests when to switch.
 - **Asking the other AI directly may be faster that time, but it costs you later.** The lead agent doesn't know why the result came out the way it did. When the request goes through the lead agent, the goal and the request stay in the GTR, and later fixes or new pieces in the same style can start from that record.
 - **The results go through XPR, too.** If a reviewer agent can't process video or audio directly, the lead agent turns it into something the reviewer can check, such as still frames or the script.
 - **The limits on what may be sent** are the same as for reviewer agents (see [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely)).

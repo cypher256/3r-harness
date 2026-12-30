@@ -22,7 +22,7 @@ You set up just one thing: your first AI, the lead agent. It sets up the rest. Y
 
 During setup, you only make decisions and handle what the AI can't.
 
-- **What to decide up front**: What may be sent to other providers' AI (see [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely)). If you'll also make things like images or video, which AI does which job (see [The lead agent assigns each job to the AI that is best at it](04-ztr.md#the-lead-agent-assigns-each-job-to-the-ai-that-is-best-at-it)).
+- **What to decide up front**: What may be sent to other providers' AI (see [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely)). If other AIs will take on jobs such as making images and videos or navigating websites, which AI does which job (see [The lead agent assigns each job to the AI that is best at it](04-ztr.md#the-lead-agent-assigns-each-job-to-the-ai-that-is-best-at-it)).
 - **What the AI can't do**: For example, install something your organization's policy blocks, or complete a sign-in that needs you to verify your identity. If something is blocked, the AI shouldn't work around it; have it tell you exactly what you need to do.
 - **Subscription sign-ups**: Some agents can complete one once you've approved the terms and cost.
 
@@ -78,7 +78,7 @@ Start with a foundation you can build on. It doesn't have to be perfect, but it 
 - **As skills**
   - How to write a GTR (which sections to use, what to add and when, and the review log). Start from the examples in chapter 1 and adapt them as you go
   - How to read the sources (those that need a command or a search)
-  - How to ask AI from other providers for consultations, cross-checks, and reviews (the command to call them, what to hand over, when to stop reviewing). If you'll also make things like images or video, how to assign those jobs to the AIs that are best at them
+  - How to ask AI from other providers for consultations, cross-checks, and reviews (the command to call them, what to hand over, when to stop reviewing). If other AIs will take on jobs such as making images and videos or navigating websites, how to assign those jobs to them
   - If you run tasks side by side: how to split off work and hand it over, and how to find the other lead agents and reach them
 - **As hooks**
   - A safeguard that sends the AI back when it states a conclusion with sources left unchecked

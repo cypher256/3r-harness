@@ -159,7 +159,7 @@ These figures come from the records of development done with 3R. Yours will vary
 
 ## What to know as you read
 
-- The text uses role names (lead agent, reviewer agent). Where the title and examples say Claude, GPT, or Gemini, substitute whichever AI you use.
+- The text uses role names (lead agent, reviewer agent). Where the title, diagrams, and examples name an AI, such as Claude, GPT, or Gemini, substitute whichever one you use.
 - These docs stick to ideas and mechanisms so that they work for any country, company, language, or product, at any scale. Substitute your own agent's syntax, ticket system, and chat tool. If you don't have one of the sources, record in the GTR that you looked and found nothing, and carry on.
 - Where a law, a contract, or company policy requires human review or approval, that comes first. Build it in as a point where a person approves.
 - Company and product names are trademarks or registered trademarks of their respective owners. They appear only as examples, and this project is not affiliated with any of those companies.
