@@ -4,7 +4,7 @@
 
 **AI writes 100% of the code. It writes the tests, design docs, tickets, and PRs, too.** People don't write a single character, and they don't read the code, either.
 
-<img src="images/ztr.svg" alt="The human gives instructions and decisions to the lead agent in chat, reads the GTR it writes only to check it against their intent and answer open questions, and never works directly with the other AIs or the tools (ZTR). The lead agent (for example, Claude) calls the reviewer agents (for example, GPT and Gemini), gives jobs such as making images and videos or navigating websites to the AIs specified in the harness (for example, Claude, GPT, Gemini, Muse, and Grok), and operates the editor, browser, git, database, tickets, and CI/CD">
+<img src="images/ztr.svg" alt="The human gives instructions and decisions to the lead agent in chat, reads the GTR it writes only to check it against their intent and answer open questions, and never works directly with the other AIs or the tools (ZTR). The lead agent (for example, Claude) does a self-review of all the work, including other AIs' work, again and again, both along the way and at the end. It calls the reviewer agents (for example, GPT and Gemini), gives jobs such as making images and videos or navigating websites to the AIs specified in the harness (for example, Claude, GPT, Gemini, Muse, and Grok), and operates the editor, browser, git, database, tickets, and CI/CD">
 
 This chapter covers why people stay hands-off, what they look at and decide, and how AI keeps many tasks moving at once. For how to build and maintain the harness (the rules, skills, and hooks), see [chapter 5](05-rules.md).
 
@@ -189,7 +189,7 @@ The AI builds the database from the DDL, generates data (hundreds of millions of
 
 | Role | What it does | Who directs it |
 |---|---|---|
-| Lead agent | Does the work, writes the GTR, decides which answers and findings to accept, makes the fixes, and operates the tools | The human, in chat |
+| Lead agent | Does the work, writes the GTR, decides which answers and findings to accept, makes the fixes, and operates the tools. Does a self-review of all the work, including other AIs' work, again and again, both along the way and at the end | The human, in chat |
 | Reviewer agent | Returns opinions and findings when the lead agent consults it, cross-checks with it, or asks for a review. Never edits files | The lead agent |
 | Other AIs specified in the harness (only when needed) | Take on jobs the lead agent assigns, such as making images and videos or navigating websites, and hand back the results | The lead agent |
 | Human | Sets scope and direction, and approves | — |
