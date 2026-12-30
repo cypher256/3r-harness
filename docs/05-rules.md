@@ -2,7 +2,7 @@
 
 # 5. The harness: building it, enforcing its rules, and keeping it up to date
 
-A harness is the framework that an AI agent runs inside. It consists of rules, skills, and guardrails.
+A harness is the framework that an AI agent runs inside. It has three parts: rules (in instruction files), skills, and guardrails (hooks).
 
 <img src="images/harness.svg" alt="The harness, the framework AI runs inside. Three things surround what AI does, a loop of research, build, check, and fix: rules (what to follow every time, loaded at the start), skills (how to do a job, read only when needed), and guardrails (hooks that block or flag actions that break a rule and run every time a set action occurs). It keeps AI from repeating the same mistakes, and the lead agent improves it every day">
 
@@ -10,19 +10,7 @@ This chapter covers how to build the harness, enforce its rules, and keep it up 
 
 The lead agent does all the work in this chapter. A person only points out in chat what the AI hasn't noticed, and approves the few changes that need it (see [Keep human decisions to a minimum](04-ztr.md#keep-human-decisions-to-a-minimum)). Rules, hook code, and hook tests are treated like product code: people neither write them nor read them ([ZTR](04-ztr.md)).
 
-## What a harness is
-
-In these docs, a harness has three parts.
-
-| Part | What it is | When it applies |
-|---|---|---|
-| Rules | What the agent must always follow (instruction files such as CLAUDE.md, AGENTS.md, and GEMINI.md) | Loaded at the start of every session |
-| Skills | Reusable workflows for recurring jobs | Read only when needed |
-| Guardrails | Hooks that run before or after the agent acts, and block or flag anything that breaks a rule | Run every time the agent takes an action they are set for |
-
-An agent works in a loop: research, build, check, fix. The harness wraps that loop from the outside so the agent doesn't keep making the same mistakes.
-
-### Putting everything in the instruction file doesn't work
+## Putting everything in the instruction file doesn't work
 
 It's easy to think that all you need is a good CLAUDE.md, AGENTS.md, or GEMINI.md (called instruction files here). You do need one, but it is only one part of a harness.
 

@@ -62,11 +62,9 @@ For how a GTR differs from design docs, see [Beyond design docs, SDD, and ADRs](
 
 ### Why more checking doesn't wear people out
 
-If AI just does more, there is more to read, and people burn out on reviews. That doesn't happen here. Researching the sources means people are asked less often, XPR reduces what they have to look at, and with ZTR they stop reading code. Decisions and reasons build up in GTRs and become sources for the next task.
-
 <img src="images/chain.svg" alt="AI does far more, so more gets built and more gets checked. If people review it all, more output means more to read, people wear out, work stalls there, and they miss more. With 3R, AI settles what it can from the sources, so people get fewer questions. AI reviews and fixes through XPR, so people have less to read. People don't read or edit code; they only judge the big picture from the GTR (ZTR). Every decision and reason is kept as GTRs build up, and they become sources for the next task, so even fewer questions reach people">
 
-So adopting just one part won't have the same effect. Add only AI review, and people are still left reading the findings and deciding on them. Just stop reading the code, and nothing is left to catch its mistakes.
+GTR, XPR, and ZTR work together, so adopting just one won't have the same effect. Add only AI review, and people are still left reading the findings and deciding on them. Just stop reading the code, and nothing is left to catch its mistakes.
 
 ### A PR is no longer where people look for mistakes
 

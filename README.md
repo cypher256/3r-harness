@@ -26,17 +26,22 @@ The goal of 3R is for one person to do the work of 100. Three things make that p
 
 ## Quick start: have your AI build your 3R harness
 
-A harness is the framework your AI runs inside: rules, skills, hooks, and so on. Your own agent reads these docs and builds a 3R harness that fits your role, your environment, and your project. Paste this into your coding agent:
+Paste the prompt below into your coding agent. It reads these docs and builds a 3R harness that fits your role, your environment, and your project. **The chapters are for your AI to read. You don't have to read them all yourself.**
 
 ```text
-Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md, and follow it in order to build the 3R Harness foundation in this environment. If there are sources you can't find on your own, ask me where they are and write the locations into the harness. Before sending anything to another provider's AI, ask me what may be sent. Tell me only what I have to decide or do myself.
+Read https://github.com/cypher256/3r-harness, starting with docs/06-getting-started.md,
+and follow it in order to build the 3R Harness foundation in this environment.
+If there are sources you can't find on your own,
+ask me where they are and write the locations into the harness.
+Before sending anything to another provider's AI, ask me what may be sent.
+Tell me only what I have to decide or do myself.
 ```
 
 The agent you paste this into sets up the rest, including the reviewer agents.
 
-What you get first is a foundation to build on: the rules for running every task with GTR, XPR, and ZTR ([explained below](#why-people-dont-need-to-read-the-code)), and a list of where to find your sources (code, tickets, chat, documents, and so on). Once it's ready, describe what you want built in a sentence or two. The agent takes it from there. As you use the harness, keep improving it the same way, with GTR, XPR, and ZTR (see [Fix the harness every day](docs/05-rules.md#fix-the-harness-every-day)).
+What you get first is a foundation to build on: the rules for running every task with GTR, XPR, and ZTR ([explained below](#why-people-dont-need-to-read-the-code)), and a list of where to find your sources (code, tickets, chat, documents, and so on). Once it's ready, open a new session and describe what you want built in a sentence or two, starting with something small. The agent takes it from there. As you use the harness, keep improving it the same way, with GTR, XPR, and ZTR (see [Fix the harness every day](docs/05-rules.md#fix-the-harness-every-day)).
 
-There's no ready-made harness here, on purpose: a harness grows around your environment and the mistakes your AI makes, and the syntax for hooks and skills changes from one agent release to the next. There's no fixed format for the task record (GTR), either, because what fits depends on your role, your organization, and the size of the project. Instead, these docs describe what to check, when to check it, what to block, and why.
+There's no ready-made harness here, on purpose: a harness grows around your environment and the mistakes your AI makes. Instead, these docs describe what to check, when to check it, what to block, and why.
 
 [What to set up first, and what to add later →](docs/06-getting-started.md)
 
