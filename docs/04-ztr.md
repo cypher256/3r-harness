@@ -37,6 +37,8 @@ Because three things work together: a record of researched facts ([GTR](01-gtr.m
 
 <img src="images/shift.svg" alt="When human judgment is used, compared. When a person looks at the merge, the human asks, the AI plans, builds, and reviews, and then the human reads the code and then merges it. A gap in the plan surfaces after the code is built, so the work starts over from the plan. With 3R, the human asks, the AI writes the GTR, and the human judges the whole; if it is off, the GTR is rewritten. After that, the AI builds while keeping the GTR up to date, AI finds and fixes code errors through XPR, and AI merges automatically">
 
+Catching problems at an earlier stage, as shown here, is called shifting left. On every task, 3R starts checking in the GTR, before any code is written. (For safeguards that keep the same mistake from happening again, see [Told twice? Build a safeguard](05-rules.md#told-twice-build-a-safeguard).)
+
 None of this means that the AI writes code without mistakes. People don't need to read the code because there is a way to catch each kind of mistake.
 
 | Mistake | How it's caught and fixed | If one gets through |
