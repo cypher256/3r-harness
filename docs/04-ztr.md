@@ -4,7 +4,7 @@
 
 **AI writes 100% of the code. It writes the tests, design docs, tickets, and PRs, too.** People don't write a single character, and they don't read the code, either.
 
-<img src="images/ztr.svg" alt="The human gives instructions and decisions to the lead agent in chat, reads the GTR it writes only to check it against their intent and answer open questions, and never works directly with the reviewer agents or the tools (ZTR). The lead agent (for example, Claude) calls the reviewer agents (for example, GPT and Gemini) and operates the editor, browser, git, database, tickets, and CI/CD">
+<img src="images/ztr.svg" alt="The human gives instructions and decisions to the lead agent in chat, reads the GTR it writes only to check it against their intent and answer open questions, and never works directly with the other AIs or the tools (ZTR). The lead agent (for example, Claude) calls the reviewer agents (for example, GPT and Gemini), gives jobs such as images, videos, and web tasks to the AIs specified in the harness (for example, Claude, GPT, Gemini, Muse, and Grok), and operates the editor, browser, git, database, tickets, and CI/CD">
 
 This chapter covers why people stay hands-off, what they look at and decide, and how AI keeps many tasks moving at once. For how to build and maintain the harness (the rules, skills, and hooks), see [chapter 5](05-rules.md).
 
@@ -201,7 +201,7 @@ The AI builds the database from the DDL, generates data (hundreds of millions of
 
 <img src="images/assign.svg" alt="The human asks only the lead agent, and first says which AI does what. The lead agent has the full context, assigns the work, and checks it. The harness lists which AI does which job, and the lead agent follows it to assign images, videos, voiceovers, music and sound effects, 3D models, and more to the best AI for each job, and gets the results back. The GTR keeps the goal and the request, and AI from other providers reviews the results through XPR. People never ask those AIs directly (ZTR)">
 
-Other AIs may be better at making images, videos, voiceovers, music and sound effects, or 3D models. The lead agent assigns each of these jobs to the AI that does it best. The lead agent is the one with the full context. It tells the other AI what the result is for and what has already been decided, checks the result, and has it redone if something is off.
+Other AIs may be better at making images, videos, voiceovers, music and sound effects, or 3D models. The lead agent assigns each of these jobs to the AI that does it best. The lead agent is the one with the full context. It tells the other AI what the result is for and what has already been decided, checks the result, and has it redone if something is off. Jobs that don't produce a file, such as navigating a website, can be assigned the same way.
 
 - **At the start, you decide which AI does what.** Tell the lead agent, and it writes that into the harness and assigns the work accordingly from then on. If you haven't decided, it looks into the AIs you can use and suggests some. The best AI for a job changes quickly, so the lead agent also suggests when to switch.
 - **Asking the other AI directly may be faster that time, but it costs you later.** The lead agent doesn't know why the result came out the way it did. When the request goes through the lead agent, the goal and the request stay in the GTR, and later fixes or new pieces in the same style can start from that record.
