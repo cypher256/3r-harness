@@ -138,7 +138,7 @@ Once people stop touching the work, what's left for them is judgment. Hand them 
 | Screens (UI) | A screenshot, cropped to the part that matters, with a box around it and a short label. For a fix, before and after side by side. Only test data may appear in it |
 | Tickets, PRs, mentions, chat | Short, the way a person would write it: only the conclusion, why it's needed, and anything to watch out for when deciding. Background, evidence, and full lists stay in the GTR, stored where the reader can open it and linked. The rules set length limits in numbers (for example, 6 lines for a ticket, 5 for a comment, about 200 words for a PR description) |
 
-Open a GTR on GitHub or in a viewer that supports Mermaid, such as [Markblink](https://github.com/cypher256/markblink). People only read the GTR, so the viewer doesn't need editing features.
+Open a GTR in any viewer that supports Mermaid, such as GitHub or [Markblink](https://github.com/cypher256/markblink). People only read the GTR, so the viewer doesn't need editing features.
 
 "Keep it short" and "make it clear" aren't enough; AI still tends to be wordy. Set a number, and list what to leave out: anything the diff already shows, such as the names of changed files, how the research went, and test counts.
 
