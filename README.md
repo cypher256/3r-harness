@@ -120,7 +120,7 @@ For a new product whose spec you control, they often are. 3R itself is built on 
 - The reasons behind the system are scattered across years of tickets, chat, and history.
 - You can't tell which 10% of the code needs human eyes, so you'd end up reading all of it.
 
-OpenAI has published a case where it [built a product of its own with no hand-written code](https://openai.com/index/harness-engineering/), with almost all review moved to agents. But the project started from an empty repository, and the article warns against assuming the approach carries over without a similar investment. 3R describes what that investment looks like for teams with a long history behind them.
+OpenAI has published a case where it built a product of its own with no hand-written code, with almost all review moved to agents ([OpenAI: Harness engineering](https://openai.com/index/harness-engineering/)). But the project started from an empty repository, and the article warns against assuming the approach carries over without a similar investment. 3R describes what that investment looks like for teams with a long history behind them.
 
 Vendor docs naturally center on the vendor's own AI. 3R defines how to combine AIs from different providers: when to ask, what to hand over, and when to stop.
 
@@ -146,7 +146,7 @@ These figures come from the records of development done with 3R. Yours will vary
 
 ## Chapters
 
-[See the big picture first, in figures and a 45-second video →](https://cypher256.github.io/3r-harness/)
+[github.io: See the big picture first, in figures and a 45-second video →](https://cypher256.github.io/3r-harness/)
 
 | Chapter | What it covers |
 |---|---|
@@ -166,7 +166,7 @@ These figures come from the records of development done with 3R. Yours will vary
 
 ## License
 
-The text and diagrams are © 2026 cypher256, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Under its terms you may use, adapt, and share them, including commercially, as long as you credit cypher256, link to the license, and note any changes.
+The text and diagrams are © 2026 cypher256, licensed under [Creative Commons: CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Under its terms you may use, adapt, and share them, including commercially, as long as you credit cypher256, link to the license, and note any changes.
 
 ---
 

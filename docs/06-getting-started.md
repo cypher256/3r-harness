@@ -111,15 +111,15 @@ These docs leave out agent-specific syntax, such as hook event names, how to blo
 
 | Agent | Project instruction file | Global instruction file | Guardrails and skills |
 |---|---|---|---|
-| [Claude Code](https://code.claude.com/docs/en/memory) | AGENTS.md. By default, if there is also a CLAUDE.md, Claude Code reads only CLAUDE.md (there is a setting to read both, and ways to have CLAUDE.md load AGENTS.md) | CLAUDE.md | Hooks, skills, subagents |
-| [Codex](https://developers.openai.com/codex/guides/agents-md) | AGENTS.md | AGENTS.md | Hooks, skills, subagents |
-| [Antigravity CLI](https://antigravity.google/docs/rules) | AGENTS.md and GEMINI.md | AGENTS.md and GEMINI.md | Hooks, skills, subagents |
-| [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) | GEMINI.md (can be configured to read AGENTS.md as well) | GEMINI.md | Hooks, skills, subagents |
+| Claude Code | AGENTS.md. By default, if there is also a CLAUDE.md, Claude Code reads only CLAUDE.md. There is a setting to read both, and ways to have CLAUDE.md load AGENTS.md ([Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)) | CLAUDE.md | Hooks, skills, subagents |
+| Codex | AGENTS.md ([Codex: Custom instructions with AGENTS.md](https://developers.openai.com/codex/guides/agents-md)) | AGENTS.md | Hooks, skills, subagents |
+| Antigravity CLI | AGENTS.md and GEMINI.md ([Antigravity: Rules](https://antigravity.google/docs/rules)) | AGENTS.md and GEMINI.md | Hooks, skills, subagents |
+| Gemini CLI | GEMINI.md. It can be configured to read AGENTS.md as well ([Gemini CLI: Provide context with GEMINI.md files](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md)) | GEMINI.md | Hooks, skills, subagents |
 
-- On the free tier and on Google AI Pro and Ultra, Google has [moved Gemini CLI users to Antigravity CLI](https://github.com/google-gemini/gemini-cli), so use [Antigravity CLI](https://antigravity.google/docs) there. Gemini CLI remains available for enterprise licenses and paid API keys.
+- On the free tier and on Google AI Pro and Ultra, Google has moved Gemini CLI users to Antigravity CLI ([Gemini CLI: README](https://github.com/google-gemini/gemini-cli)), so use Antigravity CLI there ([Antigravity: Docs](https://antigravity.google/docs)). Gemini CLI remains available for enterprise licenses and paid API keys.
 - Claude Code, Codex, Antigravity CLI, and Gemini CLI all have hooks that run before and after tool use and at the end of a turn, skills that are read on demand, and subagents for delegating part of the work to an agent with its own context. Some of these may not work everywhere you can use the agent.
 - Share the content of the rules, but have the lead agent build guardrails and skills separately with each agent's own features. Don't expect them to behave the same everywhere.
-- Hooks are not a last line of defense. ([The Codex hooks documentation](https://developers.openai.com/codex/hooks) also says that hooks are not a complete enforcement boundary.) That's why the written rules stay (see [Keep the written rule even with a guardrail](05-rules.md#keep-the-written-rule-even-with-a-guardrail)).
+- Hooks are not a last line of defense. The Codex documentation also says that hooks are not a complete enforcement boundary ([Codex: Hooks](https://developers.openai.com/codex/hooks)). That's why the written rules stay (see [Keep the written rule even with a guardrail](05-rules.md#keep-the-written-rule-even-with-a-guardrail)).
 
 ---
 

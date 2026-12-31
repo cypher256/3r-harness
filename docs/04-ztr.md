@@ -138,7 +138,7 @@ Once people stop touching the work, what's left for them is judgment. Hand them 
 | Screens (UI) | A screenshot, cropped to the part that matters, with a box around it and a short label. For a fix, before and after side by side. Only test data may appear in it |
 | Tickets, PRs, mentions, chat | Short, the way a person would write it: only the conclusion, why it's needed, and anything to watch out for when deciding. Background, evidence, and full lists stay in the GTR, stored where the reader can open it and linked. The rules set length limits in numbers (for example, 6 lines for a ticket, 5 for a comment, about 200 words for a PR description) |
 
-Open a GTR in any viewer that supports Mermaid, such as GitHub or [Markblink](https://chromewebstore.google.com/detail/gedabfjogljejpplkeimpjnlmmdphkil). People only read the GTR, so the viewer doesn't need editing features.
+Open a GTR in any viewer that supports Mermaid, such as GitHub or Markblink ([Chrome Web Store: Markblink](https://chromewebstore.google.com/detail/gedabfjogljejpplkeimpjnlmmdphkil)). People only read the GTR, so the viewer doesn't need editing features.
 
 "Keep it short" and "make it clear" aren't enough; AI still tends to be wordy. Set a number, and list what to leave out: anything the diff already shows, such as the names of changed files, how the research went, and test counts.
 
@@ -233,7 +233,7 @@ Neither people nor AI should sit idle.
 
 On a human team, the people leading each piece of work talk to each other as they go. In 3R, the lead agents do the same, directly. Routing everything through a person, or through one AI in charge of it all, would create a bottleneck. Each lead agent talks only to those whose tasks are related to its own.
 
-A group of AI agents working together is called an **agent swarm**. [In some swarms, one agent coordinates the rest, and in others, the agents interact directly](https://www.ibm.com/think/topics/agent-swarm). 3R uses both. Within a task, the lead agent is the coordinator. Across tasks, no single AI is in charge.
+A group of AI agents working together is called an **agent swarm**. In some swarms, one agent coordinates the rest, and in others, the agents interact directly ([IBM: What are agent swarms?](https://www.ibm.com/think/topics/agent-swarm)). 3R uses both. Within a task, the lead agent is the coordinator. Across tasks, no single AI is in charge.
 
 Lead agents talk about three things.
 

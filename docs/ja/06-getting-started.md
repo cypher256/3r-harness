@@ -113,15 +113,15 @@ AI は、あることも場所も知らない[情報源](02-sources-and-quality.
 
 | AI エージェント | プロジェクトの指示ファイル | 全プロジェクト用の指示ファイル | ガードレールと手順 |
 |---|---|---|---|
-| [Claude Code](https://code.claude.com/docs/en/memory) | AGENTS.md。CLAUDE.md もあると、Claude Code は既定で CLAUDE.md だけを読む（両方を読む設定と、CLAUDE.md から AGENTS.md を読ませる方法がある） | CLAUDE.md | フック、スキル、サブエージェント |
-| [Codex](https://developers.openai.com/codex/guides/agents-md) | AGENTS.md | AGENTS.md | フック、スキル、サブエージェント |
-| [Antigravity CLI](https://antigravity.google/docs/rules) | AGENTS.md と GEMINI.md | AGENTS.md と GEMINI.md | フック、スキル、サブエージェント |
-| [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) | GEMINI.md（AGENTS.md も読める設定がある） | GEMINI.md | フック、スキル、サブエージェント |
+| Claude Code | AGENTS.md。CLAUDE.md もあると、Claude Code は既定で CLAUDE.md だけを読む。両方を読む設定と、CLAUDE.md から AGENTS.md を読ませる方法がある（[Claude Code：How Claude remembers your project](https://code.claude.com/docs/en/memory)） | CLAUDE.md | フック、スキル、サブエージェント |
+| Codex | AGENTS.md（[Codex：Custom instructions with AGENTS.md](https://developers.openai.com/codex/guides/agents-md)） | AGENTS.md | フック、スキル、サブエージェント |
+| Antigravity CLI | AGENTS.md と GEMINI.md（[Antigravity：Rules](https://antigravity.google/docs/rules)） | AGENTS.md と GEMINI.md | フック、スキル、サブエージェント |
+| Gemini CLI | GEMINI.md。AGENTS.md も読める設定がある（[Gemini CLI：Provide context with GEMINI.md files](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md)） | GEMINI.md | フック、スキル、サブエージェント |
 
-- 無料と Google AI Pro、Ultra では、[Gemini CLI は Antigravity CLI に移りました](https://github.com/google-gemini/gemini-cli)。その場合は [Antigravity CLI](https://antigravity.google/docs) を使います。企業向けの契約と有料の API キーでは、Gemini CLI を引き続き使えます
+- 無料と Google AI Pro、Ultra では、Gemini CLI は Antigravity CLI に移りました（[Gemini CLI：README](https://github.com/google-gemini/gemini-cli)）。その場合は Antigravity CLI を使います（[Antigravity：Docs](https://antigravity.google/docs)）。企業向けの契約と有料の API キーでは、Gemini CLI を引き続き使えます
 - Claude Code、Codex、Antigravity CLI、Gemini CLI のどれにも、ツールの実行の前後とターンの終わりに動くフック、要るときに読む手順（スキル）、作業の一部を別の文脈の AI に任せる仕組み（サブエージェント）があります。ただし、使う場所によっては、動かないものがあります
 - 規則の中身は共通にし、ガードレールと手順は、AI エージェントごとの仕組みで、指示役に別々に作らせます。「どれでも同じに動く」とは考えないでください
-- フックは、守らせる決まりの最後の砦ではありません（[Codex のフックの公式の資料](https://developers.openai.com/codex/hooks)も、フックは完全な強制の境界ではないと書いています）。だから文章の規則も残します（[5 章](05-rules.md)の「ガードレールを作っても、文章の規則は消さない」）
+- フックは、守らせる決まりの最後の砦ではありません。Codex の公式の資料も、フックは完全な強制の境界ではないと書いています（[Codex：Hooks](https://developers.openai.com/codex/hooks)）。だから文章の規則も残します（[5 章](05-rules.md)の「ガードレールを作っても、文章の規則は消さない」）
 
 ---
 

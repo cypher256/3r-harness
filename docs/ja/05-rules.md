@@ -28,10 +28,10 @@ CLAUDE.md、AGENTS.md、GEMINI.md（この資料では、まとめて指示フ�
 
 | AI エージェント | 指示ファイル | 分ける先 |
 |---|---|---|
-| Claude Code | [CLAUDE.md は文脈で、強制される設定ではない。1 ファイル 200 行未満が目安で、長いほど守られにくい](https://code.claude.com/docs/en/memory) | [AI の判断に任せたくない規則は、フックか禁止の設定にする](https://code.claude.com/docs/en/best-practices) |
-| Codex | [AGENTS.md は、合わせて 32 KiB（既定）に達すると、それ以上は読み込まない](https://developers.openai.com/codex/guides/agents-md) | [繰り返す作業はスキルにする。長く曖昧な AGENTS.md より、短く正確なもののほうが役に立つ](https://developers.openai.com/codex/learn/best-practices) |
-| Antigravity CLI | [AGENTS.md と GEMINI.md は、1 ファイル 24,000 バイトを超えると、超えた分が切られる](https://antigravity.google/docs/rules) | [スキル](https://antigravity.google/docs/skills)と[フック](https://antigravity.google/docs/hooks)がある |
-| Gemini CLI | [GEMINI.md の中身は、依頼のたびに全部送られる](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) | [スキルは、要るときだけ中身を読み込む](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md)。[決まりを守らせる処理はフックに書ける](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/index.md) |
+| Claude Code | CLAUDE.md は文脈で、強制される設定ではない。1 ファイル 200 行未満が目安で、長いほど守られにくい（[Claude Code：How Claude remembers your project](https://code.claude.com/docs/en/memory)） | AI の判断に任せたくない規則は、フックか禁止の設定にする（[Claude Code：Best practices](https://code.claude.com/docs/en/best-practices)） |
+| Codex | AGENTS.md は、合わせて 32 KiB（既定）に達すると、それ以上は読み込まない（[Codex：Custom instructions with AGENTS.md](https://developers.openai.com/codex/guides/agents-md)） | 繰り返す作業はスキルにする。長く曖昧な AGENTS.md より、短く正確なもののほうが役に立つ（[Codex：Best practices](https://developers.openai.com/codex/learn/best-practices)） |
+| Antigravity CLI | AGENTS.md と GEMINI.md は、1 ファイル 24,000 バイトを超えると、超えた分が切られる（[Antigravity：Rules](https://antigravity.google/docs/rules)） | スキルとフックがある（[Antigravity：Agent skills](https://antigravity.google/docs/skills)、[Antigravity：Hooks](https://antigravity.google/docs/hooks)） |
+| Gemini CLI | GEMINI.md の中身は、依頼のたびに全部送られる（[Gemini CLI：Provide context with GEMINI.md files](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md)） | スキルは、要るときだけ中身を読み込む（[Gemini CLI：Agent Skills](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md)）。決まりを守らせる処理はフックに書ける（[Gemini CLI：Hooks](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/index.md)） |
 
 スキルも AI が読む文なので、強制はできません。違いは、その作業のときだけ読み込まれるので、詳しく書いても毎回の文脈を使わないことです。フックは、決めておいた操作のたびに、AI の判断に関わらず動きますが、作り方次第ですり抜けます。だから、どれか 1 つに寄せず、組み合わせて使います。
 
@@ -184,7 +184,7 @@ CLAUDE.md、AGENTS.md、GEMINI.md（この資料では、まとめて指示フ�
 
 AI エージェントは、普通、コマンドの実行やファイルの書き換えのたびに、人に許可を求めます。このままでは人が画面の前から離れられず、作業を並べて回せません。中身を見ずに許可を押すだけにもなりがちです。そこで、許可を聞かないモードで動かし、危ない操作はガードレールと禁止の設定で止めます。
 
-- 指示役が先にガードレールと禁止の設定を作り、許可を聞かないモードでも止まることをテストで確かめ、人の承認を得てから切り替えます。Claude Code では、許可の確認を省くモード（`bypassPermissions`）でも、[フックが返す拒否](https://code.claude.com/docs/en/hooks-guide)と[禁止の設定](https://code.claude.com/docs/en/permission-modes)が効きます
+- 指示役が先にガードレールと禁止の設定を作り、許可を聞かないモードでも止まることをテストで確かめ、人の承認を得てから切り替えます。Claude Code では、許可の確認を省くモード（`bypassPermissions`）でも、フックが返す拒否と禁止の設定が効きます（[Claude Code：Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide)、[Claude Code：Choose a permission mode](https://code.claude.com/docs/en/permission-modes)）
 - 普段の PC で動かすかは、組織の決まりに従い、そのうえで自分で決めます。3R では、本番環境に接続できない PC で、取り返しのつかない操作（フォルダごとの削除、強制の push など）をフックで止めることを徹底するなら、普段の PC でもかまいません。Claude Code の公式の資料は、隔離した環境を勧めています。GPT も、隔離した環境を推奨しています
 - 備えができるまでは、許可の判断を別の AI がするモードがあれば、それを使います
 
