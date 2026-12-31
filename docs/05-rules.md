@@ -98,7 +98,7 @@ Decide where something goes by how it gets read and by how widely it applies (se
 | Rules that must always be followed | Instruction file, plus a guardrail (a hook or a deny rule) | Runs on the actions you set it for |
 | Procedures and exact commands | Skill | Read only for that kind of job |
 | Changing facts, project history, details of past incidents | Memory (the AI's memory feature or a set folder) | Only the index is loaded; the content is read when needed |
-| Choices that change per task (who reviews, whether to merge, who to tell) | Not in the harness. A person puts them in the request | That task only |
+| Choices that change per task (who approves the PR, if anyone needs to; whether to merge; who to tell) | Not in the harness. A person puts them in the request | That task only |
 
 - A rule that changes behavior must go in the instruction file. Assume the AI won't read the body of a memory file.
 - Next to a rule, keep any example to one line: when it happened, and what went wrong. Move longer stories to memory.
@@ -112,7 +112,7 @@ Saying the same thing every time isn't wasteful. Pasting the same text by hand e
 | Part | Examples | How it gets delivered |
 |---|---|---|
 | What never changes | The sources that must be checked, the principles to follow, consulting and cross-checking with the reviewer agents, self-review, and review by the reviewer agents | Put it in a skill for each kind of task (write a record, review, build) that a person starts with a short command. The full text then reaches the lead agent on the spot |
-| What changes per task | Who reviews, whether to merge, who to tell | The person adds it to the command |
+| What changes per task | Who approves the PR (if anyone needs to), whether to merge, who to tell | The person adds it to the command |
 
 - If you put the changing part in the harness, people stop seeing it, old choices linger, and both the person and the AI work from wrong assumptions.
 - When a task-specific choice in the request differs from a default in the harness, the request wins. But rules that protect secrets and personal data are never waived, even on request. To loosen a gate, the lead agent first says what would get through, and a person approves it.

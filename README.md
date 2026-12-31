@@ -55,7 +55,7 @@ In records from projects run this way, **2%** of AI-built tasks had a bug that t
 
 What if the plan itself is wrong? That gets caught before anything is built: the lead agent checks every source and prototypes what reading can't settle, AI from other providers reviews the plan, and you judge it. Even so, building always turns up something the plan missed. When that happens, the lead agent goes back to the sources and updates the plan along with the code.
 
-PRs stay, but as a record and a gate for automated checks, not as the place where people look for mistakes.
+With 3R, you don't need PRs for human code review and approval. If you use them, they serve as a record and a gate for automated checks.
 
 Three Rs make this work: Record, Review, and Rule. Take one away, and people end up back in the code.
 
@@ -65,7 +65,7 @@ Three Rs make this work: Record, Review, and Rule. Take one away, and people end
 | **XPR**<br>Cross-Provider **Review** | AI from other providers (the reviewer agents) advises, cross-checks, and reviews both the plan and the code. The lead agent decides which findings to accept, because it knows the task best. [Chapter 3 →](docs/03-xpr.md) |
 | **ZTR**<br>Zero-Touch **Rule** | Only AI writes and fixes. People make the decisions. [Chapter 4 →](docs/04-ztr.md) |
 
-[What people used to look at, what they look at now, and what a PR is for →](docs/04-ztr.md#why-people-dont-need-to-read-the-code)
+[What people used to look at, what they look at now, and whether you still need PRs →](docs/04-ztr.md#why-people-dont-need-to-read-the-code)
 
 ## Why the reviewers come from other providers
 

@@ -49,7 +49,7 @@ The right format depends on your role, your organization, and the size of the pr
 
 | Stage | What the person does | What the lead agent does |
 |---|---|---|
-| First request | Says what to build in a sentence or two, plus anything that changes from task to task, such as who reviews, whether to go as far as merging, and who to tell at the end | Works out the detailed spec and the implementation approach through research. Checks past GTRs and never asks again about something already decided |
+| First request | Says what to build in a sentence or two, plus anything that changes from task to task, such as who approves the PR (if anyone needs to), whether to go as far as merging, and who to tell at the end | Works out the detailed spec and the implementation approach through research. Checks past GTRs and never asks again about something already decided |
 | Checking the GTR | Looks at whether it matches their intent and is right for the system as a whole, not at the details. If it's off, says so in conversation | Researches further where needed and rewrites the GTR. Sometimes the scope or the approach changes entirely |
 | Implementation to merge | Stays out of it, answering only what research can't settle | Starts once the GTR matches the intent. If there is a blocker (an open question this task can't go ahead without), only that part waits for the answer, and the rest goes ahead |
 | Production release | Sets the conditions in advance, including who approves it | Follows them (see [When people step in depends on your share of the work](04-ztr.md#when-people-step-in-depends-on-your-share-of-the-work)) |
