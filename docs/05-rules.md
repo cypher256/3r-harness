@@ -4,7 +4,7 @@
 
 A harness is the framework that an AI agent runs inside. It has three parts: rules (in instruction files), skills, and guardrails (hooks).
 
-<img src="images/harness.svg" alt="The harness, the framework AI runs inside. Three things surround what AI does, a loop of research, build, check, and fix: rules (what to follow every time, loaded at the start), skills (how to do a job, read only when needed), and guardrails (hooks that block or flag actions that break a rule and run every time a set action occurs). It keeps AI from repeating the same mistakes, and the lead agent improves it every day">
+<img src="images/harness.svg" alt="The harness, the framework AI runs inside. Three things surround what AI does (a loop of research, build, check, and fix): rules (what to follow, loaded at the start or with certain files), skills (how to do a job, read only when needed), and guardrails (hooks that run on every action you set them for, and block or flag any that break a rule). It keeps AI from repeating the same mistakes, and the lead agent improves it every day">
 
 This chapter covers how to build the harness, enforce its rules, and keep it up to date. Every AI gets its rules from one source. Where a rule lives depends on how it gets read and how widely it applies, guardrails enforce the ones that keep getting broken, and measuring the effect shows which ones can go. And you keep fixing the harness every day as you use it.
 
@@ -97,11 +97,15 @@ Decide where something goes by how it gets read and by how widely it applies (se
 | Rules that change how the AI behaves, who decides what, where the sources are | Instruction file | Loaded at the start of every session |
 | Rules that must always be followed | Instruction file, plus a guardrail (a hook or a deny rule) | Runs on the actions you set it for |
 | Procedures and exact commands | Skill | Read only for that kind of job |
-| Changing facts, project history, details of past incidents | Memory (the AI's memory feature or a set folder) | Only the index is loaded; the content is read when needed |
+| Rules that matter only when working on certain files | A rule file that loads when the AI touches those files (a skill, if your agent has no such feature) | Loaded when the AI touches one of those files. If you use a skill instead, it is read only when the AI does the work it covers |
+| How a task went, why things were decided, what failed and how it was fixed | That task's [GTR](01-gtr.md) | AI on later tasks searches for it and reads it |
+| Facts that change over time and are needed by more than one task | Markdown files in a designated folder in the repository (the instruction file says where their index is) | The AI checks the index and opens only the files it needs |
 | Choices that change per task (who approves the PR, if anyone needs to; whether to merge; who to tell) | Not in the harness. A person puts them in the request | That task only |
 
-- A rule that changes behavior must go in the instruction file. Assume the AI won't read the body of a memory file.
-- Next to a rule, keep any example to one line: when it happened, and what went wrong. Move longer stories to memory.
+- A rule that changes behavior must go in the instruction file or in a rule file that loads when certain files are touched. Assume the AI may never open a file that is only listed in an index.
+- Put an example next to a rule only if the rule would be misread without it, and keep it to one example on one line. When a new case comes up, don't add a second example. If the new one makes the rule clearer, use it instead. If examples keep piling up, the instruction file grows with every task and gets followed less reliably. The full story goes in that task's GTR.
+- Once a hook or a test enforces the rule, delete the example.
+- Don't use the AI's own memory feature for anything other people or other AIs also need. What it saves often stays on one person's machine, where only that AI can read it, so it doesn't reach your teammates' AI or reviewer agents from other providers.
 
 ### Deliver rules at the moment of use
 

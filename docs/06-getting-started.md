@@ -46,7 +46,7 @@ The AI can't check a [source](02-sources-and-quality.md#grounding-sources) it do
 
 Have the lead agent build this hook from the start, because "check every source" is the rule AI breaks most easily (see [Deliver rules at the moment of use](05-rules.md#deliver-rules-at-the-moment-of-use)). The hook can only tell whether a result was written down, not whether the AI really looked. So keep the written rule too, and have XPR check it.
 
-Locations go in the instruction file because it's loaded every session. In memory, the content might never be read (see [What goes where](05-rules.md#what-goes-where)). This table settles what goes where; leave the format and the name of the global file to the AI, since they depend on the agent you use.
+The locations of your sources go in the instruction file because it's loaded every session. If they were saved in the AI's memory feature, they might never be read, and they might not reach other people's AI (see [What goes where](05-rules.md#what-goes-where)). This table settles what goes where; leave the format and the name of the global file to the AI, since they depend on the agent you use.
 
 Later, when a new source appears or a gap comes to light, the lead agent adds it right away (see [Fix the harness every day](05-rules.md#fix-the-harness-every-day)).
 
