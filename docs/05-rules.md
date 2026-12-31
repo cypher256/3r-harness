@@ -28,6 +28,7 @@ The official documentation for each agent describes a size target, a size limit,
 |---|---|---|
 | Claude Code | [CLAUDE.md is context, not enforced configuration. Aim for under 200 lines per file; longer files are followed less reliably](https://code.claude.com/docs/en/memory) | [Rules you don't want left to the AI's judgment go in hooks or deny rules](https://code.claude.com/docs/en/best-practices) |
 | Codex | [Codex stops adding AGENTS.md files once they reach a combined 32 KiB (the default)](https://developers.openai.com/codex/guides/agents-md) | [Repeated work goes in skills. A short, accurate AGENTS.md beats a long, vague one](https://developers.openai.com/codex/learn/best-practices) |
+| Antigravity CLI | [AGENTS.md and GEMINI.md are cut off beyond 24,000 bytes per file](https://antigravity.google/docs/rules) | [Skills](https://antigravity.google/docs/skills) and [hooks](https://antigravity.google/docs/hooks) are available |
 | Gemini CLI | [The full contents of GEMINI.md are sent with every prompt](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) | [Skills load their contents only when needed](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md). [Hooks can enforce policies](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/index.md) |
 
 Skills are also text that the AI reads, so they can't enforce anything either. The difference is that a skill loads only for the job it covers, so it can go into detail without using up context the rest of the time. Hooks run on the actions you set them for, no matter what the AI decides, but depending on how they're written, things can slip past them. So don't rely on any one of the three; use them together.
@@ -46,20 +47,26 @@ These are typical examples. Reviews also run after the build and before anything
 
 ## One source of rules
 
-When you use AI from several providers, each wants its own instruction file (CLAUDE.md, AGENTS.md, GEMINI.md). Maintained separately, they soon drift apart, so the lead agent keeps the shared rules in a single source of truth (SSOT).
+When you use AI from several providers, they all have to follow the same rules. Maintain those rules separately in each AI's instruction file (CLAUDE.md, AGENTS.md, GEMINI.md), and they soon drift apart. So keep each rule in one place, a single source of truth (SSOT), and don't make copies.
 
-<img src="images/source.svg" alt="A script builds each AI's instruction file (for example, CLAUDE.md, AGENTS.md, GEMINI.md) from the shared rules plus that AI's own additions. Generated files are never edited directly. The lead agent (for example, Claude) and the reviewer agents (for example, GPT and Gemini) each read their own file. A test checks that the generated files match the source">
+<img src="images/source.svg" alt="One source of rules, delivered to every AI. The rules for one project go in AGENTS.md, one per repository. The lead agent and the reviewer agents each read that same file at the start of a session. The rules shared by all projects are only in the lead agent's global file (for example, CLAUDE.md). The lead agent (for example, Claude) reads it at the start of a session and attaches it in full to every review request it sends to the reviewer agents (for example, GPT and Gemini) (XPR). Nothing is copied, so each rule is edited in one place">
 
-### The files
+### Where each rule lives, and how it gets delivered
 
-| File | Contents | Who edits it |
-|---|---|---|
-| Shared rules | Rules that apply to any AI: research before answering, never write down personal data, send finished work for review, how to write documents | The lead agent. A person approves the changes that need it |
-| Per-AI additions | What applies to only one AI: how to use that AI's tools, workarounds for its habits | Same as above |
+| Rules | Source (only one) | Lead agent | Reviewer agents |
+|---|---|---|---|
+| Rules for one project | AGENTS.md at the root of the repository | Reads it on its own | Started at the root of the repository, they read the same file on their own |
+| Rules shared by all projects | The lead agent's global instruction file | Reads it on its own | The lead agent attaches the full text to the request |
+| Rules shared by some projects | An instruction file in the folder that holds their repositories | Reads it on its own (if your agent doesn't, configure it to) | The lead agent attaches the full text to the request, because some AIs don't read folders above the repository |
 
-- If an AI's instruction file supports imports, with syntax like `@filename`, use that to load the shared rules. Use a script to assemble a single file only for those that don't.
-- Put "This file is generated. Edit the source instead." at the top of each generated file, so an AI doesn't try to edit it directly.
-- Changing the source and regenerating the files count as one task. A test checks that the generated files match the source.
+- **Why AGENTS.md**: Many agents read a file with this name. If an agent looks for a different name first, use the method its documentation describes, such as a setting or a link, to have it read the same AGENTS.md. Don't copy the contents into a second file.
+- **Why the full text, not just the path**: If the request only says "read this file," a reviewer may not open it, or may miss part of it. Also have the lead agent build a hook that blocks a request with no rules attached.
+- **Long rules**: Some agents load only up to a size limit and cut off the rest without telling you. If the repository's AGENTS.md is over the limit, shorten it. If you can't, attach its full text, too.
+- **What may be sent**: Attached rules go to the reviewer's provider like everything else in the request. Keep secrets and personal data out of the rules, and follow [Sending data to another provider safely](03-xpr.md#sending-data-to-another-provider-safely).
+
+### Check that the rules arrive
+
+An agent can fail to load a rule file without any warning. Have the lead agent start two new sessions of each AI, one at the root of the repository and one in a folder below it, and check that the AI can state the first and last rules in both. Check again when you move a rule file or when an agent gets a major update.
 
 ### Shared or per-AI?
 
@@ -68,14 +75,16 @@ When in doubt, ask: "Would I want another provider's AI to follow this rule too?
 | Who should follow it | Where it goes | Example |
 |---|---|---|
 | Every AI | Shared rules | "Check every source before writing a conclusion" |
-| Only this AI | Per-AI additions | "In this agent, run long jobs with its background option" |
+| Only this AI | Per-AI additions (somewhere only that AI reads) | "In this agent, run long jobs with its background option" |
 | It's a mechanism for getting a rule followed | That AI's hooks and skills. The instruction file still keeps at least one line on what the rule protects, plus the name of the mechanism | "The X guardrail blocks this. Follow the rule even when the guardrail stays silent." (For why, see [Keep the written rule even with a guardrail](#keep-the-written-rule-even-with-a-guardrail)) |
 
-Don't mention features of a particular agent (hooks, skills, specific commands) in the shared rules, because they mean nothing to the other AIs. Check this with a test as well.
+The shared rules live in a file the lead agent reads, so it's fine if they include rules for the lead agent alone, such as how to use its skills. A reviewer only needs to know what to check the work against. Rules for one reviewer alone don't go there; they are per-AI additions.
 
 ### Reviewers read the same rules
 
-When a reviewer agent works from different rules than the lead agent, its findings miss the point. Reviewer agents also read their own instruction file every time they start. If that file is generated from the shared rules, they judge by the same standards as the lead agent, and they can point out when the lead agent has broken a rule.
+When a reviewer agent works from different rules than the lead agent, its findings miss the point. Deliver the rules as shown in the table above, and reviewers judge by the same standards as the lead agent. They can also point out when the lead agent has broken a rule.
+
+A request that has nothing to do with your rules, such as cross-checking the answer to a general question, doesn't need them attached.
 
 ## Where rules live
 
@@ -116,7 +125,7 @@ Saying the same thing every time isn't wasteful. Pasting the same text by hand e
 
 Each role, such as development (everything from planning to testing and review), requirements, or operations, has its own harness, split into three layers.
 
-To choose a layer for a rule, a skill, or a guardrail, ask: "Would this be the same on other projects?" The method described in [One source of rules](#one-source-of-rules) is for the layer shared by all projects. If rules in another layer also need to apply to more than one AI, use the same method there.
+To choose a layer for a rule, a skill, or a guardrail, ask: "Would this be the same on other projects?" For how the rules in each layer reach each AI, see [One source of rules](#one-source-of-rules).
 
 ### Write down who decides what
 
