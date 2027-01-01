@@ -1,5 +1,3 @@
-<p align="right"><a href="../05-rules.md">English</a></p>
-
 [README](README.md) &nbsp;|&nbsp; [1. GTR](01-gtr.md) &nbsp;|&nbsp; [2. 情報源と品質](02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](03-xpr.md) &nbsp;|&nbsp; [4. ZTR](04-ztr.md) &nbsp;|&nbsp; **5. ハーネス** &nbsp;|&nbsp; [6. 始め方](06-getting-started.md)
 
 # 5. ハーネス：規則を作り、守らせ、毎日直す
