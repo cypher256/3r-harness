@@ -41,23 +41,23 @@ Tell me only what I have to decide or do myself.
 
 The agent you paste this into sets up the rest, including the reviewer agents.
 
-What you get first is a foundation to build on: the rules for running every task with GTR, XPR, and ZTR ([explained below](#why-people-dont-need-to-read-the-code)), and a list of where to find your sources (code, tickets, chat, documents, and so on). Once it's ready, open a new session and describe what you want built in a sentence or two, starting with something small. The agent takes it from there. As you use the harness, keep improving it the same way, with GTR, XPR, and ZTR (see [Fix the harness every day](docs/05-rules.md#fix-the-harness-every-day)).
+What you get first is a foundation to build on: the rules for running every task with GTR, XPR, and ZTR ([explained below](#shift-left-why-people-dont-need-to-read-the-code)), and a list of where to find your sources (code, tickets, chat, documents, and so on). Once the foundation is ready, open a new session and ask for something small in a sentence or two. The agent takes it from there.
 
 There's no ready-made harness here, on purpose: a harness grows around your environment and the mistakes your AI makes. Instead, these docs describe what to check, when to check it, what to block, and why.
 
 [What to set up first, and what to add later →](docs/06-getting-started.md)
 
-## Why people don't need to read the code
+## Shift left: why people don't need to read the code
 
 <img src="docs/images/why.svg" alt="In the usual approach, a person reads all the code after AI builds it and then merges it, so the more AI writes, the more there is to read. With 3R, the lead agent researches the facts and writes a plan. The reviewer agents review it and send their findings to the lead agent, which verifies them and fixes the plan. You get the plan from the lead agent and judge whether it is right. Then the lead agent builds from the plan. When it finds a gap, it goes back to the sources and updates the plan, too. The reviewer agents check the code against the plan, and the lead agent fixes whatever doesn't match and then merges the code. GTR is the record of the facts and the plan, kept up to date as the work goes on. XPR is the review of both the plan and the code by other providers' AIs. ZTR means that only AI writes and fixes, from start to finish">
 
-You judge the plan, not the code. AI writes the plan first, with the facts it found and the reasons behind each decision. You decide whether it's right for the system as a whole. After that, AI from another provider checks the code and its tests against the plan, and the lead agent fixes whatever doesn't match before the merge.
+You judge the plan, not the code. That's shifting left: mistakes get caught before anything is built. AI writes the plan first, with the facts it found and the reasons behind each decision. You decide whether it's right for the system as a whole. After that, AI from another provider checks the code and its tests against the plan, and the lead agent fixes whatever doesn't match before the merge.
 
 In records from projects run this way, **2%** of AI-built tasks had a bug that turned up after the merge because the code didn't match the plan. Each time, the lead agent adds a safeguard against the same mistake to the harness, bringing the rate closer to 0%.
 
-What if the plan itself is wrong? That gets caught before anything is built: the lead agent checks every source and prototypes what reading can't settle, AI from other providers reviews the plan, and you judge it. Even so, building always turns up something the plan missed. When that happens, the lead agent goes back to the sources and updates the plan along with the code.
+Mistakes in the plan get caught before any code is written, too. The lead agent checks every source and prototypes what reading can't settle. Then AI from other providers reviews the plan, and you judge it. If a gap in the plan turns up once coding starts, the lead agent goes back to the sources and corrects both the plan and the code.
 
-With 3R, you don't need PRs for human code review and approval. If you use them, they serve as a record and a gate for automated checks.
+With 3R, you don't need PRs for human code review and approval.
 
 Three Rs make this work: Record, Review, and Rule. Take one away, and people end up back in the code.
 
@@ -69,11 +69,11 @@ Three Rs make this work: Record, Review, and Rule. Take one away, and people end
 
 [What people used to look at, what they look at now, and whether you still need PRs →](docs/04-ztr.md#why-people-dont-need-to-read-the-code)
 
-## Why the reviewers come from other providers
+## Cross-model review: why the reviewers come from other providers
 
 <img src="docs/images/blind.svg" alt="Three instances of one provider's AI have overlapping blind spots, so the misses they share remain. With two providers (XPR), only what both miss remains, and with three, even less. AIs from different providers can still miss the same thing, so the overlap never reaches zero">
 
-The lead agent's own review does catch mistakes. But if every reviewer comes from the same provider, the misses they share tend to remain. AI from another provider often misses different things. So the lead agent reviews and fixes its own work first, and then AI from other providers looks for what's left. Having a different model review the code like this is often called cross-model code review.
+The lead agent's own review does catch mistakes. But if every reviewer comes from the same provider, the misses they share tend to remain. AI from another provider often misses different things. So the lead agent reviews and fixes its own work first, and then AI from other providers looks for what's left. Having a different model review the code like this is called cross-model review. In 3R, the plan gets the same review as the code. That's XPR.
 
 [Why another provider's AI, and when to ask →](docs/03-xpr.md#why-another-providers-ai)
 
@@ -83,11 +83,10 @@ The lead agent's own review does catch mistakes. But if every reviewer comes fro
 
 3R covers your share of the work. Within your share, AI does the writing, the fixing, and the merging. How large your share is depends on the project.
 
-- **Normally, you step in when you ask and when you judge the plan.** For a tool where a failure affects only you, asking can be enough: try it, and if it's no good, have it rebuilt. In between, the lead agent asks you only when research can't settle something, or when something you decided would have to change. If the AIs disagree with each other, the lead agent decides. After the merge, only handoff notes are left, and nothing waits for your answer. The lead agent sends the ones for other people through tickets or chat, and opens a new ticket for any follow-up work.
-- **Merging is separate from releasing to production.** Here, merging means merging into the branch that holds your share of the work, such as the development branch. If your share includes production, you also set the conditions for a release in advance, such as who approves it.
-- **Approving a release doesn't mean approving the code.** The approver looks at the spec, such as features and screens, and at how the system actually behaves. In 3R, nobody reads the code, and that includes the approver.
-- **AI writes 100% of the code, and the tests, design docs, tickets, and PRs, too.** You don't even fix a typo yourself. Ask the AI, and it also looks for the same typo everywhere else and leaves a record. When a person edits by hand, the AI doesn't know about the change.
-- **Taking your hands off the code doesn't take you off the hook.** You still decide what gets built and answer for the result. So the AI gives you diagrams, annotated screenshots, and short text so you can decide quickly.
+- **Normally, you step in when you ask and when you judge the plan.** In between, the lead agent asks you only when research can't settle something, or when something you decided would have to change. For a tool where a failure affects only you, asking can be enough.
+- **AI writes 100% of the code, and the tests, design docs, tickets, and PRs, too.** You don't even fix a typo yourself.
+- **Merging is separate from releasing to production.** Whoever approves a release looks at the spec and at how the system actually behaves, not at the code.
+- **Taking your hands off the code doesn't take you off the hook.** You still decide what gets built and answer for the result.
 
 [Why hands off, and where the lines are →](docs/04-ztr.md)
 
@@ -107,10 +106,10 @@ AI does all of this work. When a check doesn't apply to a change, it writes down
 
 Critics say the demos that wow people on social media are mostly one person's new, throwaway projects, and they're right that this proves little. 3R grew out of daily work on an existing system that spans many repositories.
 
-- **At scale**, the AI can't fit everything in its context window. So for each task, it searches across repositories for what's relevant and writes the facts down. Large work is [split among lead agents](docs/04-ztr.md#split-off-work-for-another-lead-agent), and they coordinate. It works the same way with microservices spread across many repositories, and with connected systems run by other departments or companies.
+- **At scale**, the AI can't fit everything in its context window. So for each task, it searches across repositories for what's relevant and writes the facts down. Large work is [split among lead agents](docs/04-ztr.md#split-off-work-for-another-lead-agent), and they coordinate.
 - **In existing code**, the AI breaks things when it doesn't know why the code is the way it is. So it digs the reasons out of history, tickets, and chat, checks the callers and every other place with the same root cause, and runs all regression tests. Where there are no tests, it first writes some to pin down the current behavior.
 
-A single new repository is enough to start. The day after its first release, it counts as existing code too, so work the same way from the very first task.
+A single new repository is enough to start.
 
 [What to research, and how far back →](docs/02-sources-and-quality.md#grounding-sources)
 
@@ -122,11 +121,11 @@ For a new product whose spec you control, they often are. 3R itself is built on 
 - The reasons behind the system are scattered across years of tickets, chat, and history.
 - You can't tell which 10% of the code needs human eyes, so you'd end up reading all of it.
 
-OpenAI has published a case where it built a product of its own with no hand-written code, with almost all review moved to agents ([OpenAI: Harness engineering](https://openai.com/index/harness-engineering/)). But the project started from an empty repository, and the article warns against assuming the approach carries over without a similar investment. 3R describes what that investment looks like for teams with a long history behind them.
+OpenAI has also described building a product of its own with no hand-written code ([OpenAI: Harness engineering](https://openai.com/index/harness-engineering/)). But it started from an empty repository. For a product with years of history, 3R explains what to put in place and how.
 
-Vendor docs naturally center on the vendor's own AI. 3R defines how to combine AIs from different providers: when to ask, what to hand over, and when to stop.
+Vendor docs center on the vendor's own AI. 3R defines how to work with AIs from different providers: when to ask, what to hand over, and when to stop.
 
-3R works the same way in a terminal, a desktop app, or the cloud, but what the AI can do depends on where you use it. Check three things there first: whether your hooks run, whether the AI can call other providers' AI, and whether it can reach your sources (see [Check what works where you use it](docs/04-ztr.md#check-what-works-where-you-use-it)).
+You can use 3R in a terminal, a desktop app, or the cloud. Not everything works in all three, so [have the lead agent first check what works where you use it](docs/04-ztr.md#check-what-works-where-you-use-it).
 
 [When the spec isn't yours to decide →](docs/04-ztr.md#when-the-spec-isnt-yours-to-decide)
 
