@@ -81,7 +81,7 @@ The lead agent's own review does catch mistakes. But if every reviewer comes fro
 
 ## What you do, and what you never do
 
-<img src="docs/images/you.svg" alt="Three examples of how large your share of the work is and when you step in. With a tool just for you (if it breaks, only you are affected), you ask, and AI does everything from the plan to production. With a team's service, you ask, AI researches and plans, you judge the plan, AI builds, merges, and tests, and a designated approver signs off on the release after checking the spec and the behavior, not the code. With part of a large system, your share ends when AI merges into the development branch, and testing, release meetings, and so on follow your organization's process. However large your share is, you work the same way, and nobody reads the code">
+<img src="docs/images/you.svg" alt="Three examples of how large your share of the work is and when you step in. With a tool just for you (if it breaks, only you are affected), you ask, AI does everything until it is ready to use, and you try it and ask again if it's not right. With a team's service, you ask, AI researches and plans, you judge the plan, AI builds, merges, and tests, and a designated approver signs off on the release after checking the spec and the behavior, not the code. With part of a large system, your share ends when AI merges into the development branch, and testing, release meetings, and so on follow your organization's process. However large your share is, you work the same way, and nobody reads the code">
 
 3R covers your share of the work. Within your share, AI does the writing, the fixing, and the merging. How large your share is depends on the project.
 
