@@ -29,7 +29,7 @@ CLAUDE.md、AGENTS.md、GEMINI.md（この資料では、まとめて指示フ�
 | AI エージェント | 指示ファイル | 分ける先 |
 |---|---|---|
 | Claude Code | CLAUDE.md は文脈で、強制される設定ではない。1 ファイル 200 行未満が目安で、長いほど守られにくい（[Claude Code：How Claude remembers your project](https://code.claude.com/docs/en/memory)） | AI の判断に任せたくない規則は、フックか禁止の設定にする（[Claude Code：Best practices](https://code.claude.com/docs/en/best-practices)） |
-| Codex | AGENTS.md は、合わせて 32 KiB（既定）に達すると、それ以上は読み込まない（[Codex：Custom instructions with AGENTS.md](https://developers.openai.com/codex/guides/agents-md)） | 繰り返す作業はスキルにする。長く曖昧な AGENTS.md より、短く正確なもののほうが役に立つ（[Codex：Best practices](https://developers.openai.com/codex/learn/best-practices)） |
+| Codex | AGENTS.md は、合わせて 32 KiB（既定）に達すると、それ以上は読み込まない（[OpenAI：Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)） | 繰り返す作業はスキルにする。長く曖昧な AGENTS.md より、短く正確なもののほうが役に立つ（[OpenAI：Best practices](https://learn.chatgpt.com/guides/best-practices)） |
 | Antigravity CLI | AGENTS.md と GEMINI.md は、1 ファイル 24,000 バイトを超えると、超えた分が切られる（[Antigravity：Rules](https://antigravity.google/docs/rules)） | スキルとフックがある（[Antigravity：Agent skills](https://antigravity.google/docs/skills)、[Antigravity：Hooks](https://antigravity.google/docs/hooks)） |
 | Gemini CLI | GEMINI.md の中身は、依頼のたびに全部送られる（[Gemini CLI：Provide context with GEMINI.md files](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md)） | スキルは、要るときだけ中身を読み込む（[Gemini CLI：Agent Skills](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md)）。決まりを守らせる処理はフックに書ける（[Gemini CLI：Hooks](https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/index.md)） |
 

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code のコードを Codex と Gemini にレビューさせる方法：3R Harness</title>
+<meta name="description" content="依頼文を 1 つ貼ると、Claude Code が Codex と Gemini を読み取り専用で呼び、指摘が正しいかを確かめ、正しいものだけを直します。人が指摘をコピペする必要はありません。">
+<meta name="author" content="cypher256">
+<meta name="theme-color" content="#f5f6f4">
+<link rel="canonical" href="https://cypher256.github.io/3r-harness/ja/cross-model-code-review/">
+<link rel="alternate" hreflang="en" href="https://cypher256.github.io/3r-harness/cross-model-code-review/">
+<link rel="alternate" hreflang="ja" href="https://cypher256.github.io/3r-harness/ja/cross-model-code-review/">
+<link rel="alternate" hreflang="x-default" href="https://cypher256.github.io/3r-harness/cross-model-code-review/">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cypher256.github.io/3r-harness/ja/cross-model-code-review/">
+<meta property="og:title" content="Claude Code のコードを Codex と Gemini にレビューさせる方法：3R Harness">
+<meta property="og:description" content="依頼文を 1 つ貼ると、Claude Code が Codex と Gemini を読み取り専用で呼び、指摘が正しいかを確かめ、正しいものだけを直します。人が指摘をコピペする必要はありません。">
+<meta property="og:image" content="https://cypher256.github.io/3r-harness/site/share-ja.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5f6f4'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23b5391f' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2317191c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../site/style.css">
+<link rel="stylesheet" href="../../site/article.css">
+</head>
+<body>
+<header><div><b><a href="../">3R Harness</a></b><nav><a href="../../cross-model-code-review/">English</a><a href="https://github.com/cypher256/3r-harness/blob/main/docs/ja/README.md">GitHub</a></nav></div></header>
+<main class="doc">
+<h1>Claude Code のコードを、Codex と Gemini にレビューさせる</h1>
+<p class="lead">ほかの 2 つを動かすのも、Claude Code に任せます。Claude Code が Codex と Gemini を読み取り専用で呼び、指摘が正しいかを 1 件ずつ確かめ、正しいものだけを直し、大きな問題が無くなったら終わります。人が話す相手は、Claude Code だけです。</p>
+<h2>Claude Code に、この文を貼る</h2>
+<p>Codex CLI（OpenAI の GPT を、コマンドで動かす AI エージェント）を入れて、ログインしておきます。Gemini も使うなら、Antigravity CLI を同じように用意します（契約によっては、Gemini CLI も使えます）。始めるときは、レビュー役は 1 つで足ります。作業を頼む文の最後に、これを足します。</p>
+<pre>レビューは、私を通さずに進めて。
+
+1. 作り終えたら、テストを全部実行し、自分で差分を見直して直す
+2. codex exec -s read-only で、Codex にレビューさせる。Gemini が入っていれば、同じ変更を、ファイルを書き換えられないモードでレビューさせる。変えたファイルを、新しく作ったものも含めて名指しする。パスワード、API キー、個人情報が入ったファイルは、自分も読まないし、レビュー役にも渡さない。返させるのは指摘だけ。指摘ごとに、重さ（致命的・要修正・軽微）、根拠、直し方を書かせる
+3. 指摘を 1 件ずつ、コードと仕様で確かめて、採るかを決める。動作についての指摘は、テストを書いて、本当に失敗するかを見る
+4. 採ったものを直す。採った指摘、採らなかった指摘、その理由を、毎回 docs/reviews/&lt;作業の名前&gt;.md に書き足す。致命的な指摘があったときと、動作や仕様に関わる指摘を採ったときは、手順 1 からやり直す。次に見せるときは、採らなかった指摘とその理由も渡す
+5. 3 回見せても終わらないときは、仕様とコードを調べ直し、方針から見直して、あと 1 回だけ見せる。それでも致命的な問題が残るなら、完了にせず、何が直っていないかだけを私に伝える
+6. テストが通り、致命的な問題が残っていなければ、何が出来たかを短く報告する。レビューのやり取りは、報告に入れない
+
+ほかに私に聞くのは、調べても決められないことだけ。レビュー役と意見が割れても、自分で決めて。</pre>
+<p>渡した内容は、OpenAI や Google に送られます。会社のコードなら、送ってよいかを先に確かめてください。読み取り専用にしても、防げるのは書き換えだけです。ファイルは読めるので、パスワードや API キーが入ったフォルダでは、レビュー役を動かさないでください。</p>
+<h2>依頼文の決まりは、何のためにあるか</h2>
+<div class="table"><table>
+<tr><th>依頼文に書いてあること</th><th>無いと起きること</th></tr>
+<tr><td>指摘だけを返させる。読み取り専用で動かす</td><td>レビュー役が、正しく動いていたコードまで書き直す</td></tr>
+<tr><td>指摘が正しいかを確かめる。動作についての指摘は、テストを書いて確かめる</td><td>レビュー役も間違える。全部そのまま直すと、正常な所を壊す</td></tr>
+<tr><td>採らなかった指摘と、その理由も渡す</td><td>同じ指摘が、毎回出てくる</td></tr>
+<tr><td>止める条件を決めておく</td><td>指摘はいくらでも出てくるので、終わらない</td></tr>
+<tr><td>決めるのは Claude Code</td><td>人が指摘をコピペし、どれが正しいかも判断することになる</td></tr>
+</table></div>
+<h2>別のモデルに見せて、かえって悪くなることは？</h2>
+<p>あります。返ってきた答えを、そのまま使ったときです。<a href="https://arxiv.org/abs/2607.21656">ある研究</a>では、Claude だけで、中くらいから難しいプログラミングの問題 116 問のうち 91.4% を解けました。その答えを Codex に見直させると、82.8% に下がりました。この実験のレビュー役は、直し終えたプログラムを返す決まりで、テストは実行できません。そして、返したものがそのまま最終の答えになりました。</p>
+<p>逆に、Codex の答えを Claude に見直させると、71.6% から 89.7% に上がっています。著者は、この実験には直すべきかどうかを先に決める手順が無かった、と書いています。テストを実行できる AI なら、結果はもっと良くなるかもしれない、とも書いています。上の依頼文を試した研究ではないので、この進め方が良いとも悪いとも言えません。</p>
+<h2>新しい会話の Claude に見せるのでは、だめ？</h2>
+<p>それも効きますし、準備も楽です。<a href="https://arxiv.org/abs/2610.01471">別の研究</a>では、コードや技術文書など 30 本に、わざと 150 個の間違いを入れて、AI に見つけさせました。1 回だけ見せるなら、開発元の違う上位のモデルと、新しい会話の同じモデルとで、統計的に意味のある差は出ませんでした。ただし、片方だけが見つけた間違いもありました。両方に 1 回ずつ見せると 56.7%、同じモデルに 2 回見せると 42.7% が見つかりました。</p>
+<h2>私の開発記録から数えると</h2>
+<p>Claude の自己レビューで、80% の作業に直す所が見つかりました。それでも、その後に GPT と Gemini に見せると、全部の作業（100%）で、どちらかの指摘を採って直していました。致命的な指摘が出た回の 81% で、気づいたのは 2 つのうち片方だけでした。これは指摘の数から出した割合で、出来上がったコードの品質を測ったものではありません。割合は、作るものや、使う AI によって変わります。</p>
+<h2>ほかのやり方</h2>
+<ul>
+<li><b>OpenAI の Claude Code 用プラグイン</b>：<code>/codex:review</code> で、読み取り専用のレビューを自分で始められます（<a href="https://github.com/openai/codex-plugin-cc">openai/codex-plugin-cc</a>）。</li>
+<li><b>話す相手を Codex にする</b>：依頼文の役割を入れ替えます。</li>
+</ul>
+<h2>レビュー以外の進め方</h2>
+<p>これは、3R Harness という進め方の一部です。AI が事実を調べて計画を書き、開発元の違う AI が、コードだけでなく計画も見直します。人はコードを読まず、計画を見て判断します。</p>
+<p><a href="https://github.com/cypher256/3r-harness/blob/main/docs/ja/README.md">GitHub で README を読む</a></p>
+</main>
+<footer><p>会社名、製品名は、各社の商標または登録商標で、この文書はどの会社とも関係ありません。</p></footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Have Codex and Gemini Review Claude Code’s Work | 3R Harness</title>
+<meta name="description" content="Paste one prompt, and Claude Code runs Codex and Gemini read-only, checks each finding, fixes only the real ones, and knows when to stop. You don’t carry findings back and forth.">
+<meta name="author" content="cypher256">
+<meta name="theme-color" content="#f5f6f4">
+<link rel="canonical" href="https://cypher256.github.io/3r-harness/cross-model-code-review/">
+<link rel="alternate" hreflang="en" href="https://cypher256.github.io/3r-harness/cross-model-code-review/">
+<link rel="alternate" hreflang="ja" href="https://cypher256.github.io/3r-harness/ja/cross-model-code-review/">
+<link rel="alternate" hreflang="x-default" href="https://cypher256.github.io/3r-harness/cross-model-code-review/">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cypher256.github.io/3r-harness/cross-model-code-review/">
+<meta property="og:title" content="Have Codex and Gemini Review Claude Code’s Work | 3R Harness">
+<meta property="og:description" content="Paste one prompt, and Claude Code runs Codex and Gemini read-only, checks each finding, fixes only the real ones, and knows when to stop. You don’t carry findings back and forth.">
+<meta property="og:image" content="https://cypher256.github.io/3r-harness/site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5f6f4'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23b5391f' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2317191c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site/style.css">
+<link rel="stylesheet" href="../site/article.css">
+</head>
+<body>
+<header><div><b><a href="../">3R Harness</a></b><nav><a href="https://github.com/cypher256/3r-harness">GitHub</a></nav></div></header>
+<main class="doc">
+<h1>Have Codex and Gemini review Claude Code’s work</h1>
+<p class="lead">Let Claude Code run the other two itself. It calls Codex and Gemini in read-only mode, checks each finding, fixes only the real ones, and stops when nothing serious is left. You talk only to Claude Code.</p>
+<h2>Paste this into Claude Code</h2>
+<p>Install the Codex CLI, the coding agent that runs OpenAI’s GPT from the command line, and sign in. To use Gemini as well, do the same with Antigravity CLI (or Gemini CLI, if your plan still supports it). One reviewer is enough to start. Then add this to the end of your request.</p>
+<pre>Handle the code review without going through me.
+
+1. When you finish, run all the tests, then review your own diff and fix what you find.
+2. Have Codex review the changes with codex exec -s read-only. If Gemini is installed, have it review the same version, in a mode that can't edit files. List every changed file in the request, including new ones. Don't read or send files that contain passwords, API keys, or personal data. Ask for findings only, each with a severity (critical, major, or minor), the evidence, and a fix.
+3. Check each finding against the code and the spec, and decide whether to accept it. If it's about behavior, write a test first and see whether it really fails.
+4. Fix what you accepted. Log what you accepted, what you rejected, and why in docs/reviews/&lt;task name&gt;.md. If there was a critical finding, or you accepted one about behavior or the spec, go back to step 1. Next time, send the rejected findings and your reasons along with the request.
+5. If three rounds aren't enough to finish the review, go back to the spec and the code, rethink the approach, and run one more round. If a critical problem remains, don't call it done. Tell me only what is still broken.
+6. When the tests pass and nothing critical is left, tell me briefly what you built. Leave the review back-and-forth out of the report.
+
+Ask me only what you can't settle by researching it. If you and a reviewer disagree, you decide.</pre>
+<p>Whatever you send goes to OpenAI or Google. If it’s your company’s code, check first that you’re allowed to send it. Read-only mode stops edits, not reading, so don’t run a reviewer in a folder that holds secrets.</p>
+<h2>What each part of the prompt prevents</h2>
+<div class="table"><table>
+<tr><th>In the prompt</th><th>What goes wrong without it</th></tr>
+<tr><td>Findings only, in read-only mode</td><td>The reviewer rewrites code that already worked</td></tr>
+<tr><td>Check each finding, with a test for behavior</td><td>Reviewers make mistakes, too. If Claude acts on every finding, it will break good code</td></tr>
+<tr><td>Send rejected findings back with the reasons</td><td>The same findings return every round</td></tr>
+<tr><td>A rule for when to stop</td><td>There’s always one more comment, so the loop never ends</td></tr>
+<tr><td>Claude Code decides</td><td>You end up carrying findings back and forth and judging who is right</td></tr>
+</table></div>
+<h2>Can a second model make the code worse?</h2>
+<p>Yes, if you use its answer without checking it. In <a href="https://arxiv.org/abs/2607.21656">one study</a>, Claude solved 91.4% of 116 medium and hard programming problems on its own. When Codex reviewed each answer, that fell to 82.8%. The reviewer had to hand back a finished program, couldn’t run any tests, and had the last word.</p>
+<p>In the same study, having Claude review Codex’s answers raised the score from 71.6% to 89.7%. The authors note that their setup had no separate step for deciding whether to change anything, and that an agent able to run tests might do better. The study didn’t test the prompt above, so it isn’t evidence for or against it.</p>
+<h2>Is a new Claude session just as good?</h2>
+<p>It helps, and it’s easier to set up. <a href="https://arxiv.org/abs/2610.01471">Another study</a> planted 150 errors across 30 samples: code, technical docs, and presentation scripts. One review by a top model from another provider wasn’t significantly better than one by the same model in a new session. But the two found partly different errors. One of each caught 56.7% of the errors, while two reviews by the same model caught 42.7%.</p>
+<h2>What my own records show</h2>
+<p>Claude’s self-review found something to fix in 80% of tasks. Even after that self-review, GPT or Gemini found something else that was accepted and fixed in 100% of tasks. In 81% of the rounds that turned up something critical, only one of the two reviewers had caught it. These numbers are about findings, not about how good the final code was, and yours will vary.</p>
+<h2>Other ways to have Codex review Claude Code’s work</h2>
+<ul>
+<li><b>OpenAI’s plugin for Claude Code</b> adds <code>/codex:review</code>, a read-only Codex review that you start yourself (<a href="https://github.com/openai/codex-plugin-cc">openai/codex-plugin-cc</a>).</li>
+<li><b>Codex can be the one you talk to.</b> Swap the roles in the prompt.</li>
+</ul>
+<h2>The rest of the workflow</h2>
+<p>This is one part of 3R Harness, a way of working where AI researches the facts and writes a plan, AIs from other providers review the plan as well as the code, and you judge the plan instead of reading the code.</p>
+<p><a href="https://github.com/cypher256/3r-harness#readme">Read the README on GitHub</a></p>
+</main>
+<footer><p>Claude Code, Codex, and Gemini are trademarks or registered trademarks of their respective owners, and this document is not affiliated with any of them.</p></footer>
+</body>
+</html>

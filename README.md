@@ -1,18 +1,20 @@
 **README** &nbsp;|&nbsp; [1. GTR](docs/01-gtr.md) &nbsp;|&nbsp; [2. Sources and quality](docs/02-sources-and-quality.md) &nbsp;|&nbsp; [3. XPR](docs/03-xpr.md) &nbsp;|&nbsp; [4. ZTR](docs/04-ztr.md) &nbsp;|&nbsp; [5. Harness](docs/05-rules.md) &nbsp;|&nbsp; [6. Getting started](docs/06-getting-started.md)
 
-# Humans Don't Read the Code: Cross-Provider Orchestration with Claude, GPT, and Gemini
+# You Judge the Plan – Rival AIs Check the Code
+
+## Cross-provider orchestration
 
 <img src="docs/images/hero.svg" alt="You say what you want in one or two sentences, AI sends back a plan, and you judge it before any code is written. You talk only to the lead agent. From there to the merge, AI does everything, and you never read the code. The lead agent (for example, Claude) gathers the facts, plans, codes, tests, and fixes. The reviewer agents, AIs from other providers (for example, GPT and Gemini), each review the work and send back what the lead agent missed. This repeats until no critical findings remain, and then the lead agent merges">
 
-**3R Harness** is a methodology for handing development over to AI. It runs on **cross-provider orchestration**: one AI, the lead agent (the **cross-provider orchestrator**), does the building, and it calls on AI from other providers for advice on the approach, a second answer to compare with its own, and reviews of what it builds. You no longer have to read the code, so one person can run many tasks at once.
+**3R Harness** is a methodology for handing software development over to AI. It runs on **cross-provider orchestration**: one AI, the lead agent (the **cross-provider orchestrator**), does the building, and it calls on AI from other providers for advice on the approach, a second answer to compare with its own, and reviews of what it builds. You no longer have to read the code, so one person can run many tasks at once.
 
 Maybe you already have one AI review another's work, and you copy and paste the findings back yourself. If so, every AI you add means more work for you. The copying isn't even the hard part. You also have to judge which findings are right, and go back and forth until everything is fixed. With 3R, the lead agent does all of that.
 
-All you need to start is one coding agent, such as Claude Code or Codex. Paste the [quick start prompt](#quick-start-have-your-ai-build-your-3r-harness) into it, and it builds a harness (the rules, skills, and hooks that your AI runs inside) that fits your project.
+All you need to start is one coding agent, such as Claude Code or Codex in ChatGPT. Paste the [quick start prompt](#quick-start-have-your-ai-build-your-3r-harness) into it, and it builds a harness (the rules, skills, and hooks that your AI runs inside) that fits your project.
 
 **[Try it](#quick-start-have-your-ai-build-your-3r-harness)** &nbsp;|&nbsp; **[Is AI-written code safe?](#but-ai-written-code-isnt-safe)** &nbsp;|&nbsp; **[Results so far](#results-so-far)**
 
-## Agent swarm: one person, many tasks at once
+## Agent swarm
 
 <img src="docs/images/team.svg" alt="One person gives AI several tasks at once and makes the decisions. In every task, a lead agent (for example, Claude) builds, and reviewer agents from other providers (for example, GPT and Gemini) review. The lead agents decide together who does what and in what order, and they read each other's GTRs to stay aligned. Because they coordinate on their own, you can add as many more tasks as you like">
 
@@ -71,7 +73,7 @@ Three Rs make this work: Record, Review, and Rule. Take one away, and people end
 
 <img src="docs/images/blind.svg" alt="Three instances of one provider's AI have overlapping blind spots, so the misses they share remain. With two providers (XPR), only what both miss remains, and with three, even less. AIs from different providers can still miss the same thing, so the overlap never reaches zero">
 
-The lead agent's own review does catch mistakes. But if every reviewer comes from the same provider, the misses they share tend to remain. AI from another provider often misses different things. So the lead agent reviews and fixes its own work first, and then AI from other providers looks for what's left.
+The lead agent's own review does catch mistakes. But if every reviewer comes from the same provider, the misses they share tend to remain. AI from another provider often misses different things. So the lead agent reviews and fixes its own work first, and then AI from other providers looks for what's left. Having a different model review the code like this is often called cross-model code review.
 
 [Why another provider's AI, and when to ask →](docs/03-xpr.md#why-another-providers-ai)
 
@@ -159,7 +161,7 @@ These figures come from the records of development done with 3R. Yours will vary
 
 ## What to know as you read
 
-- The text uses role names (lead agent, reviewer agent). Where the title, diagrams, and examples name an AI, such as Claude, GPT, or Gemini, substitute whichever one you use.
+- The text uses role names (lead agent, reviewer agent). Where the diagrams and examples name an AI, such as Claude, GPT, or Gemini, substitute whichever one you use.
 - These docs stick to ideas and mechanisms so that they work for any country, company, language, or product, at any scale. Substitute your own agent's syntax, ticket system, and chat tool. If you don't have one of the sources, record in the GTR that you looked and found nothing, and carry on.
 - Where a law, a contract, or company policy requires human review or approval, that comes first. Build it in as a point where a person approves.
 - Company and product names are trademarks or registered trademarks of their respective owners. They appear only as examples, and this project is not affiliated with any of those companies.

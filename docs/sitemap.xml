@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://cypher256.github.io/3r-harness/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cypher256.github.io/3r-harness/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cypher256.github.io/3r-harness/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cypher256.github.io/3r-harness/"/>
+  </url>
+  <url>
+    <loc>https://cypher256.github.io/3r-harness/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cypher256.github.io/3r-harness/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cypher256.github.io/3r-harness/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cypher256.github.io/3r-harness/"/>
+  </url>
+  <url>
+    <loc>https://cypher256.github.io/3r-harness/cross-model-code-review/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cypher256.github.io/3r-harness/cross-model-code-review/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cypher256.github.io/3r-harness/ja/cross-model-code-review/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cypher256.github.io/3r-harness/cross-model-code-review/"/>
+  </url>
+  <url>
+    <loc>https://cypher256.github.io/3r-harness/ja/cross-model-code-review/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cypher256.github.io/3r-harness/cross-model-code-review/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://cypher256.github.io/3r-harness/ja/cross-model-code-review/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cypher256.github.io/3r-harness/cross-model-code-review/"/>
+  </url>
+</urlset>
