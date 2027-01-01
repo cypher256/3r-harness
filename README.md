@@ -47,6 +47,8 @@ There's no ready-made harness here, on purpose: a harness grows around your envi
 
 [What to set up first, and what to add later →](docs/06-getting-started.md)
 
+<a id="why-people-dont-need-to-read-the-code"></a>
+
 ## Shift left: why people don't need to read the code
 
 <img src="docs/images/why.svg" alt="In the usual approach, a person reads all the code after AI builds it and then merges it, so the more AI writes, the more there is to read. With 3R, the lead agent researches the facts and writes a plan. The reviewer agents review it and send their findings to the lead agent, which verifies them and fixes the plan. You get the plan from the lead agent and judge whether it is right. Then the lead agent builds from the plan. When it finds a gap, it goes back to the sources and updates the plan, too. The reviewer agents check the code against the plan, and the lead agent fixes whatever doesn't match and then merges the code. GTR is the record of the facts and the plan, kept up to date as the work goes on. XPR is the review of both the plan and the code by other providers' AIs. ZTR means that only AI writes and fixes, from start to finish">
